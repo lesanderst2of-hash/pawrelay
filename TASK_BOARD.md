@@ -11,9 +11,9 @@
 | AG9 | P0 | Gemini、主控 | 去重转化、限频、扣费和冲正 | 本地完成，待真实试用 |
 | ML1 | P0 | 主控、Antigravity | 训练、冻结、Notebook、本机 20 例 | 已补 Kaggle 路径兜底并过离线门禁（review/phase6.md），待 Kaggle 线上环境复验 |
 | UX1 | P0 | 主控、Antigravity | 真实 Chrome、Safari 双窗口和 360、390、768、1440 px 键盘、照片、换端 | Chromium 和 WebKit 22/22 通过，实体手机四项待验（见 review/phase4.md） |
-| LEG1 | P0 | 主控、参赛者 | 阅读 Kaggle 完整最新规则、AI 披露、模型及素材许可 | 根 MIT LICENSE（排除第三方素材再许可）已落盘，参赛资格与外部助手边界待参赛者确认 |
-| VAL1 | P1 | 参赛者组织 | 实际首批 5 人，4 人无指导完成；连续 14 天分离记录 | 脚本与匿名分列表已就绪（design/usability.md），实测 0/5 未完成 |
-| DOC1 | P1 | 主控、Antigravity | 补真实操作录屏、经授权的在线链接、Notebook 和代码复跑 | 英文评委入口、部署模板与 release-check 已就绪，待上线后回填公开 URL 与实测摘要 |
+| LEG1 | P0 | 主控、参赛者 | 阅读 Kaggle 完整最新规则、AI 披露、模型及素材许可 | 根 MIT LICENSE 与主办方问询草稿（review/organizer-inquiry.en.md）已就绪，待参赛者本人核实确认 |
+| VAL1 | P1 | 参赛者组织 | 实际首批 5 人，4 人无指导完成；连续 14 天分离记录 | 主持人脚本与受试者英文单页卡（design/participant-card.en.md）已就绪，实测 0/5 未完成 |
+| DOC1 | P1 | 主控、Antigravity | 补真实操作录屏、经授权的在线链接、Notebook 和代码复跑 | 干净公开包自检（pack:public）与容器/VPS 模板已通过（review/phase7.md），待上线后回填公开 URL |
 | PUB1 | P0 | 参赛者授权后 | 上线实测、公开材料、正式提交及回执 | 未授权，未执行 |
 
 按获奖影响优先保障可运行的陌生输入和演示可信度，再收集真实使用与成本证据。暂缓付费互动、订阅和复杂生成模型。

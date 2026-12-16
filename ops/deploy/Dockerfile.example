@@ -1,0 +1,44 @@
+# Controlled single-instance container template for PawRelay (Docker / Fly.io / Render).
+# DO NOT deploy publicly without explicit participant authorization.
+# Copy ops/deploy/.dockerignore.example to .dockerignore at repo root before building an image.
+
+FROM node:24-bookworm-slim AS build
+WORKDIR /build
+RUN corepack enable
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.json vite.config.ts ./
+COPY contracts ./contracts
+COPY api ./api
+COPY ml/export ./ml/export
+COPY ml/report/final.json ./ml/report/final.json
+COPY web ./web
+RUN pnpm install --frozen-lockfile && pnpm build
+
+FROM caddy:2-alpine AS caddy_bin
+
+FROM node:24-bookworm-slim AS runtime
+WORKDIR /app
+COPY --from=caddy_bin /usr/bin/caddy /usr/local/bin/caddy
+COPY --from=build /build/package.json ./package.json
+COPY --from=build /build/contracts ./contracts
+COPY --from=build /build/api ./api
+COPY --from=build /build/ml/export ./ml/export
+COPY --from=build /build/ml/report/final.json ./ml/report/final.json
+COPY --from=build /build/dist ./dist
+
+# Bridge container HTTP port ($PORT, default 8080; e.g. 10000 on Render, 8080 on Fly.io)
+# to api/server.ts pinned on 127.0.0.1:4317 without altering loopback or Host/Origin checks.
+RUN mkdir -p /data /etc/caddy && chown -R node:node /data /app && \
+    printf ':{$PORT:8080} {\n  request_body {\n    max_size 32KB\n  }\n  reverse_proxy 127.0.0.1:4317\n}\n' > /etc/caddy/Caddyfile
+
+USER node
+ENV NODE_ENV=production \
+    PORT=8080 \
+    PAW_DATA=/data \
+    PAW_USAGE=trial \
+    PAW_PUBLIC_ORIGIN=https://pawrelay.example.org
+
+EXPOSE 8080
+HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
+  CMD node -e "fetch('http://127.0.0.1:4317/api/v1/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+
+CMD ["/bin/bash", "-ec", "PORT=4317 node api/server.ts & srv=$!; caddy run --config /etc/caddy/Caddyfile --adapter caddyfile & pxy=$!; trap 'kill -TERM $pxy $srv 2>/dev/null || true' INT TERM; wait -n $srv $pxy"]

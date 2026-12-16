@@ -1,0 +1,38 @@
+# Controlled Fly.io single-instance template for PawRelay.
+# DO NOT run `fly deploy` without explicit participant authorization.
+# Keep max_machines_running = 1 because SQLite resides on a single attached volume.
+
+app = "pawrelay-demo-example"
+primary_region = "sin"
+
+[build]
+  dockerfile = "ops/deploy/Dockerfile.example"
+
+[env]
+  PAW_DATA = "/data"
+  PAW_USAGE = "trial"
+  PAW_PUBLIC_ORIGIN = "https://pawrelay.example.org"
+
+[[mounts]]
+  source = "pawrelay_data"
+  destination = "/data"
+  initial_size = "1gb"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    grace_period = "10s"
+    interval = "30s"
+    method = "GET"
+    timeout = "4s"
+    path = "/api/v1/health"
+
+[[vm]]
+  memory = "256mb"
+  cpu_kind = "shared"
+  cpus = 1

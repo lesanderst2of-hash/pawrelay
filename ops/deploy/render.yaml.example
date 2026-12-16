@@ -1,0 +1,22 @@
+# Controlled Render single-instance Docker blueprint template for PawRelay.
+# DO NOT connect or deploy without explicit participant authorization.
+
+services:
+  - type: web
+    name: pawrelay-demo
+    runtime: docker
+    dockerfilePath: ./ops/deploy/Dockerfile.example
+    plan: starter
+    numInstances: 1
+    healthCheckPath: /api/v1/health
+    disk:
+      name: pawrelay-sqlite
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: PAW_DATA
+        value: /data
+      - key: PAW_USAGE
+        value: trial
+      - key: PAW_PUBLIC_ORIGIN
+        value: https://pawrelay.example.org

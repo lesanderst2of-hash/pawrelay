@@ -75,6 +75,8 @@ curl --noproxy '*' -fs http://127.0.0.1:4321/api/v1/health
 
 ## 4. 受试者英文任务卡（原样念出，批次内冻结）
 
+> **受试者展示单：** 现场测试时只给受试者打开或打印不含判分标准与后台术语的纯英文单页 [participant-card.en.md](participant-card.en.md)，切勿将本主持人文档直接展示给受试者。
+
 > **Opening notice:** This is a demo. No real money is used at any point, and no personal details are collected. Please think out loud as you go.
 >
 > **T1.** Find a cat or dog on this site that reminds you of a pet you know or like. Tell us which one you chose.

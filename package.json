@@ -18,7 +18,8 @@
     "trace": "node ops/demo-trace.ts",
     "cost": "node ops/cost.ts",
     "usage": "node ops/usage.ts",
-    "check:release": "node ops/release-check.mjs"
+    "check:release": "node ops/release-check.mjs",
+    "pack:public": "node ops/pack-public.mjs"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.2.0",

@@ -124,3 +124,42 @@
   - `ISSUES.md`
   - `TASK_BOARD.md`
   - `HANDOFF.md`
+
+## 第七阶段 · 受试者任务单、干净公开包自检、规则问询草稿与容器部署模板检查点（2026-12-17 · Antigravity）
+
+- **当前阶段：** 第七阶段已完成（基线 `0813e45`）；现场试用展示单、排除旧静音预演的干净公开归档包构建/沙盒自检、主办方合规问询草稿及 VPS/容器双套受控部署模板均已落盘并通过验证。后续推进等待真机接入、真人受试者测试或参赛者本人合规确认与上线授权。
+- **已完成：**
+  1. **纯英文受试者单页阅读卡：** 新增 `design/participant-card.en.md`（仅含知情提示、`T1`–`T5` 与折页后的 `S1`–`S4`，零评分标准与按钮提示），在 `design/usability.md` 关联引用，并在 `ops/release-check.mjs` 增加反剧透自动校验。
+  2. **干净公开发行包与独立临时目录自检：** 新增 `ops/pack-public.mjs`（`pnpm pack:public`），导出 `local-run/release/PawRelay-v0.4.0-public.zip` 与 `.sha256`（自动剔除 `.data/`、`node_modules/`、`.git/` 与旧静音预演 `submission/storyboard.mp4`），并在系统临时目录零 `node_modules` 条件下自动验证受限文件零残留、6 套 Node 测试（`37/37`）、`verify_report.py`（`0` 失败 `3` 警告）以及独立端口 HTTP 服务 6 个路由（`/api/v1/health`、`/`、`/demo`、`/evidence`、`/calibration.png`、`/api/v1/usage`）全 `200`。
+  3. **主办方规则确认草稿：** 新增 `review/organizer-inquiry.en.md`（公开 Discussion 简版 Option A、详细事实备查版 Option B 及参赛者自检清单，仅供参赛者本人审阅使用）。
+  4. **容器化单实例受控部署模板：** 新增 `ops/deploy/{Dockerfile.example,.dockerignore.example,fly.toml.example,render.yaml.example}` 并更新 `ops/deploy/README.md`，在不改动 `api/server.ts` 回环与同源防线的前提下，通过容器内轻量 `caddy` 将平台 `:$PORT`（默认 `8080`）受控桥接至 `127.0.0.1:4317`，锁定单实例 `1 GB` SQLite 持久卷。
+  5. **阶段报告与全套验证：** 新增 `review/phase7.md`；构建、Node `37/37`、SSR + JSDOM/Canvas `5/5`、`release-check.mjs`、`pack-public.mjs` 及 `verify_report.py` 全部零失败。
+- **待做（需物理设备、真人参与或参赛者外部操作，未虚报完成）：**
+  1. **实体手机真机四项待验（UX1 / A07）：** 动态视口与软键盘、`navigator.share` 原生分享面板、相册权限拒绝回退及移动读屏（如需同 Wi-Fi 局域网手机直连，另行授权本机局域网调试开关）。
+  2. **真人无提示双会话试用（VAL1 / A09）：** 当前实测 `0 / 5`，使用 `design/participant-card.en.md` 与 `design/usability.md` 组织 5–8 名独立成年人执行并匿名记录。
+  3. **参赛者合规核实与授权上线提交（LEG1 / A08 / DOC1 / PUB1）：** 参赛者确认资格及规则边界（可参考 `review/organizer-inquiry.en.md`）后，按 `ops/deploy/README.md` 部署受控 HTTPS 实例采集 14 天 `trial` 用量、在 Kaggle 干净内核实跑 `ml/pawrelay.ipynb`、上传视频与公开代码，最后向 `submission/writeup.md` 回填公开 URL 并保存提交回执。
+- **只许改的文件范围（下一段接力建议）：**
+  - **场景 A（回填真机核验或真人试用匿名结果）：** `design/usability.md`、`review/phase4.md`、`PROGRESS.md`、`ISSUES.md`、`TASK_BOARD.md`、`HANDOFF.md`。
+  - **场景 B（开启同 Wi-Fi 局域网真机调试开关）：** `api/server.ts`、`tests/ledger.test.ts`、`ops/部署说明.md`、`review/phase4.md` 及四份共享记录。
+  - **场景 C（获上线授权后回填公开链接、实测摘要或修复真人试用暴露的 UI 卡点）：** 由主控或参赛者按实际需求显式指定 `submission/writeup.md`、`README.md`、`LICENSE` 或 `web/src/*` 具体文件及四份共享记录。
+- **完成标准（下一段接续）：**
+  - 改动后 `pnpm build`、`pnpm test`（≥ 37 项）、`pnpm check:ui`、`pnpm check:release`、`pnpm pack:public`、`pnpm test:browser`（≥ 22 项）及 `python3 ml/tests/verify_report.py` 全部零失败；实测与模拟持续分列且零 PII。
+- **禁止事项：**
+  - 禁止并行写同一文件、向外部上传私有代码或受限比赛数据、修改冻结模型参数（`ml/export/*`）或重开留出集调参、以自动化脚本或自测冒充真人试用、发起真实收付款、未经参赛者明确授权擅自联网部署/发布或提交。
+- **本段改动清单：**
+  - `design/participant-card.en.md`
+  - `design/usability.md`
+  - `ops/pack-public.mjs`
+  - `ops/release-check.mjs`
+  - `ops/deploy/.dockerignore.example`
+  - `ops/deploy/Dockerfile.example`
+  - `ops/deploy/fly.toml.example`
+  - `ops/deploy/render.yaml.example`
+  - `ops/deploy/README.md`
+  - `package.json`
+  - `review/organizer-inquiry.en.md`
+  - `review/phase7.md`
+  - `PROGRESS.md`
+  - `ISSUES.md`
+  - `TASK_BOARD.md`
+  - `HANDOFF.md`

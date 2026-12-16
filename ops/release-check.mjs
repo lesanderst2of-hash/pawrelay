@@ -32,6 +32,26 @@ for (const f of ['dm-sans.txt', 'fraunces.txt', 'lucide-react.txt', 'react.txt',
   assert.ok(existsSync(p) && statSync(p).size > 200, `Missing bundled license: ops/licenses/${f}`)
 }
 
+// 1b. Participant task card must remain free of UI button spoilers and moderator failure codes
+const participantCard = read('design/participant-card.en.md')
+for (const taskId of ['T1.', 'T2.', 'T3.', 'T4.', 'T5.', 'S1.', 'S2.', 'S3.', 'S4.']) {
+  assert.ok(participantCard.includes(taskId), `Participant card missing prompt ${taskId}`)
+}
+for (const spoiler of [
+  'Continue with',
+  'Simulate payment',
+  'Pass the relay',
+  'Cover the rest',
+  'Try as a friend',
+  'Test ledger',
+  'F-T1-',
+  'F-T2-',
+  'F-T3-',
+  'F-T4-',
+]) {
+  assert.ok(!participantCard.includes(spoiler), `Participant card must not leak UI spoiler: ${spoiler}`)
+}
+
 // 2. Git tracked file hygiene: zero restricted data, zero secrets, zero local user paths or personal emails
 const tracked = execFileSync('git', ['ls-files', '-z'], { cwd: root, encoding: 'utf8' })
   .split('\0')

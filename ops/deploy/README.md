@@ -42,3 +42,11 @@ python3 ml/tests/verify_report.py
    node ops/cost.ts 1000 5 4.5
    ```
    汇报时必须将 **实测 14 日日志 / 真实云账单（或免费层控制台截图）** 与 **`ops/cost.ts` 的千人月活情景假设** 分列展示，不得把免费层额度或模拟金额写成实收账单。
+
+## 4. 容器化与托管平台模板（Docker / Fly.io / Render）
+
+若不采用裸机 VPS，而是在获授权后使用容器托管平台，可参考同目录下的四个模板：
+
+- [Dockerfile.example](Dockerfile.example) 与 [.dockerignore.example](.dockerignore.example)：第一阶段使用 `node:24-bookworm-slim` 构建前端静态资源；运行阶段以非特权 `node` 用户在容器内启动 `api/server.ts`（仍固定监听 `127.0.0.1:4317`），并由内置轻量 `caddy` 在容器 `:8080` 端口限制请求体 `≤ 32 KB` 后反向代理至 `127.0.0.1:4317`。该设计**无需改动 `api/server.ts` 任何回环绑定与 `Host` / `Origin` 校验逻辑**即可对接云平台边缘 HTTPS 负载均衡。
+- [fly.toml.example](fly.toml.example) 与 [render.yaml.example](render.yaml.example)：均强制限定 **单实例（`numInstances: 1` / 单挂载卷）** 并挂载 `1 GB` 持久化磁盘到 `/data`（`PAW_DATA=/data`、`PAW_USAGE=trial`）。因应用采用单机 SQLite WAL，**严禁水平扩展为多实例**，以免产生分叉账本。
+- 构建镜像前请先将 `.dockerignore.example` 复制为根目录 `.dockerignore`（或构建后清理），并将 `PAW_PUBLIC_ORIGIN` 替换为真实获批的 `https://` 域名（无末尾斜杠）。
