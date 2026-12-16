@@ -21,3 +21,4 @@
 - AG8 · Gemini 4 Neon XHigh 经 MCP 返回 15 段英文旁白，主控依据真实指标和模拟金额校订。本地两个会话彩排通过，已启动正式录制。
 - v0.4.0 · AG9 只读建议已复核。主控完成本机双会话实录、英文配音和 168 秒剪辑，解码 4200 帧，修复两处闪白。构建、Node 37/37、浏览器 20/20、DOM 通过。4317 服务升级前已备份，九张业务表逐行一致，daily_usage 记录两次请求变化，quick_check 正常，无外键错误。
 - 第四阶段 · 落盘可执行双会话试用脚本、14 类失败点编码及实测/模拟分列记录表（design/usability.md 与 review/phase4.md）。浏览器回归扩至 22/22（Chromium 151.0.7922.34 与 WebKit 26.5 各 11/11），消解 .file-picker 键盘聚焦待查项并覆盖放弃预留、RM5 首捐非预选补齐、预览与自开过滤、并发旧报价刷新、/evidence 漏斗对账及重置失效。构建、Node 37/37、DOM 5/5、模型复核 0 失败 3 警告及 PAW_USAGE=trial 隔离烟雾测试通过。实体手机四项检查标待验，真人试用实测仍为 0/5。
+- 第五阶段 · 完成离线提交材料与公开包合规预检（review/phase5.md）。核实 submission/writeup.md 共 1,104 词（余量约 396 词）且 18 项定量指标与 ml/report/final.json、contracts 完全一致；ml/pawrelay.ipynb 7 个代码格顺序执行零报错、零原始记录或 RescuerID 泄露；PawRelay.mp4 时长 168.0s（1280×920 H.264+AAC，faststart=True）且 15 段字幕一致；全仓 137 个跟踪文件与 Git 历史零密钥、零本地用户路径与零受限数据。定位公开前待办三项：根目录缺开源 LICENSE（须排除第三方照片/字体再许可）、Notebook discover() 路径建议补无 adoption 字样兜底、公开库建议区分 storyboard.mp4 与正式实录。

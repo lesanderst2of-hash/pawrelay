@@ -59,3 +59,31 @@
   - `ISSUES.md`
   - `TASK_BOARD.md`
   - `HANDOFF.md`
+
+## 第五阶段 · 离线提交预检与公开包合规审计检查点（2026-12-17 · Antigravity）
+
+- **当前阶段：** 第五阶段“离线提交预检与公开包合规审计”已完成（基线 `c7fd1e0`）；全量离线材料、数据口径与隐私边界已复核闭环，进入公开前许可证/路径微调、真机与真人试用、以及获参赛者授权后的在线部署阶段。
+- **已完成：**
+  1. 新增 `review/phase5.md`：
+     - **Writeup 与字幕对账：** 核实 `submission/writeup.md` 共 `1,104` 词（去标题正文 `1,057` 词，满足 `≤ 1,500` 词限制并留约 `396` 词空间补公开链接与实测摘要）；文中及 `submission/PawRelay.srt` 共 `18` 项实验、排序回放、账本与千人月活成本情景数字同 `ml/report/final.json`、`contracts/{money,scenarios}.ts`、`submission/demo-trace.json` 100% 一致。
+     - **Notebook 与媒体资产核验：** `ml/pawrelay.ipynb` 含 16 个单元格（7 个代码格执行序号 `1..7` 连续、零报错、零原始记录及零 32 位 `RescuerID` 泄露）；`submission/PawRelay.mp4` 实测时长 `168.0s`（低于 180s 上限）、`1280×920` H.264 + AAC、`faststart=True`；封面（`1600×900`）、分享卡（`800×800`）与四档视口截图尺寸合规且临时标识已遮罩。
+     - **隐私泄露扫描与许可证盘点：** 扫描全部 137 个 Git 跟踪文件及历史提交记录，确认零密钥、零本地用户路径（`/Users/...`）、零个人邮箱及零 `.csv`/`.sqlite`/`.data` 受限文件；核对 13 项直接运行/开发依赖均为宽松许可（MIT / ISC / Apache-2.0 / OFL-1.1）。
+  2. 复跑离线测试均无回归：`node --test tests/*.test.ts` `37/37`、`node ops/render-check.mjs && node ops/ui/run.mjs` `5/5`、`python3 ml/tests/verify_report.py` `0` 失败 `3` 既有警告（结合第四阶段 Playwright `22/22`）。
+- **待做（含审计发现的范围外待办项，未越界顺手改）：**
+  1. **`P0-1` 补充开源 `LICENSE` 与第三方素材边界声明（公开仓库前必办）：** 由参赛者选定合规 OSI 开源许可证（如 MIT 或 Apache-2.0），新增根目录 `LICENSE` 并更新 `package.json` 许可字段，明确开源许可仅适用于项目原创代码，不对 `web/public/pets/*.jpg`（Pexels License）与内置字体（`OFL-1.1`）做二次授权。
+  2. **`P1-1` Kaggle 输入路径自动发现兜底（公开 Notebook 复跑前建议）：** `ml/train.py` 与 `ml/pawrelay.ipynb` 的 `discover()` 当前要求 `/kaggle/input` 下路径名含 `'adoption'` 子串；若赛事挂载路径为 `/kaggle/input/petfinder-ai-fur-good/train.csv`，建议追加表头 `COLUMNS` 校验兜底（不改任何筛选逻辑与冻结模型参数）并在 Kaggle 干净内核复跑验收。
+  3. **`P1-2` / `P2-1` 公开链接回填与目录整理：** 获授权上线后向 `submission/writeup.md` 补入在线站点、公开 GitHub、Kaggle Notebook 与 YouTube 链接；确认公开分支是否移除或归档早期静音预演 `submission/storyboard.mp4` 及是否补充英文根 `README` 评委指引。
+  4. **延续第四阶段待验与待授权项：** 实体手机四项待验（UX1 / A07，真机直连注意 `api/server.ts` 仅绑定 `127.0.0.1` 与 `Host` 校验）、5–8 人无提示双会话真人试用（VAL1 / A09，当前 `0 / 5`）、参赛资格与早期外部 AI 助手规则边界确认（LEG1）、获授权后的受控 HTTPS 部署与 14 天 `trial` 用量采集（A08 / PUB1）。
+- **只许改的文件范围（下一段接力建议）：**
+  - 若推进公开包合规补齐（`P0-1` + `P1-1` + 英文评委入口）：由主控或参赛者授权修改 `LICENSE`、`package.json`、`README.md`、`ml/train.py`、`ml/make_notebook.py`（注意保留已执行 `ml/pawrelay.ipynb` 输出或重新干净执行）及四份共享记录。
+  - 若推进局域网真机测试或回填真机/真人试用结果：按第四阶段约定仅改显式授权的 `api/server.ts`、`tests/ledger.test.ts` 或 `design/usability.md`、`review/phase4.md` 及四份共享记录。
+- **完成标准（下一段接续）：**
+  - 所选方向的授权文件修改通过全量测试（Node `37/37`、Playwright `22/22`、`verify_report.py` `0` 失败且冻结模型哈希 `pr-lightgbm-db08cdcae5` 不变），第三方资产不重授权边界清晰，实测与模拟继续严格分列且零 PII。
+- **禁止事项：**
+  - 禁止并行写同一文件、向外部上传私有代码或受限比赛数据、修改冻结模型参数（`ml/export/*`）或基于留出集调参、以自动化脚本冒充真人试用、发起真实收付款、未经参赛者明确授权擅自联网部署/发布或提交。
+- **本段改动清单：**
+  - `review/phase5.md`
+  - `PROGRESS.md`
+  - `ISSUES.md`
+  - `TASK_BOARD.md`
+  - `HANDOFF.md`
