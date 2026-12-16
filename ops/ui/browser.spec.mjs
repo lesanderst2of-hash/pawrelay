@@ -173,8 +173,119 @@ test('keyboard only checkout, share link and return focus', async ({ page: p, br
   await enter('Simulate payment')
   await enter('Pass the relay')
   await expect(p.getByRole('dialog')).toBeVisible()
+  const picker = p.getByLabel('Add pet photo')
+  let reachedPicker = false
+  for (let i = 0; i < 16; i++) {
+    if (await picker.evaluate((e) => e === document.activeElement)) {
+      expect(await picker.evaluate((e) => getComputedStyle(e.parentElement).outlineStyle)).not.toBe('none')
+      reachedPicker = true
+      break
+    }
+    await p.keyboard.press(
+      browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab',
+    )
+  }
+  expect(reachedPicker).toBe(true)
   await p.keyboard.press('Escape')
   await expect(button(p, 'Pass the relay')).toBeFocused()
+})
+
+test('trial protocol: decline release, preview filter, stale quote and reset link', async ({
+  page: a,
+  browser,
+}) => {
+  const errors = []
+  a.on('pageerror', (e) => errors.push(e.message))
+  await a.goto(base + '/p/milo')
+  await show(a, 'RM17.80 still needed')
+  await button(a, 'Continue with RM10.00').click()
+  await show(a, 'RM8.70 reserved · RM9.10 available to cover')
+  await button(a, 'Cancel & simulate failure').click()
+  await show(a, 'Payment failed')
+  await show(a, 'No funds added. Your reservation has been released.')
+  await show(a, 'RM17.80 still needed')
+  await button(a, 'Try again').click()
+
+  await a.getByRole('button', { name: 'RM5', exact: true }).click()
+  await button(a, 'Continue with RM5.00').click()
+  await button(a, 'Simulate payment').click()
+  await show(a, 'RM56.05 net raised')
+  await show(a, 'RM13.95 still needed')
+  await button(a, 'Pass the relay').click()
+  const url = await a.getByLabel('Relay link').inputValue()
+  await a.keyboard.press('Escape')
+
+  const prev = await a.context().newPage()
+  prev.on('pageerror', (e) => errors.push(e.message))
+  const prevOpen = prev.waitForResponse((r) => r.url().endsWith('/api/v1/events') && r.status() === 200)
+  await prev.goto(url + '?preview=friend')
+  await show(prev, 'Friend preview · Separate session')
+  await prevOpen
+  await prev.close()
+
+  const self = await a.context().newPage()
+  self.on('pageerror', (e) => errors.push(e.message))
+  const selfOpen = self.waitForResponse((r) => r.url().endsWith('/api/v1/events') && r.status() === 200)
+  await self.goto(url)
+  await show(self, 'Shared food budget')
+  await expect(self.getByRole('link', { name: 'All pets' })).toHaveCount(0)
+  await selfOpen
+  await self.close()
+
+  const friendCtx = await browser.newContext({
+    viewport: { width: 360, height: 800 },
+    isMobile: true,
+    hasTouch: true,
+  })
+  try {
+    const b = await friendCtx.newPage()
+    b.on('pageerror', (e) => errors.push(e.message))
+    const friendOpen = b.waitForResponse((r) => r.url().endsWith('/api/v1/events') && r.status() === 200)
+    await b.goto(url)
+    await show(b, 'RM13.95 still needed')
+    await friendOpen
+    await expect(b.getByRole('button', { name: 'RM10', exact: true })).toHaveAttribute('aria-pressed', 'true')
+    await expect(button(b, 'Cover the rest')).toHaveAttribute('aria-pressed', 'false')
+    await button(b, 'Cover the rest').tap()
+    await show(b, 'Continue with RM15.41')
+
+    await button(a, 'New donation').click()
+    await a.getByRole('button', { name: 'RM5', exact: true }).click()
+    await button(a, 'Continue with RM5.00').click()
+    await button(a, 'Simulate payment').click()
+    await show(a, 'RM59.90 net raised')
+
+    await button(b, 'Continue with RM15.41').tap()
+    await show(b, 'The remaining amount changed. Review the new total before continuing.')
+    await button(b, 'Use updated quote · RM11.44').tap()
+    await button(b, 'Continue with RM11.44').tap()
+    await button(b, 'Simulate payment').tap()
+    await show(b, 'Fully funded')
+
+    await a.goto(base + '/evidence')
+    for (const [label, expected] of [
+      ['1 · Unique visits', '1'],
+      ['2 · Started checkout', '1'],
+      ['3 · Active donors', '1'],
+      ['Visitor conversion', '100.0%'],
+      ['Active relay orders', '1'],
+      ['Simulated relay net', 'RM10.10'],
+      ['Filtered link opens', '2'],
+    ]) {
+      await expect(a.locator('.line').filter({ hasText: label }).locator('b')).toHaveText(expected)
+    }
+
+    await a.goto(base + '/demo')
+    await button(a, 'Reset demo').click()
+    await button(a, 'Reset my demo').click()
+    await show(a, 'Find a pet like yours')
+    await b.reload()
+    await show(b, 'Unable to open this project')
+    await show(b, 'Ask the sender for a new link')
+  } finally {
+    await friendCtx.close()
+  }
+  expect(errors).toEqual([])
 })
 
 // The initiator and friend use unrelated engines, cookie jars and viewports.

@@ -31,3 +31,31 @@
 本段改动包括根目录七份记忆、README、requirements、package.json、.gitignore，api/{store.ts,server.ts,schema.sql}，web/src/{api.ts,Studio.tsx,Detail.tsx,style.css}，tests/ledger.test.ts，ops 下四份结果、素材来源、ui/record.mjs 与 film 脚本，review/{phase3,rules,dispatch}.md，submission 下 demo-trace、writeup、PawRelay.mp4 和 srt。构建产物随压缩包分发，不进入 Git。
 
 下一段为实体设备与试用准备。先读七份记录，核对 git log 和 git diff。仅允许修改 design/usability.md、review/phase4.md、ops/ui/browser.spec.mjs 及进度、问题、任务和交接记录。完成标准为可执行的两会话试用脚本、可匿名记录的完成率和失败点、实测与模拟分列，浏览器回归无新增失败。其他代码修复由主控重新划定范围。禁止并行写同一文件、上传私有代码或数据、修改冻结模型、以脚本冒充真人、真实收付款、擅自联网发布或提交。实体设备不可用时标待验。交班时更新本文件并提交检查点。
+
+## 第四阶段 · 实体设备与试用准备检查点（2026-12-17 · Antigravity）
+
+- **当前阶段：** 第四阶段“实体设备与试用准备”已完成本机交付与回归核验；进入待实体真机接入、参赛者组织真人独立试用（A09）及合规授权核查阶段。
+- **已完成：**
+  1. 更新 `design/usability.md`：补全独立 `PAW_USAGE=trial`（端口 `4321`、`local-run/trial` 数据隔离）启动与导出命令、双浏览器无痕清场规范（换人关闭无痕窗口而非点 `Reset demo` 级联删除试用库记录）、`RM5`/`RM10` 首捐对应的 `RM11.00` 补齐预选分支核对表、14 项失败点标准化编码（`F-T1-*` 至 `F-S4-*`）与匿名完成率公式，并将真人实测空表（`0 / 5`）与自动化模拟/真机待验表严格分列。
+  2. 扩展 `ops/ui/browser.spec.mjs`：用例由 20 项增至 22 项（隔离 Chromium `151.0.7922.34` 与 WebKit `26.5` 各 11/11 通过，无新增失败），实测消解 `.file-picker` 文件框双引擎键盘聚焦与焦点环待查项，并新增试用协议回归（放弃支付释放预留、`RM5` 首捐非预选补齐、同浏览器 `?preview=friend` 与自开过滤、并发旧报价刷新确认、`/evidence` 接力漏斗对账及重置后旧接力链接失效提示）。
+  3. 新增 `review/phase4.md`：建立模拟列与真机/真人实测列分列验收报告，记录 `api/server.ts` 本机 `127.0.0.1` 与 `Host` 限制下的三种合规真机/双会话路径及四项实体设备待验清单。
+  4. 离线全量复核通过：`tsc -p tsconfig.json && vite build` 通过，`node --test tests/*.test.ts` `37/37`，`node ops/render-check.mjs && node ops/ui/run.mjs` `5/5`，Playwright `22/22`，`python3 ml/tests/verify_report.py` `0` 失败 `3` 既有警告，`PAW_USAGE=trial` 烟雾验证通过。
+- **待做（含范围外观察，未越界顺手改）：**
+  1. **实体手机四项待验（UX1 / A07）：** 当前无已连接物理手机且未授权公网 HTTPS。接入真机后需核验：（a）iOS Safari / Android Chrome 动态视口与软键盘弹起下 `dialog`（`90dvh`）滚动与按钮可见性；（b）`navigator.share` / `navigator.canShare({ files })` 调起系统原生分享面板传 `pawrelay.png` + 接力链接及取消回退；（c）系统相册权限拒绝回退与剪贴板授权行为；（d）VoiceOver / TalkBack 读屏焦点顺序。注意范围外观察：`api/server.ts` 仅监听 `127.0.0.1` 且拒绝局域网 IP `Host`（返回 `403 Local access only.`），Android 真机可直接用 `adb reverse tcp:4321 tcp:4321` 走回环验收，iPhone 真机或双手机跨网测试须在获授权后配置 HTTPS 反向代理 `PAW_PUBLIC_ORIGIN`（或由主控决定是否单开开发态局域网开关范围）。
+  2. **真人无提示双会话试用（VAL1 / A09）：** 当前实测 `0 / 5`。由参赛者按 `design/usability.md` 招募 5–8 名独立成年人执行并填表 A；若首批通过 `< 4/5`，按最高频 `S0` 失败点编码由主控重新划定 `web/src/` 修复范围并开启新批次重测。
+  3. **合规确认、14 天成本记录与公开材料（LEG1 / A08 / DOC1 / PUB1）：** 待参赛者核实个人资格、早期外部 AI 助手审查私有代码的规则适用边界及素材许可并给出明确授权后，再部署在线环境、连续记录 14 天 `trial` 用量、在 Kaggle 干净环境复跑公开 Notebook 并核对提交材料。
+- **只许改的文件范围（下一段接力建议）：**
+  - 若下一段仅回填真机核验与首批真人匿名试用结果：仅允许修改 `design/usability.md`、`review/phase4.md`、`PROGRESS.md`、`ISSUES.md`、`TASK_BOARD.md`、`HANDOFF.md`。
+  - 若真机或真人试用暴露前端/服务缺陷需改代码：须先由主控在 `HANDOFF.md` 显式划定允许修改的 `web/src/`、`api/` 或 `tests/` 文件范围后再执行。
+- **完成标准（下一段接续）：**
+  - 实体手机四项待验清单给出真机实测结论；首批 5 名独立真人受试者无提示完成率达到 `≥ 4/5`（或如实记录未达标编码并完成新批次复测）；真机/真人实测数据与模拟数据持续严格分列且零 PII；全部回归测试零失败。
+- **禁止事项：**
+  - 禁止并行写同一文件、向外部上传私有代码或受限比赛数据、修改冻结模型（`ml/export/*`）或反复打开留出集选模、以自动化脚本或自测冒充真人试用记录、发起真实收付款、未经参赛者明确授权擅自联网部署/发布或提交。
+- **本段改动清单：**
+  - `design/usability.md`
+  - `ops/ui/browser.spec.mjs`
+  - `review/phase4.md`
+  - `PROGRESS.md`
+  - `ISSUES.md`
+  - `TASK_BOARD.md`
+  - `HANDOFF.md`
