@@ -1,0 +1,38 @@
+{
+  "name": "pawrelay",
+  "private": true,
+  "version": "0.3.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "test:browser": "playwright test -c ops/ui/browser.config.mjs",
+    "build": "tsc -p tsconfig.json && vite build",
+    "start": "node api/server.ts",
+    "test": "node --test tests/*.test.ts",
+    "check:ui": "node ops/render-check.mjs && node ops/ui/run.mjs",
+    "boards": "node ops/ui/run.mjs boards",
+    "trace": "node ops/demo-trace.ts",
+    "cost": "node ops/cost.ts",
+    "usage": "node ops/usage.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.2.0",
+    "@fontsource-variable/fraunces": "^5.2.0",
+    "lucide-react": "^0.562.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "0.1.80",
+    "@playwright/test": "1.62.1",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "jsdom": "^26.1.0",
+    "typescript": "~5.9.3",
+    "vite": "^7.3.0"
+  }
+}

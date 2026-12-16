@@ -1,0 +1,417 @@
+import { test, type TestContext } from 'node:test'
+import { strict as assert } from 'node:assert'
+import { once } from 'node:events'
+import { mkdtempSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import { Ledger, token } from '../api/store.ts'
+import { serve } from '../api/server.ts'
+import { net, fill } from '../contracts/money.ts'
+import milo from '../contracts/milo.json' with { type: 'json' }
+import type { Project } from '../contracts/v1.ts'
+
+async function setup(t: TestContext) {
+  let time = Date.now()
+  const ledger = new Ledger(':memory:', () => time)
+  const server = serve(ledger)
+  server.listen(0, '127.0.0.1')
+  await once(server, 'listening')
+  t.after(() => server.close())
+  const address = server.address()
+  assert.ok(address && typeof address === 'object')
+  const base = 'http://127.0.0.1:' + address.port + '/api/v1'
+  function client() {
+    let cookie = ''
+    return async (
+      path: string,
+      b?: object,
+      expected = 200,
+      k = token(),
+      method = b ? 'POST' : 'GET',
+    ) => {
+      const res = await fetch(base + path, {
+        method,
+        headers: { cookie, 'Content-Type': 'application/json', 'Idempotency-Key': k },
+        body: b ? JSON.stringify(b) : undefined,
+      })
+      cookie = res.headers.get('set-cookie')?.split(';')[0] ?? cookie
+      const json = (await res.json()) as any
+      assert.equal(
+        res.status,
+        expected,
+        path + ' ' + (json.error ? JSON.stringify(json.error) : res.status),
+      )
+      if (expected !== 200) assert.ok(json.error.code)
+      return json
+    }
+  }
+  const a = client(),
+    b = client(),
+    c = client()
+  const demo = await a('/demos', {})
+  const start = demo.projects[0]
+  const reserve = (p: Project, grossSen: number, shareCode?: string) => ({
+    projectId: p.id,
+    grossSen,
+    revision: p.revision,
+    shareCode,
+  })
+  async function donate() {
+    const { order } = await a('/orders', reserve(start, 1000))
+    return a('/orders/' + order.id + '/simulate', { outcome: 'paid' })
+  }
+  return {
+    a,
+    b,
+    c,
+    ledger,
+    demo,
+    start,
+    reserve,
+    donate,
+    advance: () => {
+      time += 600001
+    },
+  }
+}
+
+test('A04 · integer fees and smallest possible exact quote', () => {
+  assert.equal(fill(0), null)
+  for (let i = 1; i <= 100000; i++) {
+    const g = fill(i)!
+    assert.equal(net(g), i)
+    assert.ok(net(g - 1) < i)
+  }
+})
+test('A04 · seeded receipts, retry keys, replay ten times after refresh', async (t) => {
+  const { a, demo, start, reserve } = await setup(t)
+  assert.equal(demo.projects.length, 8)
+  assert.deepEqual(start, milo as Project)
+  assert.equal((await a('/projects/milo/orders')).orders.length, 6)
+  const pay = reserve(start, 1000)
+  const { order, project } = await a('/orders', pay, 200, 'hold-one')
+  assert.equal(project.reservedNetSen, 870)
+  assert.equal(order.feeSen, 130)
+  assert.equal((await a('/orders', pay, 200, 'hold-one')).order.id, order.id)
+  await a('/orders', { ...pay, grossSen: 500 }, 409, 'hold-one')
+  await a('/orders', pay, 409)
+  const route = '/orders/' + order.id + '/simulate'
+  await a(route, { outcome: 'paid', netSen: 5000 }, 400)
+  const result = await a(route, { outcome: 'paid' }, 200, 'paid')
+  assert.equal(result.project.netSen, 6090)
+  assert.equal(result.project.fillGrossSen, 1041)
+  for (let i = 0; i < 10; i++)
+    assert.deepEqual(await a(route, { outcome: 'paid' }, 200, i % 2 ? 'paid' : token()), result)
+  assert.equal((await a('/projects/milo/orders')).orders.length, 7)
+  assert.equal((await a('/demos', {})).projects[0].netSen, 6090)
+})
+test('A05/A06 · two independent relay visitors compete, refund, attribution, reset isolation', async (t) => {
+  const { a, b, c, demo, ledger, donate, reserve } = await setup(t)
+  const { project } = await donate()
+  const { shareCode } = await a('/projects/milo/relays', {})
+  const relay = '/relays/' + shareCode
+  const other = await c('/demos', {})
+  const open = async (visit: typeof a) =>
+    visit('/events', { eventId: token(), type: 'relay_open', projectId: 'milo', shareCode })
+  assert.equal((await a(relay)).project.netSen, 6090)
+  assert.equal((await open(a)).accepted, false)
+  for (const visit of [b, c]) {
+    assert.equal((await visit(relay)).project.netSen, 6090)
+    assert.equal((await open(visit)).accepted, true)
+    assert.equal((await open(visit)).accepted, false)
+  }
+  await b('/projects/milo/orders', undefined, 403)
+  await b('/projects/milo/updates', { text: 'wrong' }, 403)
+  await b('/projects/milo', { revision: project.revision, pet: milo.pet }, 403, token(), 'PATCH')
+  await b('/demos/' + demo.demoId + '/reset', {}, 403)
+  await b('/orders', reserve(project, 1042, shareCode), 409)
+  const pay = reserve(project, 1041, shareCode)
+  const race = await Promise.allSettled([b('/orders', pay), c('/orders', pay)])
+  assert.equal(race.filter((r) => r.status === 'fulfilled').length, 1)
+  const index = race.findIndex((r) => r.status === 'fulfilled')
+  const { order } = (race[index] as PromiseFulfilledResult<any>).value
+  assert.match((race[1 - index] as PromiseRejectedResult).reason.message, /STALE_QUOTE/)
+  const winner = [b, c][index],
+    loser = [c, b][index]
+  await loser('/orders/' + order.id, undefined, 403)
+  const held = (await a('/projects/milo')).project
+  assert.equal(held.reservedNetSen, 910)
+  assert.equal(held.status, 'open')
+  assert.equal(held.fillGrossSen, null)
+  const { project: done } = await winner('/orders/' + order.id + '/simulate', { outcome: 'paid' })
+  assert.equal(done.netSen, 7000)
+  assert.equal(done.status, 'funded')
+  assert.equal(order.feeSen, 131)
+  assert.equal((await a('/metrics')).netSen, 910)
+  assert.equal((await a('/metrics')).visits, 2)
+  await winner('/orders/' + order.id + '/refund', {}, 403)
+  for (let i = 0; i < 2; i++)
+    assert.equal((await a('/orders/' + order.id + '/refund', {})).project.netSen, 6090)
+  assert.equal(ledger.one('SELECT count(*) n FROM reversals')!.n, 1)
+  assert.equal((await a('/metrics')).donors, 0)
+  assert.equal((await b(relay)).project.fillGrossSen, 1041)
+  const update = 'Test <script> example'
+  await a('/projects/milo/updates', { text: update })
+  assert.equal((await b(relay)).updates[0].text, update)
+  const reset = await a('/demos/' + demo.demoId + '/reset', {})
+  assert.deepEqual(reset.projects[0], milo)
+  assert.equal((await c('/demos', {})).demoId, other.demoId)
+  await b(relay, undefined, 404)
+})
+test('A05 · failed and expired reservations release once, late confirmations rejected', async (t) => {
+  const { a, start, reserve, advance, ledger } = await setup(t)
+  let r = await a('/orders', reserve(start, 1938))
+  r = await a('/orders/' + r.order.id + '/simulate', { outcome: 'failed' })
+  assert.equal(r.project.availableNetSen, 1780)
+  r = await a('/orders', reserve(r.project, 1938))
+  advance()
+  await a('/orders/' + r.order.id + '/simulate', { outcome: 'paid' }, 409)
+  assert.equal(ledger.order(r.order.id).status, 'expired')
+  assert.equal((await a('/orders/' + r.order.id)).order.status, 'expired')
+  assert.equal((await a('/projects/milo')).project.availableNetSen, 1780)
+})
+test('A01 · new pet validation, modification, stale edits, daily impressions', async (t) => {
+  const { a } = await setup(t)
+  const data = {
+    name: 'Bao',
+    pet: milo.pet,
+    beneficiary: milo.beneficiary,
+    budgetNote: 'Test',
+    targetNetSen: 2000,
+  }
+  for (const pet of [
+    { ...milo.pet, ageMonths: 361 },
+    { ...milo.pet, species: 'owl' },
+    { ...milo.pet, ageMonths: 0.5 },
+  ]) {
+    await a('/projects', { ...data, pet }, 400)
+  }
+  const { project } = await a('/projects', data)
+  const path = '/projects/' + project.id
+  const req = { pet: { ...milo.pet, species: 'dog', ageMonths: 0 }, revision: 1 }
+  assert.equal((await a(path, req, 200, token(), 'PATCH')).project.pet.species, 'dog')
+  await a(path, req, 409, token(), 'PATCH')
+  for (let i = 0; i < 2; i++)
+    await a('/events', { eventId: token(), projectId: project.id, type: 'impression' })
+  assert.equal((await a(path)).project.views7d, 1)
+})
+test('SQLite persists after process restart', (t) => {
+  const dir = mkdtempSync(join(tmpdir(), 'pr-test-'))
+  t.after(() => rmSync(dir, { force: true, recursive: true }))
+  const filename = join(dir, 'data.db')
+  let db = new Ledger(filename)
+  const req = (path: string, body: object) =>
+    db.handle({
+      path,
+      method: 'POST',
+      body,
+      key: token(),
+      origin: 'http://localhost',
+      visitor: 'q',
+      preview: false,
+    })
+  req('/demos', {})
+  const { order } = req('/orders', { projectId: 'milo', revision: 1, grossSen: 1000 })
+  req('/orders/' + order.id + '/simulate', { outcome: 'paid' })
+  db.db.close()
+  db = new Ledger(filename)
+  assert.equal(req('/demos', {}).projects[0].netSen, 6090)
+  db.db.close()
+})
+
+test('A06 · retrying a tracked event does not create new credit or change the original result', async (t) => {
+  const { a, ledger } = await setup(t)
+  const event = { eventId: token(), projectId: 'milo', type: 'impression' }
+  assert.deepEqual(await a('/events', event, 200, 'view'), { accepted: true })
+  assert.deepEqual(await a('/events', event, 200, 'view'), { accepted: true })
+  assert.equal(
+    (await a('/events', { ...event, type: 'detail_view' }, 409, 'view')).error.code,
+    'KEY_REUSED',
+  )
+  assert.deepEqual(await a('/events', event), { accepted: false })
+  assert.equal(ledger.one('SELECT COUNT(*) AS n FROM events WHERE eventId=?', event.eventId)!.n, 1)
+})
+test('A01 · new cat and dog, no image, no client budget change, simulated receipt', async (t) => {
+  const { a, reserve } = await setup(t)
+  for (const [species, ageMonths] of [
+    ['cat', 0],
+    ['dog', 360],
+  ] as const) {
+    const data = {
+      name: 'Nova',
+      pet: { ...milo.pet, species, ageMonths },
+      beneficiary: milo.beneficiary,
+      budgetNote: 'Food',
+      targetNetSen: 2000,
+    }
+    const { project } = await a('/projects', data)
+    await a(
+      '/projects/' + project.id,
+      { pet: data.pet, revision: project.revision, targetNetSen: 9000 },
+      400,
+      token(),
+      'PATCH',
+    )
+    const { order } = await a('/orders', reserve(project, 1000))
+    const done = await a('/orders/' + order.id + '/simulate', { outcome: 'paid' })
+    assert.equal(done.project.netSen, 870)
+    assert.equal(done.project.remainingNetSen, 1130)
+  }
+})
+
+test('A08 · request aggregates omit private fields and include database activity', async (t) => {
+  const { a } = await setup(t)
+  await a('/projects/milo')
+  const report = await a('/usage')
+  assert.equal(report.mode, 'demo')
+  const [row] = report.days
+  assert.ok(row.requests >= 2 && row.rowsChanged > 0 && row.rowsReturned > 0 && row.dbBytes > 0)
+  assert.doesNotMatch(JSON.stringify(report), /visitor|shareCode|milo|petId|cookie/i)
+})
+test('A06 · simulated two-session trial: open, complete, refund, then contribute again over the same link', async (t) => {
+  const { a, b, donate, reserve } = await setup(t)
+  const { project } = await donate()
+  const { shareCode } = await a('/projects/milo/relays', {})
+  const link = '/relays/' + shareCode
+  await b(link)
+  await b('/events', { eventId: token(), projectId: 'milo', shareCode, type: 'relay_open' })
+  let p = project
+  for (let i = 0; i < 2; i++) {
+    const { order } = await b('/orders', reserve(p, p.fillGrossSen, shareCode))
+    await b('/orders/' + order.id + '/simulate', { outcome: 'paid' })
+    assert.equal((await a('/metrics')).netSen, 910)
+    if (i === 0) {
+      await a('/orders/' + order.id + '/refund', {})
+      p = (await b(link)).project
+      assert.equal(p.status, 'open')
+    }
+  }
+  assert.equal((await a('/metrics')).donors, 1)
+})
+test('A04/A06 · relay credit needs an accepted open before the order; late open, refund, reset', async (t) => {
+  const { a, b, c, demo, ledger, reserve } = await setup(t)
+  const { shareCode } = await a('/projects/milo/relays', {})
+  const link = '/relays/' + shareCode
+  const open = (v: typeof a) =>
+    v('/events', { eventId: token(), type: 'relay_open', projectId: 'milo', shareCode })
+  const give = async (v: typeof a) => {
+    const { project } = await v(link)
+    const { order } = await v('/orders', reserve(project, 1000, shareCode))
+    await v('/orders/' + order.id + '/simulate', { outcome: 'paid' })
+    return order
+  }
+  const stats = async () => {
+    const m = await a('/metrics')
+    return [m.visits, m.donors, m.orders, m.netSen]
+  }
+  assert.equal((await open(b)).accepted, true)
+  const ok = await give(b)
+  assert.deepEqual(await stats(), [1, 1, 1, 870])
+  await give(c)
+  assert.equal((await open(c)).accepted, true)
+  assert.deepEqual(await stats(), [2, 1, 1, 870])
+  await a('/orders/' + ok.id + '/refund', {})
+  assert.deepEqual(await stats(), [2, 0, 0, 0])
+  assert.equal(ledger.one('SELECT count(*) n FROM attributions')!.n, 1)
+  await a('/demos/' + demo.demoId + '/reset', {})
+  assert.equal(ledger.one('SELECT count(*) n FROM attributions')!.n, 0)
+  assert.deepEqual(await stats(), [0, 0, 0, 0])
+})
+
+test('A06 · same-millisecond open after reservation never back-credits that order', async (t) => {
+  const { a, b, ledger, reserve } = await setup(t)
+  const { shareCode } = await a('/projects/milo/relays', {})
+  const link = '/relays/' + shareCode
+  const { order } = await b('/orders', reserve((await b(link)).project, 1000, shareCode))
+  const ev = { eventId: token(), type: 'relay_open', projectId: 'milo', shareCode }
+  assert.equal((await b('/events', ev)).accepted, true)
+  await b('/orders/' + order.id + '/simulate', { outcome: 'paid' })
+  const e = ledger.one("SELECT createdAt FROM events WHERE type='relay_open'")!
+  assert.equal(e.createdAt, ledger.order(order.id).createdAt)
+  let m = await a('/metrics')
+  assert.deepEqual([m.visits, m.donors, m.orders, m.netSen], [1, 0, 0, 0])
+  const r = await b('/orders', reserve((await b(link)).project, 1000, shareCode))
+  await b('/orders/' + r.order.id + '/simulate', { outcome: 'paid' })
+  m = await a('/metrics')
+  assert.deepEqual([m.donors, m.orders, m.netSen], [1, 1, 870])
+})
+
+test('A04 · legacy DB backfill credits only opens strictly before the order', (t) => {
+  const dir = mkdtempSync(join(tmpdir(), 'pr-attr-'))
+  t.after(() => rmSync(dir, { force: true, recursive: true }))
+  const file = join(dir, 'data.db')
+  let ms = Date.parse('2026-12-10T00:00:00.000Z')
+  let db = new Ledger(file, () => ms)
+  const req = (visitor: string, path: string, body: object, method = 'POST') =>
+    db.handle({ path, method, body, key: token(), origin: 'http://localhost', visitor, preview: false })
+  req('owner', '/demos', {})
+  const { shareCode } = req('owner', '/projects/milo/relays', {})
+  const open = (v: string) =>
+    req(v, '/events', { eventId: token(), type: 'relay_open', projectId: 'milo', shareCode })
+  const pay = (v: string) => {
+    const { project } = req(v, '/relays/' + shareCode, {}, 'GET')
+    const { order } = req(v, '/orders', {
+      projectId: 'milo',
+      grossSen: 1000,
+      revision: project.revision,
+      shareCode,
+    })
+    req(v, '/orders/' + order.id + '/simulate', { outcome: 'paid' })
+  }
+  open('early')
+  ms += 1
+  pay('early')
+  pay('late')
+  open('late')
+  db.db.exec('DELETE FROM attributions; PRAGMA user_version = 2')
+  db.db.close()
+  db = new Ledger(file, () => ms)
+  const m = req('owner', '/metrics', {}, 'GET')
+  assert.deepEqual([m.visits, m.donors, m.orders, m.netSen], [2, 1, 1, 870])
+  assert.equal(db.one('SELECT count(*) n FROM attributions')!.n, 1)
+  db.db.close()
+})
+
+test('Studio · editing the species corrects the seed budget and leaves the money alone', async (t) => {
+  const { a, start } = await setup(t)
+  const { project: p } = await a(
+    '/projects/milo',
+    { pet: { ...start.pet, species: 'dog' }, revision: start.revision },
+    200,
+    token(),
+    'PATCH',
+  )
+  assert.match(p.budgetNote, /dog food/)
+  assert.equal(p.netSen, 5220)
+})
+test('Studio · production build serves calibration as PNG, HEAD returns metadata without egress', async (t) => {
+  const ledger = new Ledger(':memory:')
+  const server = serve(ledger)
+  server.listen(0, '127.0.0.1')
+  await once(server, 'listening')
+  t.after(() => server.close())
+  const address = server.address()
+  assert.ok(address && typeof address === 'object')
+  const base = 'http://127.0.0.1:' + address.port
+  const path = base + '/calibration.png'
+  const head = await fetch(path, { method: 'HEAD' })
+  assert.equal(head.headers.get('content-type'), 'image/png')
+  assert.ok(Number(head.headers.get('content-length')) > 500)
+  const res = await fetch(path)
+  const data = new Uint8Array(await res.arrayBuffer())
+  assert.equal(data.length, Number(head.headers.get('content-length')))
+  assert.deepEqual([...data.slice(0, 4)], [137, 80, 78, 71])
+  const usage = (await (await fetch(base + '/api/v1/usage')).json()) as {
+    days: { imageBytes: number }[]
+  }
+  assert.equal(usage.days[0].imageBytes, data.length)
+})
+test('Storage · refuse to downgrade a future schema', (t) => {
+  const dir = mkdtempSync(join(tmpdir(), 'pawrelay-version-'))
+  t.after(() => rmSync(dir, { recursive: true, force: true }))
+  const file = join(dir, 'version.sqlite')
+  const ledger = new Ledger(file)
+  ledger.db.exec('PRAGMA user_version = 4')
+  ledger.db.close()
+  assert.throws(() => new Ledger(file), /newer than this build/)
+})

@@ -1,0 +1,10 @@
+{
+  "id": "milo",
+  "name": "Milo",
+  "pet": {"species":"cat","ageMonths":18,"sex":"male","size":"small","primaryColor":"golden"},
+  "beneficiary": "Harbor Paws (Demo)",
+  "budgetNote": "One week of cat food. Illustrative budget only.",
+  "targetNetSen": 7000, "netSen": 5220, "reservedNetSen": 0,
+  "remainingNetSen": 1780, "availableNetSen": 1780, "fillGrossSen": 1938,
+  "views7d": 2, "status": "open", "revision": 1
+}

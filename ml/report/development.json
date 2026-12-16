@@ -1,0 +1,554 @@
+{
+  "audit": {
+    "sourceRows": 14993,
+    "sourceSHA256": "589f0edc5cac690b64e123528025f7a5a571ffa096f620260187917b1c7c6e2b",
+    "singleCatsDogs": 11565,
+    "missingGroup": 0,
+    "missingID": 0,
+    "invalidAgeOrOutcome": 0,
+    "conflictingIDsExcluded": 0,
+    "eligible": 11565,
+    "groups": 4305,
+    "minAge": 0,
+    "maxAge": 255,
+    "unknownSex": 0,
+    "unknownSize": 0
+  },
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "sklearn": "1.10.0",
+    "lightgbm": "4.7.0",
+    "pandas": "2.2.3"
+  },
+  "overlap": 0,
+  "freeze": {
+    "version": "pr-lightgbm-db08cdcae5",
+    "sourceSHA256": "589f0edc5cac690b64e123528025f7a5a571ffa096f620260187917b1c7c6e2b",
+    "rule": {
+      "seed": 42,
+      "trees": 70,
+      "depth": 4,
+      "rate": 0.045,
+      "leaves": 10,
+      "minLeaf": 90,
+      "requiredAPWins": 4,
+      "minAPGain": 0.005,
+      "maxBrierLoss": 0.001,
+      "slots": 0.2,
+      "replayBootstrap": 1000,
+      "guardInterval": 5,
+      "weights": [
+        0.6,
+        0.25,
+        0.15
+      ]
+    },
+    "rankEnabled": true
+  },
+  "development": {
+    "models": {
+      "constant": {
+        "auc": 0.49912387,
+        "ap": 0.27027917,
+        "brier": 0.19741002,
+        "predicted": 0.27067395,
+        "observed": 0.2706744
+      },
+      "logistic": {
+        "auc": 0.67604931,
+        "ap": 0.40668791,
+        "brier": 0.18261021,
+        "predicted": 0.27065934,
+        "observed": 0.2706744
+      },
+      "lightgbm": {
+        "auc": 0.68604089,
+        "ap": 0.41930683,
+        "brier": 0.18079638,
+        "predicted": 0.27015363,
+        "observed": 0.2706744
+      }
+    },
+    "folds": [
+      {
+        "fold": 1,
+        "train": {
+          "rows": 7866,
+          "positive": 2129,
+          "rate": 0.27065853,
+          "groups": 2917
+        },
+        "valid": {
+          "rows": 1965,
+          "positive": 532,
+          "rate": 0.27073791,
+          "groups": 742
+        },
+        "overlap": 0,
+        "metrics": {
+          "constant": {
+            "auc": 0.5,
+            "ap": 0.27073791,
+            "brier": 0.1974389,
+            "predicted": 0.27065853,
+            "observed": 0.27073791
+          },
+          "logistic": {
+            "auc": 0.68158642,
+            "ap": 0.41624268,
+            "brier": 0.18136325,
+            "predicted": 0.2746302,
+            "observed": 0.27073791
+          },
+          "lightgbm": {
+            "auc": 0.70017748,
+            "ap": 0.43640871,
+            "brier": 0.17786913,
+            "predicted": 0.27465783,
+            "observed": 0.27073791
+          }
+        }
+      },
+      {
+        "fold": 2,
+        "train": {
+          "rows": 7856,
+          "positive": 2124,
+          "rate": 0.2703666,
+          "groups": 2964
+        },
+        "valid": {
+          "rows": 1975,
+          "positive": 537,
+          "rate": 0.27189873,
+          "groups": 695
+        },
+        "overlap": 0,
+        "metrics": {
+          "constant": {
+            "auc": 0.5,
+            "ap": 0.27189873,
+            "brier": 0.19797216,
+            "predicted": 0.2703666,
+            "observed": 0.27189873
+          },
+          "logistic": {
+            "auc": 0.65394403,
+            "ap": 0.39349504,
+            "brier": 0.18700694,
+            "predicted": 0.2711098,
+            "observed": 0.27189873
+          },
+          "lightgbm": {
+            "auc": 0.65007006,
+            "ap": 0.39341749,
+            "brier": 0.18710353,
+            "predicted": 0.26583994,
+            "observed": 0.27189873
+          }
+        }
+      },
+      {
+        "fold": 3,
+        "train": {
+          "rows": 7866,
+          "positive": 2130,
+          "rate": 0.27078566,
+          "groups": 2924
+        },
+        "valid": {
+          "rows": 1965,
+          "positive": 531,
+          "rate": 0.27022901,
+          "groups": 735
+        },
+        "overlap": 0,
+        "metrics": {
+          "constant": {
+            "auc": 0.5,
+            "ap": 0.27022901,
+            "brier": 0.1972056,
+            "predicted": 0.27078566,
+            "observed": 0.27022901
+          },
+          "logistic": {
+            "auc": 0.68959714,
+            "ap": 0.41920383,
+            "brier": 0.18046894,
+            "predicted": 0.27902088,
+            "observed": 0.27022901
+          },
+          "lightgbm": {
+            "auc": 0.69835473,
+            "ap": 0.43042097,
+            "brier": 0.17894386,
+            "predicted": 0.28008613,
+            "observed": 0.27022901
+          }
+        }
+      },
+      {
+        "fold": 4,
+        "train": {
+          "rows": 7868,
+          "positive": 2130,
+          "rate": 0.27071683,
+          "groups": 2907
+        },
+        "valid": {
+          "rows": 1963,
+          "positive": 531,
+          "rate": 0.27050433,
+          "groups": 752
+        },
+        "overlap": 0,
+        "metrics": {
+          "constant": {
+            "auc": 0.5,
+            "ap": 0.27050433,
+            "brier": 0.19733178,
+            "predicted": 0.27071683,
+            "observed": 0.27050433
+          },
+          "logistic": {
+            "auc": 0.6697072,
+            "ap": 0.39381951,
+            "brier": 0.18446042,
+            "predicted": 0.26793557,
+            "observed": 0.27050433
+          },
+          "lightgbm": {
+            "auc": 0.6852505,
+            "ap": 0.41585246,
+            "brier": 0.18140622,
+            "predicted": 0.26947381,
+            "observed": 0.27050433
+          }
+        }
+      },
+      {
+        "fold": 5,
+        "train": {
+          "rows": 7868,
+          "positive": 2131,
+          "rate": 0.27084392,
+          "groups": 2924
+        },
+        "valid": {
+          "rows": 1963,
+          "positive": 530,
+          "rate": 0.26999491,
+          "groups": 735
+        },
+        "overlap": 0,
+        "metrics": {
+          "constant": {
+            "auc": 0.5,
+            "ap": 0.26999491,
+            "brier": 0.19709838,
+            "predicted": 0.27084392,
+            "observed": 0.26999491
+          },
+          "logistic": {
+            "auc": 0.69780971,
+            "ap": 0.42032626,
+            "brier": 0.17972808,
+            "predicted": 0.26058491,
+            "observed": 0.26999491
+          },
+          "lightgbm": {
+            "auc": 0.70572292,
+            "ap": 0.42070272,
+            "brier": 0.17862546,
+            "predicted": 0.26072211,
+            "observed": 0.26999491
+          }
+        }
+      }
+    ],
+    "treeWins": 4,
+    "apGain": 0.01261892,
+    "selected": "lightgbm",
+    "sample": {
+      "rows": 9831,
+      "positive": 2661,
+      "rate": 0.2706744,
+      "groups": 3659
+    },
+    "diagnostics": {
+      "species": {
+        "cat": {
+          "n": 4155,
+          "auc": 0.68860315,
+          "ap": 0.38968341,
+          "brier": 0.16991986,
+          "predicted": 0.24946583,
+          "observed": 0.24572804
+        },
+        "dog": {
+          "n": 5676,
+          "auc": 0.67562366,
+          "ap": 0.43087079,
+          "brier": 0.18875831,
+          "predicted": 0.28529771,
+          "observed": 0.28893587
+        }
+      },
+      "errors": {
+        "slowInLowestBand": 86,
+        "lowestBand": 1045,
+        "fastInHighestBand": 547,
+        "highestBand": 1034,
+        "thresholds": [
+          0.11196837,
+          0.44278715
+        ]
+      },
+      "calibration": [
+        {
+          "n": 924,
+          "pred": 0.08286671,
+          "actual": 0.08441558
+        },
+        {
+          "n": 2806,
+          "pred": 0.15582552,
+          "actual": 0.1489665
+        },
+        {
+          "n": 2113,
+          "pred": 0.25764112,
+          "actual": 0.26502603
+        },
+        {
+          "n": 1766,
+          "pred": 0.33643671,
+          "actual": 0.3216308
+        },
+        {
+          "n": 1954,
+          "pred": 0.44251229,
+          "actual": 0.45701126
+        },
+        {
+          "n": 268,
+          "pred": 0.51810893,
+          "actual": 0.53731343
+        }
+      ]
+    },
+    "replay": {
+      "pool": 9831,
+      "slots": 1966,
+      "methods": {
+        "random": {
+          "share": [
+            0.2706002,
+            0.23601553,
+            0.30513833
+          ],
+          "coverage": [
+            0.19992484,
+            0.18504152,
+            0.21476642
+          ],
+          "catCoverage": [
+            0.19588639,
+            0.17063802,
+            0.21873405
+          ],
+          "dogCoverage": [
+            0.20243902,
+            0.18243371,
+            0.22253408
+          ],
+          "speciesDifference": [
+            -0.00655264,
+            -0.03858356,
+            0.02549868
+          ]
+        },
+        "exposure": {
+          "share": [
+            0.2878942,
+            0.2538863,
+            0.32549752
+          ],
+          "coverage": [
+            0.21270199,
+            0.19808046,
+            0.22920117
+          ],
+          "catCoverage": [
+            0.21743389,
+            0.19347961,
+            0.24288856
+          ],
+          "dogCoverage": [
+            0.2097561,
+            0.19040883,
+            0.23052066
+          ],
+          "speciesDifference": [
+            0.00767779,
+            -0.02347823,
+            0.0379669
+          ]
+        },
+        "risk": {
+          "share": [
+            0.46185148,
+            0.43525365,
+            0.49013003
+          ],
+          "coverage": [
+            0.3412251,
+            0.31662364,
+            0.36852837
+          ],
+          "catCoverage": [
+            0.27717924,
+            0.24476385,
+            0.30939495
+          ],
+          "dogCoverage": [
+            0.38109756,
+            0.34921368,
+            0.42042725
+          ],
+          "speciesDifference": [
+            -0.10391832,
+            -0.15283061,
+            -0.05895405
+          ]
+        },
+        "combined": {
+          "share": [
+            0.3896236,
+            0.35837228,
+            0.42223994
+          ],
+          "coverage": [
+            0.28786171,
+            0.26813192,
+            0.30885199
+          ],
+          "catCoverage": [
+            0.24975514,
+            0.22121142,
+            0.27905875
+          ],
+          "dogCoverage": [
+            0.31158537,
+            0.28746919,
+            0.33894126
+          ],
+          "speciesDifference": [
+            -0.06183022,
+            -0.10086516,
+            -0.025084
+          ]
+        },
+        "noRisk": {
+          "share": [
+            0.27873856,
+            0.24727029,
+            0.31294696
+          ],
+          "coverage": [
+            0.20593762,
+            0.191384,
+            0.22056114
+          ],
+          "catCoverage": [
+            0.20470127,
+            0.17892916,
+            0.22841396
+          ],
+          "dogCoverage": [
+            0.20670732,
+            0.18794932,
+            0.22603919
+          ],
+          "speciesDifference": [
+            -0.00200604,
+            -0.03370566,
+            0.02787493
+          ]
+        },
+        "unguarded": {
+          "share": [
+            0.41607325,
+            0.38618688,
+            0.44612261
+          ],
+          "coverage": [
+            0.30740323,
+            0.28642742,
+            0.32917677
+          ],
+          "catCoverage": [
+            0.27130264,
+            0.24060837,
+            0.30267171
+          ],
+          "dogCoverage": [
+            0.32987805,
+            0.30446171,
+            0.35938391
+          ],
+          "speciesDifference": [
+            -0.0585754,
+            -0.09899009,
+            -0.01975125
+          ]
+        },
+        "noRiskUnguarded": {
+          "share": [
+            0.28382503,
+            0.25163138,
+            0.32000836
+          ],
+          "coverage": [
+            0.2096956,
+            0.19484836,
+            0.22538787
+          ],
+          "catCoverage": [
+            0.20274241,
+            0.17805505,
+            0.22686123
+          ],
+          "dogCoverage": [
+            0.21402439,
+            0.19473709,
+            0.23296633
+          ],
+          "speciesDifference": [
+            -0.01128198,
+            -0.04316754,
+            0.018401
+          ]
+        }
+      },
+      "combinedShareDelta": {
+        "exposure": [
+          0.1017294,
+          0.07978593,
+          0.12216998
+        ],
+        "noRisk": [
+          0.11088505,
+          0.09229687,
+          0.12912626
+        ],
+        "unguarded": [
+          -0.02644964,
+          -0.03640254,
+          -0.01574527
+        ]
+      }
+    }
+  }
+}

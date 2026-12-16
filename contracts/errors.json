@@ -1,0 +1,8 @@
+[
+ {"status":400,"error":{"code":"INVALID_INPUT","message":"Check your input.","retryable":false}},
+ {"status":403,"error":{"code":"FORBIDDEN","message":"This action belongs to another visitor.","retryable":false}},
+ {"status":404,"error":{"code":"NOT_FOUND","message":"This page or relay is no longer available.","retryable":false}},
+ {"status":409,"error":{"code":"STALE_QUOTE","message":"Refresh the amount.","retryable":true}},
+ {"status":409,"error":{"code":"KEY_REUSED","message":"This key was already used with different details.","retryable":false}},
+ {"status":429,"error":{"code":"RATE_LIMITED","message":"Please wait a moment before trying again.","retryable":true}}
+]

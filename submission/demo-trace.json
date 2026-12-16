@@ -1,0 +1,37 @@
+{
+  "mode": "fictional",
+  "before": {
+    "age": 1,
+    "risk": 0.07661716887175592,
+    "position": 4,
+    "byViews": 1
+  },
+  "after": {
+    "age": 42,
+    "risk": 0.4529556586373564,
+    "position": 1,
+    "byViews": 1
+  },
+  "milo": 5220,
+  "a": {
+    "gross": 1000,
+    "fee": 130,
+    "net": 870,
+    "total": 6090
+  },
+  "replays": 10,
+  "b": {
+    "gross": 1041,
+    "fee": 131,
+    "net": 910,
+    "total": 7000
+  },
+  "credit": {
+    "visits": 1,
+    "donors": 1,
+    "orders": 1,
+    "netSen": 910,
+    "filtered": 0
+  },
+  "refund": 6090
+}

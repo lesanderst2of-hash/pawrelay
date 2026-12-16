@@ -1,0 +1,5 @@
+PASS Studio · real bundle · open ranking table, 8 projects, model off / on
+PASS Fresh studio · Fig, 1 to 42 months · raw estimate 7.66% to 45.30% · rank 4 to 1, views-only 1 to 1
+PASS Local card · 800×800 PNG · photo add and remove, no API calls during photo changes
+PASS Relay · two separate cookies, RM52.20 to RM60.90, replay, RM70.00, refund, same link reopens, credit removed
+PASS Evidence · 20 checks, calibration disclosure and coverage view. Simulated DOM and Canvas, no browser layout verification.

@@ -1,0 +1,242 @@
+[
+  {
+    "id": "sample-01",
+    "pet": {
+      "species": "cat",
+      "ageMonths": 0,
+      "sex": "unknown",
+      "size": "unknown",
+      "primaryColor": "unknown"
+    },
+    "riskP": 0.3288330352064615,
+    "modelVersion": "pr-lightgbm-db08cdcae5"
+  },
+  {
+    "id": "sample-02",
+    "pet": {
+      "species": "dog",
+      "ageMonths": 0,
+      "sex": "male",
+      "size": "small",
+      "primaryColor": "white"
+    },
+    "riskP": 0.25426918363933504,
+    "modelVersion": "pr-lightgbm-db08cdcae5"
+  },
+  {
+    "id": "sample-03",
+    "pet": {
+      "species": "cat",
+      "ageMonths": 360,
+      "sex": "female",
+      "size": "medium",
+      "primaryColor": "cream"
+    },
+    "riskP": 0.4542865935382646,
+    "modelVersion": "pr-lightgbm-db08cdcae5"
+  },
+  {
+    "id": "sample-04",
+    "pet": {
+      "species": "dog",
+      "ageMonths": 360,
+      "sex": "unknown",
+      "size": "large",
+      "primaryColor": "black"
+    },
+    "riskP": 0.3697785733324705,
+    "modelVersion": "pr-lightgbm-db08cdcae5"
+  },
+  {
+    "id": "sample-05",
+    "pet": {
+      "species": "cat",
+      "ageMonths": 1,
+      "sex": "male",
+      "size": "extra_large",
+      "primaryColor": "yellow"
+    },
+    "riskP": 0.0890068074288963,
+    "modelVersion": "pr-lightgbm-db08cdcae5"
+  },
+  {
+    "id": "sample-06",
+    "pet": {
+      "species": "dog",
+      "ageMonths": 3,
+      "sex": "female",
+      "size": "unknown",
+      "primaryColor": "gray"
+    },
+    "riskP": 0.30798123328294563,
+    "modelVersion": "pr-lightgbm-db08cdcae5"
+  },
+  {
+    "id": "sample-07",
+    "pet": {
+      "species": "cat",
+      "ageMonths": 6,
+      "sex": "unknown",
+      "size": "small",
+      "primaryColor": "golden"
+    },
+    "riskP": 0.3546868033581518,
+    "modelVersion": "pr-lightgbm-db08cdcae5"
+  },
+  {
+    "id": "sample-08",
+    "pet": {
+      "species": "dog",
+      "ageMonths": 8,
+      "sex": "male",
+      "size": "medium",
+      "primaryColor": "brown"
+    },
+    "riskP": 0.4321417707909663,
+    "modelVersion": "pr-lightgbm-db08cdcae5"
+  },
+  {
+    "id": "sample-09",
+    "pet": {
+      "species": "cat",
+      "ageMonths": 12,
+      "sex": "female",
+      "size": "large",
+      "primaryColor": "white"
+    },
+    "riskP": 0.3685328657243049,
+    "modelVersion": "pr-lightgbm-db08cdcae5"
+  },
+  {
+    "id": "sample-10",
+    "pet": {
+      "species": "dog",
+      "ageMonths": 14,
+      "sex": "unknown",
+      "size": "extra_large",
+      "primaryColor": "cream"
+    },
+    "riskP": 0.345141748022002,
+    "modelVersion": "pr-lightgbm-db08cdcae5"
+  },
+  {
+    "id": "sample-11",
+    "pet": {
+      "species": "cat",
+      "ageMonths": 18,
+      "sex": "male",
+      "size": "unknown",
+      "primaryColor": "black"
+    },
+    "riskP": 0.3062005626290536,
+    "modelVersion": "pr-lightgbm-db08cdcae5"
+  },
+  {
+    "id": "sample-12",
+    "pet": {
+      "species": "dog",
+      "ageMonths": 24,
+      "sex": "female",
+      "size": "small",
+      "primaryColor": "yellow"
+    },
+    "riskP": 0.2876624542398443,
+    "modelVersion": "pr-lightgbm-db08cdcae5"
+  },
+  {
+    "id": "sample-13",
+    "pet": {
+      "species": "cat",
+      "ageMonths": 30,
+      "sex": "unknown",
+      "size": "medium",
+      "primaryColor": "gray"
+    },
+    "riskP": 0.5120860686102708,
+    "modelVersion": "pr-lightgbm-db08cdcae5"
+  },
+  {
+    "id": "sample-14",
+    "pet": {
+      "species": "dog",
+      "ageMonths": 36,
+      "sex": "male",
+      "size": "large",
+      "primaryColor": "golden"
+    },
+    "riskP": 0.3413423809894569,
+    "modelVersion": "pr-lightgbm-db08cdcae5"
+  },
+  {
+    "id": "sample-15",
+    "pet": {
+      "species": "cat",
+      "ageMonths": 48,
+      "sex": "female",
+      "size": "extra_large",
+      "primaryColor": "brown"
+    },
+    "riskP": 0.2820060700203247,
+    "modelVersion": "pr-lightgbm-db08cdcae5"
+  },
+  {
+    "id": "sample-16",
+    "pet": {
+      "species": "dog",
+      "ageMonths": 72,
+      "sex": "unknown",
+      "size": "unknown",
+      "primaryColor": "unknown"
+    },
+    "riskP": 0.28430532444974205,
+    "modelVersion": "pr-lightgbm-db08cdcae5"
+  },
+  {
+    "id": "sample-17",
+    "pet": {
+      "species": "cat",
+      "ageMonths": 84,
+      "sex": "male",
+      "size": "small",
+      "primaryColor": "cream"
+    },
+    "riskP": 0.23501354358598361,
+    "modelVersion": "pr-lightgbm-db08cdcae5"
+  },
+  {
+    "id": "sample-18",
+    "pet": {
+      "species": "dog",
+      "ageMonths": 108,
+      "sex": "female",
+      "size": "medium",
+      "primaryColor": "black"
+    },
+    "riskP": 0.45709625212042104,
+    "modelVersion": "pr-lightgbm-db08cdcae5"
+  },
+  {
+    "id": "sample-19",
+    "pet": {
+      "species": "cat",
+      "ageMonths": 120,
+      "sex": "unknown",
+      "size": "large",
+      "primaryColor": "yellow"
+    },
+    "riskP": 0.3613269661533833,
+    "modelVersion": "pr-lightgbm-db08cdcae5"
+  },
+  {
+    "id": "sample-20",
+    "pet": {
+      "species": "dog",
+      "ageMonths": 180,
+      "sex": "male",
+      "size": "extra_large",
+      "primaryColor": "gray"
+    },
+    "riskP": 0.3098406720582301,
+    "modelVersion": "pr-lightgbm-db08cdcae5"
+  }
+]

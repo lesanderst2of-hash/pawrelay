@@ -1,0 +1,7 @@
+INFO development: binned ECE 0.0098, worst bin gap (n>=50) 0.0192
+INFO holdout: binned ECE 0.0311, worst bin gap (n>=50) 0.1403
+INFO golden max |err| 0.00e+00; 20 feature vectors; outside training support: ['sample-01', 'sample-03', 'sample-04', 'sample-06', 'sample-07', 'sample-10', 'sample-11', 'sample-13', 'sample-16', 'sample-19']
+WARN selection is fragile, AP gaps under 0.001: ['fold2:-0.00008', 'fold5:+0.00038']
+WARN dev cat-dog coverage gap of combined ranking excludes 0: [-0.06183022, -0.10086516, -0.025084]
+WARN holdout calibration bin off by 0.140; disclose or show bands
+PASSED: 0 failure(s), 3 warning(s)

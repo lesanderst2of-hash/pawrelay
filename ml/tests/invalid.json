@@ -1,0 +1,7 @@
+[
+  {"species":"rabbit","ageMonths":8,"size":"small","sex":"male","primaryColor":"unknown"},
+  {"species":"dog","ageMonths":-1,"size":"small","sex":"male","primaryColor":"unknown"},
+  {"species":"cat","ageMonths":3.2,"size":"small","sex":"male","primaryColor":"unknown"},
+  {"species":"cat","ageMonths":20,"sex":"female","primaryColor":"unknown"},
+  {"species":"dog","ageMonths":361,"size":"large","sex":"female","primaryColor":"black"}
+]

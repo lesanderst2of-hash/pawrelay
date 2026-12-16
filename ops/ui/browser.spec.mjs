@@ -1,0 +1,218 @@
+// Isolated local CI against the compiled project. No personal profile, public URL or persistent data.
+import { test, expect } from '@playwright/test'
+import { once } from 'node:events'
+import { readFileSync } from 'node:fs'
+import { serve } from '../../api/server.ts'
+import { Ledger } from '../../api/store.ts'
+let srv, base
+test.beforeAll(async () => {
+  srv = serve(new Ledger(':memory:'))
+  srv.listen(0, '127.0.0.1')
+  await once(srv, 'listening')
+  base = 'http://127.0.0.1:' + srv.address().port
+})
+test.afterAll(() => {
+  srv.closeAllConnections()
+  srv.close()
+})
+const button = (p, name) => p.getByRole('button', { name })
+const show = (p, t) => expect(p.getByText(t).first()).toBeVisible()
+async function measure(p, id, info) {
+  await p.evaluate(() => document.fonts.ready)
+  const problems = await p.evaluate(() => {
+    const root = document.documentElement,
+      result = []
+    if (root.scrollWidth > root.clientWidth + 1)
+      result.push(['document', root.scrollWidth, root.clientWidth])
+    for (const el of document.querySelectorAll(
+      'main,section,.panel,.line,.data,.order,.modal,dialog,.filters,.ra-table,.scoreparts,.amounts,.actions,.head,button,h1,h2,h3,summary,.cards,.fields,.cardbody,td,th',
+    )) {
+      if (el.clientWidth && el.scrollWidth > el.clientWidth + 2 && el.getBoundingClientRect().width)
+        result.push([el.className || el.tagName, el.scrollWidth, el.clientWidth])
+    }
+    return result
+  })
+  await p.screenshot({
+    path: info.outputPath(id + '.png'),
+    fullPage: true,
+    mask: [p.locator('[aria-label="Relay link"],.order b,.receipt small')],
+  })
+  expect.soft(problems, id).toEqual([])
+}
+for (const width of [360, 390, 768, 1440]) {
+  const opts = {
+    viewport: { width, height: width === 360 ? 800 : width === 390 ? 844 : 1024 },
+    hasTouch: width < 1000,
+    isMobile: width < 1000,
+  }
+  test.describe('w' + width, () => {
+    test.use(opts)
+    test('fresh input, rank, discovery, evidence', async ({ page: p, browser }, info) => {
+      console.log(browser.version(), width)
+      const errors = []
+      p.on('pageerror', (e) => errors.push(e.message))
+      await p.goto(base + '/demo')
+      await button(p, 'New pet').click()
+      await measure(p, 'editor', info)
+      await p.getByLabel('Pet name').fill('Fig')
+      await p.getByLabel('Age in months').fill('1')
+      for (const [k, v] of [
+        ['Sex', 'male'],
+        ['Adult size', 'medium'],
+        ['Coat color', 'golden'],
+      ])
+        await p.getByRole('combobox', { name: k }).selectOption(v)
+      await button(p, 'Create project').click()
+      await show(p, 'With model #4')
+      await button(p, 'Edit pet').click()
+      await p.getByLabel('Age in months').fill('42')
+      await button(p, 'Save changes').click()
+      await show(p, 'With model #1')
+      await button(p, 'Why this position?').click()
+      await show(p, 'By views #1')
+      await measure(p, 'rank', info)
+      await p.goto(base + '/')
+      await show(p, 'Find a pet like yours')
+      await measure(p, 'home', info)
+      if (width < 1000) await button(p, 'Cats').tap()
+      else await button(p, 'Cats').click()
+      await p.getByLabel('Coat color').selectOption('golden')
+      await show(p, 'Golden coats first')
+      await measure(p, 'filter', info)
+      await p.goto(base + '/evidence')
+      await show(p, 'Passed · 20 distinct inputs')
+      await p.getByText('Validation and failure cases').click()
+      await expect(p.locator('img.plot')).toHaveJSProperty('complete', true)
+      await measure(p, 'evidence', info)
+      expect(errors).toEqual([])
+    })
+    test('two visitors, card, refund', async ({ page: a, browser }, info) => {
+      const b = await browser.newPage(opts)
+      const errors = [],
+        req = []
+      for (const p of [a, b]) p.on('pageerror', (e) => errors.push(e.message))
+      await a.goto(base + '/p/milo')
+      await show(a, 'RM52.20 net raised')
+      await measure(a, 'detail', info)
+      await button(a, 'Continue with RM10.00').click()
+      await button(a, 'Simulate payment').click()
+      await show(a, 'RM60.90 net raised')
+      await a.getByText('Test payment tools').click()
+      await button(a, 'Replay confirmation').click()
+      await show(a, 'Confirmation replayed')
+      await button(a, 'Pass the relay').click()
+      const url = await a.getByLabel('Relay link').inputValue()
+      expect(new URL(url).origin).toBe(base)
+      const save = button(a, 'Save PNG')
+      await expect(save).toBeEnabled()
+      // Compare RGB changes in the guest portrait, independent of PNG encoders and text rasterization.
+      const pixels = () =>
+        a.locator('canvas').evaluate((c) => {
+          const data = c.getContext('2d').getImageData(487, 248, 160, 160).data
+          let sum = 0
+          for (let i = 0; i < data.length; i += 4) sum += data[i] + data[i + 1] + data[i + 2]
+          return sum / (160 * 160 * 3)
+        })
+      const initial = await pixels()
+      a.on('request', (r) => {
+        if (r.method() !== 'GET') req.push(r.method())
+      })
+      await a.locator('input[type=file]').setInputFiles('web/public/pets/pepper.jpg')
+      await show(a, 'Remove photo')
+      await expect.poll(async () => Math.abs(initial - (await pixels())) > 15).toBe(true)
+      const download = a.waitForEvent('download', { timeout: 6000 })
+      await save.click()
+      const png = readFileSync(await (await download).path())
+      expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([800, 800])
+      await measure(a, 'card', info)
+      await button(a, 'Remove photo').click()
+      await expect.poll(async () => Math.abs(initial - (await pixels())) < 1).toBe(true)
+      expect(req).toEqual([])
+      await a.keyboard.press('Escape')
+      await expect(button(a, 'Pass the relay')).toBeFocused()
+      await b.goto(url)
+      await show(b, 'RM9.10 still needed')
+      await measure(b, 'friend', info)
+      await button(b, 'Continue with RM10.41').click()
+      await button(b, 'Simulate payment').click()
+      await show(b, 'Fully funded')
+      await a.reload()
+      await show(a, '1 relay payment · RM9.10 net')
+      await a.getByText('Test ledger & refunds').click()
+      await a.locator('.order').filter({ hasText: 'RM10.41' }).getByRole('button').click()
+      await button(a, 'Confirm test refund').click()
+      await show(a, '0 relay payments · RM0.00 net')
+      await b.reload()
+      await show(b, 'Payment refunded')
+      await button(b, 'Try again').click()
+      await show(b, 'Continue with RM10.41')
+      await b.close()
+      expect(errors).toEqual([])
+    })
+  })
+}
+test('keyboard only checkout, share link and return focus', async ({ page: p, browserName }) => {
+  await p.goto(base + '/p/milo')
+  await show(p, 'RM52.20 net raised')
+  const enter = async (name) => {
+    const b = button(p, name)
+    await expect(b).toBeEnabled()
+    for (let i = 0; i < 32; i++) {
+      if (await b.evaluate((e) => e === document.activeElement)) {
+        expect(await b.evaluate((e) => getComputedStyle(e).outlineStyle)).not.toBe('none')
+        await p.keyboard.press('Enter')
+        return
+      }
+      await p.keyboard.press(
+        browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab',
+      )
+    }
+    throw Error('Keyboard unreachable ' + name)
+  }
+  await enter('Continue with RM10.00')
+  await enter('Simulate payment')
+  await enter('Pass the relay')
+  await expect(p.getByRole('dialog')).toBeVisible()
+  await p.keyboard.press('Escape')
+  await expect(button(p, 'Pass the relay')).toBeFocused()
+})
+
+// The initiator and friend use unrelated engines, cookie jars and viewports.
+test('cross-engine relay and care note', async ({ page: a, browserName, playwright }) => {
+  const engine = browserName === 'chromium' ? playwright.webkit : playwright.chromium
+  const second = await engine.launch({ headless: true })
+  try {
+    const b = await second.newPage({
+      viewport: { width: 390, height: 844 },
+      isMobile: true,
+      hasTouch: true,
+    })
+    await a.goto(base + '/p/milo')
+    await button(a, 'Continue with RM10.00').click()
+    await button(a, 'Simulate payment').click()
+    await button(a, 'Pass the relay').click()
+    const url = await a.getByLabel('Relay link').inputValue()
+    expect(new URL(url).origin).toBe(base)
+    await b.goto(url)
+    await button(b, 'Continue with RM10.41').tap()
+    await button(b, 'Simulate payment').tap()
+    await show(b, 'Fully funded')
+    await a.goto(base + '/demo?pet=milo')
+    await show(a, '1 relay payment · RM9.10 net')
+    await a.locator('textarea[name="text"]').fill('Fresh supplies for Milo. Demo only.')
+    const sent = a.waitForResponse((r) => r.url().endsWith('/updates') && r.status() === 200)
+    await button(a, 'Post update').click()
+    await sent
+    await b.reload()
+    await show(b, 'Fresh supplies for Milo.')
+    await a.getByText('Test ledger & refunds').click()
+    await a.locator('.order').filter({ hasText: 'RM10.41' }).getByRole('button').click()
+    await button(a, 'Confirm test refund').click()
+    await show(a, '0 relay payments · RM0.00 net')
+    await b.reload()
+    await show(b, 'RM9.10 still needed')
+    await show(b, 'Payment refunded')
+  } finally {
+    await second.close()
+  }
+})

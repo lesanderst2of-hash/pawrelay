@@ -1,0 +1,5 @@
+{
+ "mode":"fixture", "seed":42, "riskP":[0.7,0.6],"gapRatio":[0.5,0.5],
+ "before":{"views7d":[2,8],"scores":[0.745,0.435],"order":["A","B"]},
+ "after":{"views7d":[9,8],"scores":[0.495,0.685],"order":["B","A"]}
+}

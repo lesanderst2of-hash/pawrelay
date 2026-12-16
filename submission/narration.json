@@ -1,0 +1,77 @@
+[
+  {
+    "title": "Meet PawRelay",
+    "voice": "PawRelay is a digital relay where friends cover a week of food for a fictional shelter pet. Let's open Demo studio.",
+    "shot": "Open Demo studio from the homepage. Start with the eight seeded pets in a new session."
+  },
+  {
+    "title": "Add Fig in a fresh room",
+    "voice": "In a fresh room, we add Fig, a golden male cat, medium size, 1 month old, with a RM70 food target.",
+    "shot": "Select New pet. Enter Fig, cat, male, medium, golden, 1 month and RM70. Choose Create project. Expand Inspect model output."
+  },
+  {
+    "title": "Change only the age",
+    "voice": "Only the age changes. At 42 months the estimate rises from 7.7% to 45.3%. Fig moves from fourth to first.",
+    "shot": "Capture the first value and ranks. Use Edit pet, change only the age to 42, then Save changes. Compare both recordings side by side."
+  },
+  {
+    "title": "Why this position?",
+    "voice": "We combine waiting risk, low views and the funding gap. Every fifth spot favors the least viewed remaining match.",
+    "shot": "Open Why this position? Show the three weights and the fifth-place guard. Mark this example as unfiltered."
+  },
+  {
+    "title": "Discover a coat match",
+    "voice": "In Discover, picking a coat color brings matching pets forward without hiding others. Fictional Milo has RM52.20 of RM70 funded.",
+    "shot": "Go to Discover, choose Golden under Coat color, then open Milo and point to the net progress meter."
+  },
+  {
+    "title": "A RM10 test payment",
+    "voice": "A visitor pays a simulated RM10. The RM1.30 fee is RM1 plus 3%, so RM8.70 counts and Milo reaches RM60.90.",
+    "shot": "Select RM10, Continue with RM10.00 and Simulate payment. Show the fee, net and updated balance."
+  },
+  {
+    "title": "Replay the confirmation",
+    "voice": "Under Test payment tools, we replay the same confirmation. Our trace tested ten replays, and the total stays at RM60.90.",
+    "shot": "Open Test payment tools. Replay confirmation once on screen. Show the ten replays from the reproducible ledger trace."
+  },
+  {
+    "title": "Share a two-pet card",
+    "voice": "Next, share a card with two pets. Adding a photo is optional, and the picture stays on your own device.",
+    "shot": "Choose Pass the relay. Add an example pet photo to the free card. Keep the link code out of frame."
+  },
+  {
+    "title": "A friend opens the link",
+    "voice": "In a second browser, a friend opens the ordinary relay link. It shows the latest gap, RM9.10 still needed.",
+    "shot": "Copy the regular link into a separate browser profile on this Mac. Show the latest balance and hide the address bar."
+  },
+  {
+    "title": "Finish at exactly RM70",
+    "voice": "The friend confirms a simulated RM10.41. After the RM1.31 fee, exactly RM9.10 counts, and Milo reaches exactly RM70.",
+    "shot": "Review Cover the rest. Choose Continue with RM10.41, then Simulate payment. Hold on Fully funded."
+  },
+  {
+    "title": "Refund reopens the gap",
+    "voice": "The creator refunds that order as a separate reversal. Milo returns to RM60.90, and the same link shows the gap again.",
+    "shot": "Refresh the original window. Open Test ledger & refunds and reverse the RM10.41 order. Refresh the same relay link."
+  },
+  {
+    "title": "Tested on held-out data",
+    "voice": "The model was frozen, then tested once on 1,734 listings from 646 unseen rescuers. Average precision was 0.372 versus 0.242 baseline.",
+    "shot": "Show the Evidence & costs section for 1,734 held-out records. Open Validation and failure cases. Include the calibration warning."
+  },
+  {
+    "title": "Replay and its tradeoff",
+    "voice": "Historical long waits took 35.8% of slots versus 24.9% by views. Risk alone reached 41.6%, sacrificing some visibility for less-seen pets.",
+    "shot": "Show Share of slots. Point at PawRelay, Fewest views and Risk only. Label simulated views and gaps."
+  },
+  {
+    "title": "Projection for 1,000 users",
+    "voice": "Imagine 30 of 1,000 visitors each giving RM20. The projection leaves RM552 after transaction fees, before hosting.",
+    "shot": "Use the 3% row in Evidence & costs. Show the hosting assumption separately."
+  },
+  {
+    "title": "Try it with new inputs",
+    "voice": "Now test PawRelay with your own new cat or dog inputs. Every payment is fictional, and no actual funds moved.",
+    "shot": "Return to Demo studio and open New pet. End with the simulation banner visible."
+  }
+]

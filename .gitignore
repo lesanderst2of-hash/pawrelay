@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.data/
+.env*
+*.log
+.DS_Store
+*.csv
+*.sqlite*
+local-run/
+__pycache__/
+.venv/
+pawrelay-run/
+.ipynb_checkpoints/
+*.pem

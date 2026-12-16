@@ -1,0 +1,24 @@
+{
+  "version": "pr-lightgbm-db08cdcae5",
+  "sourceSHA256": "589f0edc5cac690b64e123528025f7a5a571ffa096f620260187917b1c7c6e2b",
+  "rule": {
+    "seed": 42,
+    "trees": 70,
+    "depth": 4,
+    "rate": 0.045,
+    "leaves": 10,
+    "minLeaf": 90,
+    "requiredAPWins": 4,
+    "minAPGain": 0.005,
+    "maxBrierLoss": 0.001,
+    "slots": 0.2,
+    "replayBootstrap": 1000,
+    "guardInterval": 5,
+    "weights": [
+      0.6,
+      0.25,
+      0.15
+    ]
+  },
+  "rankEnabled": true
+}

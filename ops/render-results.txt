@@ -1,0 +1,11 @@
+Vite + React static render passed. Discover: 8 projects. Studio: model & fallback. Evidence: held-out metrics, replay & predictions.
+{
+  ok: true,
+  summary: 'Passed · 20 distinct inputs · 1 model version(s) · max error 5.5511e-17'
+} {
+  mode: 'model',
+  modelVersion: 'pr-lightgbm-db08cdcae5',
+  riskP: 0.28384135012372685,
+  outOfSupport: false
+}
+Node benchmark for this process, not a browser measurement: { ms: 0.0040208340000000365, bytes: 32430 }
