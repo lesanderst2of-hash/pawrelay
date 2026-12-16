@@ -8,6 +8,6 @@ computing gzip size...
 ../dist/assets/fraunces-latin-wght-normal-rT_7SC_4.woff2   36.44 kB
 ../dist/assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2    36.93 kB
 ../dist/assets/fraunces-latin-wght-italic-CgrjoJOe.woff2   45.55 kB
-../dist/assets/index-DByXjraz.css                          24.36 kB │ gzip:   6.75 kB
-../dist/assets/index-Ds1i-s1q.js                          334.03 kB │ gzip: 107.35 kB
-✓ built in 1.34s
+../dist/assets/index-D_sAwwoS.css                          24.53 kB │ gzip:   6.81 kB
+../dist/assets/index-h2J5fskt.js                          335.41 kB │ gzip: 107.86 kB
+✓ built in 1.31s

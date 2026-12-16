@@ -329,6 +329,13 @@ export function Detail({
             <ShieldCheck size={17} /> {p.beneficiary}
           </p>
           <p className="muted">{p.budgetNote}</p>
+          <details className="fund-info">
+            <summary>Where would my gift go?</summary>
+            <p>
+              A payment partner would send the net amount directly to {p.beneficiary} for food. The
+              shelter would confirm receipt and post an update here. This simulation makes no transfer.
+            </p>
+          </details>
           <div className="goal">
             <div className="line">
               <strong>{closed ? 'Fully funded' : rm(p.remainingNetSen) + ' still needed'}</strong>

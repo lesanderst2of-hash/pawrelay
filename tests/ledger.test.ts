@@ -415,3 +415,48 @@ test('Storage · refuse to downgrade a future schema', (t) => {
   ledger.db.close()
   assert.throws(() => new Ledger(file), /newer than this build/)
 })
+
+test('Relay funnel · exclude unrelated events and reconcile gross, fee, refund', async (t) => {
+  const { a, b, reserve } = await setup(t)
+  const { shareCode } = await a('/projects/milo/relays', {})
+  const send = (type: string) => b('/events', { eventId: token(), type, projectId: 'milo', shareCode })
+  await send('impression')
+  await send('impression')
+  await send('relay_open')
+  await send('relay_open')
+  const stats = async () => {
+    const m = await a('/metrics')
+    return [m.visits, m.started, m.donors, m.grossSen, m.feeSen, m.reversedSen, m.netSen, m.filtered]
+  }
+  assert.deepEqual(await stats(), [1, 0, 0, 0, 0, 0, 0, 1])
+  for (const result of ['failed', 'paid'] as const) {
+    const { project } = await b('/relays/' + shareCode)
+    const { order } = await b('/orders', reserve(project, 1000, shareCode))
+    assert.deepEqual(await stats(), [1, 1, 0, 0, 0, 0, 0, 1])
+    await b('/orders/' + order.id + '/simulate', { outcome: result })
+    if (result === 'paid') {
+      assert.deepEqual(await stats(), [1, 1, 1, 1000, 130, 0, 870, 1])
+      await a('/orders/' + order.id + '/refund', {})
+      assert.deepEqual(await stats(), [1, 1, 0, 1000, 130, 870, 0, 1])
+    }
+  }
+})
+test('Reservation throttle · across links, retries, isolation and recovery', async (t) => {
+  const { a, b, c, advance, reserve } = await setup(t)
+  const hold = async (client: typeof b, status = 200) => {
+    const { shareCode } = await a('/projects/milo/relays', {})
+    const { project } = await client('/relays/' + shareCode)
+    const input = reserve(project, 500, shareCode),
+      key = token()
+    const response = await client('/orders', input, status, key)
+    if (status !== 200) return
+    const again = await client('/orders', input, 200, key)
+    assert.equal(response.order.id, again.order.id)
+    await client('/orders/' + response.order.id + '/simulate', { outcome: 'failed' })
+  }
+  for (let i = 0; i < 6; i++) await hold(b)
+  await hold(b, 429)
+  await hold(c)
+  advance()
+  await hold(b)
+})

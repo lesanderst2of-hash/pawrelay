@@ -12,3 +12,8 @@ __pycache__/
 pawrelay-run/
 .ipynb_checkpoints/
 *.pem
+ops/film/film/
+ops/film/*.onnx
+ops/film/*.bin
+ops/film/*.mp4
+ops/film/*.srt

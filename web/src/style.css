@@ -1611,3 +1611,18 @@ details summary {
     line-height: 1.2;
   }
 }
+.fund-info {
+  font-size: 0.92rem;
+  margin: 12px 0;
+  color: var(--dark);
+}
+.fund-info summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.fund-route {
+  padding-left: 1.35em;
+}
+.fund-route li {
+  margin: 0.6em 0;
+}

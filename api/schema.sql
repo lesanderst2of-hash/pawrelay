@@ -62,3 +62,4 @@ SELECT o.id,o.createdAt FROM orders o WHERE (SELECT user_version FROM pragma_use
   AND e.type='relay_open' AND e.accepted=1 AND e.code=o.shareCode AND e.createdAt<o.createdAt);
 PRAGMA user_version = 3;
 
+CREATE INDEX IF NOT EXISTS checkout_window ON orders(room,projectId,visitor,createdAt);

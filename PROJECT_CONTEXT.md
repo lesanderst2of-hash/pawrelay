@@ -1,5 +1,5 @@
 # PawRelay · 等家接力
-本项目以 PetFinder.my × Kaggle AI Fur Good 的实际评审表现为目标。单人参赛，工程主控为 Codex。每次通过 Antigravity MCP 明确指定模型 ID。按 claude-opus-5-5-high → gemini-4-neon-xhigh → claude-sonnet-5-5-high → Astra 顺序接力。额度用完先查各池实际余量。Opus 和 Sonnet 属于 Claude/GPT 共享池，查询没有逐模型额度。Astra 不可用时主控接手。仅使用当前接入的工具。每次开始先读本文件、TASK_BOARD、PROGRESS、HANDOFF、DECISIONS、ISSUES、EXPERIMENTS。单个文件同时只有一个作者，隔离任务写入独立工作目录，主控验收后合并并记录。不得外发凭证、原始数据、访问码或个人资料。不得擅自发布、付费或提交。
+本项目以 PetFinder.my × Kaggle AI Fur Good 的实际评审表现为目标。单人参赛，工程主控为 Codex。每次通过 Antigravity MCP 明确指定模型 ID。按最新 AGENTS.md 调度。先查额度，复杂任务 claude-opus-5-5-high，常规 gemini-4-neon-high，快查 gemini-4-neon-low。Claude 紧张时优先 Gemini。可并行时优先 antigravity-worker，单线用 antigravity_dispatch。只读 plan，编辑 accept-edits 指定绝对 workdir 并复核真实 diff。续聊须传 conversation_id。额度用完先查各池实际余量。Opus 和 Sonnet 属于 Claude/GPT 共享池，查询没有逐模型额度。Astra 不可用时主控接手。仅使用当前接入的工具。每次开始先读本文件、TASK_BOARD、PROGRESS、HANDOFF、DECISIONS、ISSUES、EXPERIMENTS。单个文件同时只有一个作者，隔离任务写入独立工作目录，主控验收后合并并记录。不得外发凭证、原始数据、访问码或个人资料。不得擅自发布、付费或提交。
  
 用户在英文网页选择一只猫或狗，为其一周口粮模拟支付并邀请好友补齐，原链接可看进展。RM 金额以整数 sen 入账，机构和档案均虚构，随处提醒 Demo only — no real money moves. 估计 100 天仍未被领养的历史概率只影响展示。禁止爬取正式站。比赛数据只在授权环境使用，公开材料不含原始记录。 
    

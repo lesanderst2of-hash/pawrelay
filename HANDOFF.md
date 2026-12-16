@@ -21,3 +21,13 @@
 - 第二阶段 AG6 已通过 Antigravity MCP 指定 claude-opus-5-5-high 请求静态 CSS 审查。中断后原任务句柄不可取，隔离目录没有输出，不记作已交付。查到 Claude/GPT 池 5h 5%、周 40%。主控已通过 Kaggle 官方 API 获取规则及评分原文，后续外部助手仅处理公开规则与脱敏任务摘要，不传项目代码或数据。
 - 第二阶段收口 · AG7 经 MCP 显式指定 claude-opus-5-5-high，仅用公开规则摘录和脱敏上下文返回审核清单，主控复核全文与实现。AG6 中断未取回产物。最新 Claude/GPT 共享池五小时 1%、周 38%，Gemini 五小时 92%、周 93%，下一轮重查。暂停向外部助手传私有代码和数据。
 - 修改 web/src/RankAudit.css、Detail.tsx、ui.tsx、api/server.ts、package.json、pnpm-lock.yaml、ops/ui/browser*.mjs 等。验收 20/20 与 35/35，截图见 submission/screens。打开 ./启动PawRelay.command 或 http://127.0.0.1:4317/demo。命令见 review/phase2.md。下次先复核新规则及外部工具边界，补实体手机、试用和实录。未授权发布或提交。
+
+## 第三阶段 · 0.4.0
+主控已完成 api/store.ts、schema.sql、server.ts、web/src 下 api、Studio、Detail、样式以及 tests/ledger.test.ts，录制见 ops/ui/record.mjs、ops/film 和 submission。验收及遗留见 review/phase3.md。原片在项目同级 PawRelay-v0.4-raw。运行 pnpm build、pnpm test、pnpm test:browser、pnpm check:ui、python3 ml/tests/verify_report.py。启动用 ./启动PawRelay.command。下一步先用实体手机和独立试用者复核，按 review/rules.md 排除资格、授权及助手使用风险，获授权后再部署。调度以 PROJECT_CONTEXT 与最新 AGENTS 指令为准，续聊 ID 见 review/dispatch.md。
+
+### 双端接力检查点
+本目录原无 Git，以 SHA-256 验证通过的 v0.3.0 包初始化基线 a021c27。本段为第三阶段本机候选收口。AG8/AG9 仅只读输出，未改项目文件。对照基线复核了主控落地的账本、API 类型、资金说明、录制和配套测试，通过本地验收。两次调度模型及续聊编号见 review/dispatch.md。
+
+本段改动包括根目录七份记忆、README、requirements、package.json、.gitignore，api/{store.ts,server.ts,schema.sql}，web/src/{api.ts,Studio.tsx,Detail.tsx,style.css}，tests/ledger.test.ts，ops 下四份结果、素材来源、ui/record.mjs 与 film 脚本，review/{phase3,rules,dispatch}.md，submission 下 demo-trace、writeup、PawRelay.mp4 和 srt。构建产物随压缩包分发，不进入 Git。
+
+下一段为实体设备与试用准备。先读七份记录，核对 git log 和 git diff。仅允许修改 design/usability.md、review/phase4.md、ops/ui/browser.spec.mjs 及进度、问题、任务和交接记录。完成标准为可执行的两会话试用脚本、可匿名记录的完成率和失败点、实测与模拟分列，浏览器回归无新增失败。其他代码修复由主控重新划定范围。禁止并行写同一文件、上传私有代码或数据、修改冻结模型、以脚本冒充真人、真实收付款、擅自联网发布或提交。实体设备不可用时标待验。交班时更新本文件并提交检查点。

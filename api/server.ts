@@ -62,7 +62,7 @@ export function serve(ledger: Ledger, publicBase = '', mode: 'demo' | 'trial' | 
       const method = req.method || 'GET'
       if (url.pathname.startsWith('/api/v1/')) {
         if (url.pathname === '/api/v1/health' && method === 'GET')
-          return send(200, { app: 'PawRelay', version: 1, release: '0.3.0' })
+          return send(200, { app: 'PawRelay', version: 1, release: '0.4.0' })
         if (req.headers.origin && req.headers.origin !== origin)
           throw new Failure(403, 'ORIGIN', 'Use the same local origin.')
         if (url.pathname === '/api/v1/usage' && method === 'GET') return send(200, usage.recent())

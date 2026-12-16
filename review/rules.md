@@ -10,7 +10,7 @@
 
 ## 必交及隐私
 
-1. [Kaggle 提交要求](https://www.kaggle.com/competitions/petfinder-ai-fur-good/overview) 规定每队一份不超过 1,500 词的 Writeup，草稿不参与评审。封面、产品截图、三分钟以内 YouTube 实操视频放在 Media Gallery。当前已有本地英文初稿、截屏和静音分镜，尚无正式视频。
+1. [Kaggle 提交要求](https://www.kaggle.com/competitions/petfinder-ai-fur-good/overview) 规定每队一份不超过 1,500 词的 Writeup，草稿不参与评审。封面、产品截图、三分钟以内 YouTube 实操视频放在 Media Gallery。第三阶段已有本地英文初稿、截屏与 168 秒英文实录，尚未上传。
 2. Project Files 附公开端到端 Notebook，另给可让评委输入新数据的在线系统和 Notebook 外代码的公开 GitHub 仓库。当前本地版本未达到在线要求。说明谁支付、钱怎么到受益方、模拟环节、模型验证，以及每千活跃用户月度托管和推理成本与预计筹款的关系。
 3. 附在 Writeup 的私有 Notebook 或数据集截止后会自动公开，禁止附带密钥或受限数据。若需评委凭据，只能另设不附加的私有 Notebook 按官方指定对象分享并在文中给链接。本项目不需真实支付或付费推理。
 4. [数据说明](https://www.kaggle.com/competitions/petfinder-ai-fur-good/data) 允许历史数据和有记录的合成交易、虚构成员、模拟支付。不得查询线上 PetFinder.my、复制在架资料或开展实物配送。历史训练表仅限规则允许的非商业用途，禁止外发或随公开包分发。

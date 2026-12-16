@@ -1,0 +1,60 @@
+1
+00:00:00,000 --> 00:00:08,000
+What if two friends could cover a week of food for a shelter pet? Here’s how PawRelay works.
+
+2
+00:00:08,000 --> 00:00:20,000
+First, we create a sample profile for Fig, a medium golden male cat, one month old.
+
+3
+00:00:20,000 --> 00:00:31,000
+Change only Fig’s age to 42 months. His model rank moves from fourth to first.
+
+4
+00:00:31,000 --> 00:00:43,000
+By views alone, Fig stays first. In the blended ranking, every fifth spot favors a less-seen pet.
+
+5
+00:00:43,000 --> 00:00:54,000
+Now on Discover, we choose a coat option to browse matching pets and meet Milo.
+
+6
+00:00:54,000 --> 00:01:06,000
+From a simulated RM10 gift, RM1.30 goes to fees. Milo’s food budget gets RM8.70.
+
+7
+00:01:06,000 --> 00:01:16,000
+Replay the same confirmation. Nothing counts twice, and the balance stays at RM60.90.
+
+8
+00:01:16,000 --> 00:01:27,000
+Add a pet photo to make a relay card. The picture stays on this device until you share it.
+
+9
+00:01:27,000 --> 00:01:37,000
+The link opens in a second browser session. The friend sees the latest gap of RM9.10.
+
+10
+00:01:37,000 --> 00:01:48,000
+A simulated RM10.41 covers the fee and brings Milo’s net balance to exactly RM70.
+
+11
+00:01:48,000 --> 00:02:00,000
+We count unique sessions that opened a link before checkout. Self-visits and previews earn no referral credit.
+
+12
+00:02:00,000 --> 00:02:12,000
+Refund the second gift. Its referral credit disappears and the same link reopens with RM9.10 left.
+
+13
+00:02:12,000 --> 00:02:25,000
+On unseen rescuers, average precision rose from 0.242 to 0.372. The highest risk group was overestimated.
+
+14
+00:02:25,000 --> 00:02:36,000
+If 30 of 1,000 monthly users each give RM20, the projected net is RM552 before hosting.
+
+15
+00:02:36,000 --> 00:02:48,000
+A future payment partner would pay verified shelters directly. No money moved here. Try a new pet yourself.
+

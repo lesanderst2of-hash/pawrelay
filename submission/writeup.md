@@ -30,7 +30,7 @@ Risk alone found more long waits at 41.6%. It covered 28.3% of long-wait cats an
 
 An opaque link identifies the shared project. The server computes amounts in integer sen, reserves the net contribution for ten minutes and rejects stale prices. Duplicate confirmations cannot increase the balance. Competing final payments cannot both reserve the same funds. A refund adds a reversal and removes the original net contribution.
 
-Referral credit requires a matching, valid visit before the reservation. Self-opens, friend previews and repeat visits do not inflate the unique audience. The numerator counts distinct referred sessions with an active paid order. The denominator counts distinct accepted visitors. Sessions can still be manipulated. We will need real-user testing and stronger abuse detection before relying on these figures.
+Referral credit requires a matching, valid visit before the reservation. Self-opens, friend previews and repeat visits do not inflate the unique audience. The numerator counts distinct referred sessions with an active paid order. The denominator counts distinct accepted visitors. We also count distinct sessions that started an attributed checkout, including failed attempts. A session can create six orders per project per rolling ten minutes across links. Replaying the same request does not use another slot. The ledger subtracts simulated fees and refunded net amounts from historical gross. Sessions can still be manipulated. We will need real-user testing and stronger abuse detection before relying on these figures.
 
 ## Monthly scenarios per 1,000 active visitors
 
@@ -38,4 +38,4 @@ We assume one gift per donor, no paid inference API, and the fee above. At 1% gi
 
 ## Reproduction and assistance
 
-The accompanying notebook documents filtering, validation, calibration, error bands, ranking ablations and export. The prototype uses fictional profiles and synthetic transactions. Generative AI assisted engineering, analysis, copy and visual design. Antigravity assisted implementation and independent review. The hero illustration is generated, while the example portraits have a separate source register. No individual competition record is included in the application.
+The accompanying notebook documents filtering, validation, calibration, error bands, ranking ablations and export. The prototype uses fictional profiles and synthetic transactions. Generative AI assisted engineering, analysis, copy and visual design. Antigravity assisted implementation and independent review. The narrated demo uses local Kokoro speech synthesis and two scripted Chromium sessions with edited timing. The hero illustration is generated, while the example portraits have a separate source register. No individual competition record is included in the application.

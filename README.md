@@ -1,6 +1,8 @@
 # PawRelay 等家接力 · 本机演示版
 
-本机候选 v0.3.0 · 2026-12-17 · 需求 v1.1 · 共用契约 v1
+[168 秒英文实录](submission/PawRelay.mp4) · [字幕](submission/PawRelay.srt) · [第三阶段验收](review/phase3.md)
+
+本机候选 v0.4.0 · 2026-12-17 · 需求 v1.1 · 共用契约 v1
 
 在这台 Mac 上从 Finder 双击 **启动PawRelay.command**。服务就绪后会打开 [首页](http://127.0.0.1:4317/)。保留首次启动的终端窗口。重复双击会打开已有实例。双击 **停止PawRelay.command** 或在该窗口按 Control+C 可停止。停止服务会保留进度。
 

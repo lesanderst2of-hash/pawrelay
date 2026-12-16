@@ -1,34 +1,34 @@
-$ playwright test -c ops/ui/browser.config.mjs --output=local-run/accept
+$ playwright test -c ops/ui/browser.config.mjs --output=local-run/p4
 
 Running 20 tests using 2 workers
 
 151.0.7922.34 360
 26.5 360
-  ✓   2 [chromium] › ops/ui/browser.spec.mjs:50:5 › w360 › fresh input, rank, discovery, evidence (1.3s)
-  ✓   1 [webkit] › ops/ui/browser.spec.mjs:50:5 › w360 › fresh input, rank, discovery, evidence (2.4s)
-  ✓   3 [chromium] › ops/ui/browser.spec.mjs:89:5 › w360 › two visitors, card, refund (1.4s)
+  ✓   1 [chromium] › ops/ui/browser.spec.mjs:50:5 › w360 › fresh input, rank, discovery, evidence (1.8s)
+  ✓   3 [chromium] › ops/ui/browser.spec.mjs:89:5 › w360 › two visitors, card, refund (1.8s)
 151.0.7922.34 390
-  ✓   5 [chromium] › ops/ui/browser.spec.mjs:50:5 › w390 › fresh input, rank, discovery, evidence (1.1s)
-  ✓   6 [chromium] › ops/ui/browser.spec.mjs:89:5 › w390 › two visitors, card, refund (1.3s)
+  ✓   4 [chromium] › ops/ui/browser.spec.mjs:50:5 › w390 › fresh input, rank, discovery, evidence (1.5s)
+  ✓   5 [chromium] › ops/ui/browser.spec.mjs:89:5 › w390 › two visitors, card, refund (1.8s)
 151.0.7922.34 768
-  ✓   4 [webkit] › ops/ui/browser.spec.mjs:89:5 › w360 › two visitors, card, refund (4.2s)
-  ✓   7 [chromium] › ops/ui/browser.spec.mjs:50:5 › w768 › fresh input, rank, discovery, evidence (1.7s)
+  ✓   2 [webkit] › ops/ui/browser.spec.mjs:50:5 › w360 › fresh input, rank, discovery, evidence (6.6s)
+  ✓   6 [chromium] › ops/ui/browser.spec.mjs:50:5 › w768 › fresh input, rank, discovery, evidence (2.1s)
+  ✓   7 [webkit] › ops/ui/browser.spec.mjs:89:5 › w360 › two visitors, card, refund (3.2s)
 26.5 390
-  ✓   8 [webkit] › ops/ui/browser.spec.mjs:50:5 › w390 › fresh input, rank, discovery, evidence (1.5s)
-  ✓   9 [chromium] › ops/ui/browser.spec.mjs:89:5 › w768 › two visitors, card, refund (1.6s)
+  ✓   8 [chromium] › ops/ui/browser.spec.mjs:89:5 › w768 › two visitors, card, refund (1.6s)
 151.0.7922.34 1440
-  ✓  11 [chromium] › ops/ui/browser.spec.mjs:50:5 › w1440 › fresh input, rank, discovery, evidence (1.7s)
-  ✓  10 [webkit] › ops/ui/browser.spec.mjs:89:5 › w390 › two visitors, card, refund (2.8s)
+  ✓   9 [webkit] › ops/ui/browser.spec.mjs:50:5 › w390 › fresh input, rank, discovery, evidence (1.4s)
+  ✓  10 [chromium] › ops/ui/browser.spec.mjs:50:5 › w1440 › fresh input, rank, discovery, evidence (1.7s)
+  ✓  11 [webkit] › ops/ui/browser.spec.mjs:89:5 › w390 › two visitors, card, refund (3.2s)
+  ✓  12 [chromium] › ops/ui/browser.spec.mjs:89:5 › w1440 › two visitors, card, refund (2.7s)
 26.5 768
-  ✓  12 [chromium] › ops/ui/browser.spec.mjs:89:5 › w1440 › two visitors, card, refund (1.8s)
-  ✓  14 [chromium] › ops/ui/browser.spec.mjs:154:1 › keyboard only checkout, share link and return focus (339ms)
-  ✓  13 [webkit] › ops/ui/browser.spec.mjs:50:5 › w768 › fresh input, rank, discovery, evidence (1.4s)
-  ✓  15 [chromium] › ops/ui/browser.spec.mjs:181:1 › cross-engine relay and care note (2.2s)
-  ✓  16 [webkit] › ops/ui/browser.spec.mjs:89:5 › w768 › two visitors, card, refund (2.0s)
+  ✓  14 [chromium] › ops/ui/browser.spec.mjs:154:1 › keyboard only checkout, share link and return focus (410ms)
+  ✓  13 [webkit] › ops/ui/browser.spec.mjs:50:5 › w768 › fresh input, rank, discovery, evidence (3.0s)
+  ✓  15 [chromium] › ops/ui/browser.spec.mjs:181:1 › cross-engine relay and care note (4.6s)
+  ✓  16 [webkit] › ops/ui/browser.spec.mjs:89:5 › w768 › two visitors, card, refund (2.7s)
 26.5 1440
   ✓  17 [webkit] › ops/ui/browser.spec.mjs:50:5 › w1440 › fresh input, rank, discovery, evidence (1.4s)
-  ✓  18 [webkit] › ops/ui/browser.spec.mjs:89:5 › w1440 › two visitors, card, refund (1.9s)
-  ✓  19 [webkit] › ops/ui/browser.spec.mjs:154:1 › keyboard only checkout, share link and return focus (542ms)
-  ✓  20 [webkit] › ops/ui/browser.spec.mjs:181:1 › cross-engine relay and care note (4.2s)
+  ✓  18 [webkit] › ops/ui/browser.spec.mjs:89:5 › w1440 › two visitors, card, refund (5.3s)
+  ✓  19 [webkit] › ops/ui/browser.spec.mjs:154:1 › keyboard only checkout, share link and return focus (646ms)
+  ✓  20 [webkit] › ops/ui/browser.spec.mjs:181:1 › cross-engine relay and care note (16.3s)
 
-  20 passed (29.6s)
+  20 passed (54.1s)

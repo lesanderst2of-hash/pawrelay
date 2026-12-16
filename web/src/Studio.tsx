@@ -416,8 +416,9 @@ export function Evidence() {
             {stats ? (
               <div className="data">
                 {[
-                  ['Unique relay visitors', stats.visits],
-                  ['Visitors with paid orders', stats.donors],
+                  ['1 · Unique visits', stats.visits],
+                  ['2 · Started checkout', stats.started],
+                  ['3 · Active donors', stats.donors],
                   [
                     'Visitor conversion',
                     stats.visits
@@ -425,8 +426,11 @@ export function Evidence() {
                       : 'No visits yet',
                   ],
                   ['Active relay orders', stats.orders],
+                  ['Gross paid to date', rm(stats.grossSen)],
+                  ['Estimated fees', '− ' + rm(stats.feeSen)],
+                  ['Net reversed', '− ' + rm(stats.reversedSen)],
                   ['Simulated relay net', rm(stats.netSen)],
-                  ['Filtered events', stats.filtered],
+                  ['Filtered link opens', stats.filtered],
                 ].map(([label, value]) => (
                   <div className="line" key={label}>
                     <span>{label}</span>
@@ -437,19 +441,43 @@ export function Evidence() {
             ) : (
               error || 'Loading…'
             )}
+            <p>
+              Each step counts distinct sessions. A paid order needs a matching visit before checkout. A
+              refund removes its net and the donor leaves the last step if no paid orders remain.
+            </p>
+            <details>
+              <summary>How we limit abuse</summary>
+              <p>
+                Repeat opens on the same link and UTC day are filtered. Each session may reserve this pet
+                up to six times in ten minutes, across links. New sessions can still evade these limits.
+              </p>
+            </details>
           </div>
         </section>
         <section className="stack">
           <div className="panel">
             <h3>What a gift covers</h3>
+            <ol className="fund-route">
+              <li>
+                <b>Donor</b> · Choose a pet and check the fee.
+              </li>
+              <li>
+                <b>Payment partner</b> · Deduct the fee and route the net directly to the verified
+                shelter.
+              </li>
+              <li>
+                <b>Shelter</b> · Reconcile the receipt and publish a food budget update.
+              </li>
+            </ol>
             <p>
               All recipients and payments are fictional. Each test payment assumes 3% + RM1 in fees. We
               track the net amount towards food. The full net is reversed for a test refund. No payout or
               actual refund occurs.
             </p>
             <p>
-              In a future live service, eligible shelters would receive funds directly through an
-              approved provider. Eligibility and settlement have not been verified.
+              This is a proposed route. Before launch, verify each beneficiary and its payout account,
+              match settlements to receipts and investigate discrepancies. PawRelay would never hold
+              donations.
             </p>
           </div>
           <div className="panel">

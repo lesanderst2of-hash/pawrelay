@@ -46,6 +46,10 @@ async function call<T>(
   }
 }
 export type Metrics = {
+  started: number
+  grossSen: number
+  feeSen: number
+  reversedSen: number
   visits: number
   donors: number
   orders: number

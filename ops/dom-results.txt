@@ -1,3 +1,15 @@
+$ node ops/render-check.mjs && node ops/ui/run.mjs
+Vite + React static render passed. Discover: 8 projects. Studio: model & fallback. Evidence: held-out metrics, replay & predictions.
+{
+  ok: true,
+  summary: 'Passed · 20 distinct inputs · 1 model version(s) · max error 5.5511e-17'
+} {
+  mode: 'model',
+  modelVersion: 'pr-lightgbm-db08cdcae5',
+  riskP: 0.28384135012372685,
+  outOfSupport: false
+}
+Node benchmark for this process, not a browser measurement: { ms: 0.005117949599999974, bytes: 32430 }
 PASS Studio · real bundle · open ranking table, 8 projects, model off / on
 PASS Fresh studio · Fig, 1 to 42 months · raw estimate 7.66% to 45.30% · rank 4 to 1, views-only 1 to 1
 PASS Local card · 800×800 PNG · photo add and remove, no API calls during photo changes

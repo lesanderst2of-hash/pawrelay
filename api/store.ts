@@ -337,6 +337,22 @@ export class Ledger {
       )
         bad('Choose a valid amount.')
       if (p.revision !== b.revision || net(b.grossSen) > p.availableNetSen) stale()
+      // A fresh idempotency key or a new relay link must not reset the reservation budget.
+      const since = new Date(ms - 10 * minute).toISOString()
+      const attempts = this.one(
+        'SELECT count(*) n FROM orders WHERE room=? AND projectId=? AND visitor=? AND createdAt>?',
+        room,
+        pid,
+        visitor,
+        since,
+      )!
+      if (attempts.n >= 6)
+        throw new Failure(
+          429,
+          'CHECKOUT_LIMIT',
+          'Too many checkouts for this pet. Try again in ten minutes.',
+          true,
+        )
       const orderId = this.addOrder(room, pid, visitor, b.grossSen, code, 'pending', ms)
       if (code)
         this.run(
@@ -454,25 +470,24 @@ export class Ledger {
       }
     }
     if (path === '/metrics' && get) {
-      const arrivals = this.rows(
-        "SELECT DISTINCT visitor,code FROM events WHERE room=? AND type='relay_open' AND accepted=1",
+      const visits = this.one(
+        `SELECT count(DISTINCT CASE WHEN accepted=1 THEN visitor END) visits,
+        count(CASE WHEN accepted=0 THEN 1 END) filtered FROM events WHERE room=? AND type='relay_open'`,
         room,
       )
-      const paid = this.rows(
-        `SELECT o.visitor,o.shareCode,o.netSen FROM orders o JOIN attributions t ON t.orderId=o.id
-        WHERE o.room=? AND o.status='paid'`,
+      const amounts = this.one(
+        `SELECT count(DISTINCT o.visitor) started,
+        count(DISTINCT CASE WHEN o.status='paid' THEN o.visitor END) donors,
+        count(CASE WHEN o.status='paid' THEN 1 END) orders,
+        coalesce(sum(CASE WHEN o.status IN ('paid','refunded') THEN o.grossSen END),0) grossSen,
+        coalesce(sum(CASE WHEN o.status IN ('paid','refunded') THEN o.feeSen END),0) feeSen,
+        coalesce(sum(r.reversedNetSen),0) reversedSen,
+        coalesce(sum(CASE WHEN o.status='paid' THEN o.netSen END),0) netSen
+        FROM orders o JOIN attributions t ON t.orderId=o.id LEFT JOIN reversals r ON r.orderId=o.id
+        WHERE o.room=?`,
         room,
       )
-      return {
-        room,
-        result: {
-          visits: new Set(arrivals.map((x) => x.visitor)).size,
-          donors: new Set(paid.map((x) => x.visitor)).size,
-          orders: paid.length,
-          netSen: paid.reduce((s, x) => s + x.netSen, 0),
-          filtered: this.one('SELECT count(*) n FROM events WHERE room=? AND accepted=0', room)!.n,
-        },
-      }
+      return { room, result: { ...visits, ...amounts } }
     }
     return missing()
   }
