@@ -1,0 +1,44 @@
+# PawRelay 受控 HTTPS 部署模板与 14 天用量采集手册
+
+> **授权红线：** 本目录仅存放本地离线配置模板（示例域名使用 RFC 2606 保留域名 `pawrelay.example.org`）。**未经参赛者核清赛事合规边界并明确授权前，严禁绑定公网域名、采购云主机或对外开放任何端口。** 线上与本地一样全程仅做模拟记账（`Demo only — no real money moves.`），绝不接入真实收付款。
+
+## 1. 部署前离线门禁（必须在本地全部通过）
+
+打包或上传前，在项目根目录依次运行：
+
+```zsh
+pnpm install --frozen-lockfile
+pnpm build
+pnpm test
+pnpm check:ui
+pnpm check:release
+pnpm test:browser
+python3 ml/tests/verify_report.py
+```
+
+其中 `pnpm check:release`（`node ops/release-check.mjs`）会自动校验：根目录 `LICENSE` 与第三方素材声明、Git 跟踪文件零受限数据/零密钥/零本地用户路径、Writeup 词数与 18 项数据一致性、168 秒视频容器规格、已执行 Notebook 与 `train.py` 代码同步，并在内存中模拟验证 `PAW_PUBLIC_ORIGIN` 的 `Host` / `Origin` / `Secure Cookie` 反向代理防线。
+
+## 2. 单实例受控架构（获授权后执行）
+
+- **进程绑定：** `api/server.ts` 固定只监听本机回环 `127.0.0.1:4317`，不暴露 `0.0.0.0`。
+- **同源 HTTPS 代理：** 由同机 Caddy（见 [Caddyfile.example](Caddyfile.example)）终结 TLS，限制请求体 `≤ 32 KB`，并将原始 `Host` 与 `Origin` 转发给 `127.0.0.1:4317`。
+- **关键环境变量（见 [pawrelay.service.example](pawrelay.service.example)）：**
+  - `PAW_PUBLIC_ORIGIN=https://<你的授权域名>`：必须为精确 HTTPS Origin（无末尾斜杠、无路径）。服务端据此拒绝伪造 `Host`（`403 HOST`）与跨源写请求（`403 ORIGIN`），并为匿名会话 Cookie 自动附加 `Secure; SameSite=Strict; HttpOnly`。
+  - `PAW_USAGE=trial`：将真实受控试用的日聚合请求、CPU 微秒、数据库读写行数、图片传输字节和库体积记入 `daily_usage` 的 `trial` 分区，与本地演示（`demo`）和压力测试（`load`）物理分离。
+  - `PAW_DATA=/var/lib/pawrelay`：权限 `0700` 的持久化目录，仅存放匿名演示账本 `pawrelay.sqlite`，不含照片或个人身份字段。
+
+## 3. 连续 14 天用量采集与备份（A08）
+
+1. **禁止混入压测：** 连续 14 天 `trial` 观测期间，严禁对该在线实例运行压测脚本。如需压测，必须在另一独立目录与端口启动 `PAW_USAGE=load` 的隔离实例。
+2. **每日 SQLite 在线热备（保留在公开仓库与 Web 根目录之外）：**
+   ```sh
+   umask 077
+   sqlite3 /var/lib/pawrelay/pawrelay.sqlite ".backup '/var/backups/pawrelay/pawrelay-$(date -u +%F).sqlite'"
+   sqlite3 "/var/backups/pawrelay/pawrelay-$(date -u +%F).sqlite" "PRAGMA quick_check;"
+   ```
+3. **导出 14 日聚合用量与成本复算（无请求 UTC 日自动标 `missing`）：**
+   ```sh
+   PAW_DATA=/var/lib/pawrelay node ops/usage.ts > trial-14d-usage.json
+   node ops/cost.ts 1000 5 4.5
+   ```
+   汇报时必须将 **实测 14 日日志 / 真实云账单（或免费层控制台截图）** 与 **`ops/cost.ts` 的千人月活情景假设** 分列展示，不得把免费层额度或模拟金额写成实收账单。

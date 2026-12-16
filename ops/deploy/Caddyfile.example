@@ -1,0 +1,22 @@
+# Controlled HTTPS reverse-proxy template for PawRelay (Caddy v2).
+# DO NOT deploy to any public host without explicit participant authorization.
+# Replace pawrelay.example.org with the authorized HTTPS domain (must match PAW_PUBLIC_ORIGIN).
+
+pawrelay.example.org {
+	encode zstd gzip
+
+	# PawRelay accepts small JSON payloads only; pet photos are composited locally in the browser.
+	request_body {
+		max_size 32KB
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Frame-Options "DENY"
+		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+		-Server
+	}
+
+	# api/server.ts binds exclusively to 127.0.0.1:4317 and verifies Host + Origin against PAW_PUBLIC_ORIGIN.
+	reverse_proxy 127.0.0.1:4317
+}

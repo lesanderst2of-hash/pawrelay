@@ -26,11 +26,12 @@ def save(path, payload):
     path.write_text(json.dumps(payload,indent=2,allow_nan=False)+'\n',encoding='utf-8')
 def compact(x):
     return float(round(float(x),8))
-def discover():
+def discover(root=Path('/kaggle/input')):
     direct = os.environ.get('PAW_CSV')
     if direct: pool = [Path(direct).expanduser()]
     else:
-        pool = [p for p in Path('/kaggle/input').rglob('train.csv') if 'adoption' in str(p).lower()]
+        found = sorted(root.rglob('train.csv')) if root.is_dir() else []
+        pool = [p for p in found if 'adoption' in str(p).lower()] + [p for p in found if 'adoption' not in str(p).lower()]
         pool += [Path('train/train.csv'), Path('train.csv'),Path.home()/'Downloads/train.csv']
     for path in pool:
         if path.is_file() and set(COLUMNS).issubset(pd.read_csv(path,nrows=0).columns):

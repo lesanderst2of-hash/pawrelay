@@ -1,0 +1,55 @@
+MIT License
+
+Copyright (c) 2026 PawRelay Contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-------------------------------------------------------------------------------
+Third-Party Assets, Fonts, Voiceover Audio, and Competition Data Notice
+-------------------------------------------------------------------------------
+
+The MIT License above applies strictly to the original source code, tests,
+database schemas, exported model parameters, SVG icons, and documentation
+authored for PawRelay. It does NOT re-license third-party assets or external
+competition datasets:
+
+1. Sample Pet Photographs (web/public/pets/*.jpg)
+   - Provided under the Pexels License (https://www.pexels.com/license/).
+   - Source photo IDs and URLs are registered in ops/photo-sources.tsv and
+     ops/素材来源.md. These photographs remain subject to the Pexels License
+     and may not be sold standalone or claimed under the MIT License.
+   - web/public/welcome.jpg is an AI-generated fictional illustration created
+     for this prototype; all depicted pets, shelters, and stories are fictional.
+
+2. Bundled Web Fonts and Frontend Libraries
+   - DM Sans and Fraunces (@fontsource-variable/*) are governed by the SIL Open
+     Font License 1.1 (see ops/licenses/dm-sans.txt and ops/licenses/fraunces.txt).
+   - React, React DOM, and Scheduler are licensed under MIT, and Lucide icons
+     under ISC (see ops/licenses/).
+
+3. Demo Video Voiceover (submission/PawRelay.mp4)
+   - English narration audio was synthesized locally using Kokoro-82M
+     (Apache License 2.0, https://huggingface.co/hexgrad/Kokoro-82M).
+   - No speech synthesis model weights or voice binaries are distributed in
+     this repository.
+
+4. Competition Dataset (Excluded)
+   - Raw records from the PetFinder.my x Kaggle AI Fur Good / Adoption
+     Prediction dataset are NOT included in this repository and remain subject
+     solely to the official Kaggle Competition Rules.

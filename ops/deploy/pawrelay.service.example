@@ -1,0 +1,32 @@
+# Controlled systemd unit template for PawRelay single-instance trial hosting.
+# DO NOT enable on a public server without explicit participant authorization.
+
+[Unit]
+Description=PawRelay AI Fur Good Demo (Simulation Only - No Real Payments)
+After=network.target
+
+[Service]
+Type=simple
+User=pawrelay
+Group=pawrelay
+WorkingDirectory=/srv/pawrelay/app
+UMask=0077
+Environment=NODE_ENV=production
+Environment=PORT=4317
+Environment=PAW_DATA=/var/lib/pawrelay
+Environment=PAW_USAGE=trial
+Environment=PAW_PUBLIC_ORIGIN=https://pawrelay.example.org
+ExecStart=/usr/bin/env node /srv/pawrelay/app/api/server.ts
+Restart=on-failure
+RestartSec=3
+
+# Process and filesystem hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/pawrelay
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+
+[Install]
+WantedBy=multi-user.target

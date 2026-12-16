@@ -1,6 +1,7 @@
 {
   "name": "pawrelay",
   "private": true,
+  "license": "MIT",
   "version": "0.4.0",
   "type": "module",
   "engines": {
@@ -16,7 +17,8 @@
     "boards": "node ops/ui/run.mjs boards",
     "trace": "node ops/demo-trace.ts",
     "cost": "node ops/cost.ts",
-    "usage": "node ops/usage.ts"
+    "usage": "node ops/usage.ts",
+    "check:release": "node ops/release-check.mjs"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "^5.2.0",

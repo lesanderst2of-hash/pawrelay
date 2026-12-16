@@ -1,8 +1,25 @@
 # PawRelay 等家接力 · 本机演示版
 
-[168 秒英文实录](submission/PawRelay.mp4) · [字幕](submission/PawRelay.srt) · [第三阶段验收](review/phase3.md)
+[168 秒英文实录](submission/PawRelay.mp4) · [字幕](submission/PawRelay.srt) · [英文稿](submission/writeup.md) · [开源与素材许可](LICENSE) · [第五阶段预检](review/phase5.md)
 
 本机候选 v0.4.0 · 2026-12-17 · 需求 v1.1 · 共用契约 v1
+
+## English Quickstart for AI Fur Good Judges
+
+- **Simulation boundary:** All shelters, pet profiles, receipts, and MYR amounts are fictional (`Demo only — no real money moves.`). No bank card inputs, paid inference APIs, or raw competition records are included in this repository.
+- **Primary submission artifacts:** [Writeup (`writeup.md`)](submission/writeup.md) · [168s Narrated Browser Capture (`PawRelay.mp4`)](submission/PawRelay.mp4) · [Captions (`PawRelay.srt`)](submission/PawRelay.srt) · [Executed Kaggle Notebook (`pawrelay.ipynb`)](ml/pawrelay.ipynb) · [MIT License & Third-Party Asset Notice](LICENSE) *(Note: `submission/storyboard.mp4` is an earlier silent v0.2 storyboard preview retained for history; `submission/PawRelay.mp4` is the narrated v0.4 dual-session recording).*
+- **Run & verify locally (Node.js ≥ 24, built-in `node:sqlite`, zero API keys):**
+  ```sh
+  pnpm install --frozen-lockfile
+  pnpm build && pnpm test && pnpm check:release
+  python3 ml/tests/verify_report.py
+  pnpm start   # Opens http://127.0.0.1:4317/ (keep the same 127.0.0.1 origin)
+  ```
+- **Two-minute judge inspection path:**
+  1. **Fresh input & ranking (`/demo`):** Click **New pet**, create `Fig` (`cat`, `1` month, `male`, `medium`, `golden`, net goal `RM70`), then **Edit pet** to `42` months. Local LightGBM (`pr-lightgbm-db08cdcae5`) updates the 100-day wait estimate from `7.66%` to `45.30%`, moving blended rank `#4 → #1` while views-only stays `#1`.
+  2. **Two-session relay, replay & refund (`/p/milo`):** Simulate `RM10.00` (`RM1.30` fee, `RM8.70` net → `RM60.90`), verify **Test payment tools → Replay confirmation** is idempotent, click **Pass the relay**, open the `/r/…` link in a second browser or incognito profile to cover the remaining `RM9.10` (`RM10.41` gross → `Fully funded`), inspect filtered referral attribution on `/evidence`, and test **Refund** under **Test ledger & refunds**.
+
+---
 
 在这台 Mac 上从 Finder 双击 **启动PawRelay.command**。服务就绪后会打开 [首页](http://127.0.0.1:4317/)。保留首次启动的终端窗口。重复双击会打开已有实例。双击 **停止PawRelay.command** 或在该窗口按 Control+C 可停止。停止服务会保留进度。
 

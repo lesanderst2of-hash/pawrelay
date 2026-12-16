@@ -87,3 +87,40 @@
   - `ISSUES.md`
   - `TASK_BOARD.md`
   - `HANDOFF.md`
+
+## 第六阶段 · 公开包合规补齐、受控部署模板与打包预检检查点（2026-12-17 · Antigravity）
+
+- **当前阶段：** 第六阶段“公开包合规补齐、受控部署模板与打包预检”已完成（基线 `cca63b6`）；所有可在本机离线闭环的代码、文档、许可证、Kaggle 寻路兜底、反向代理配置模板与自动化发布门禁均已就绪并通过验证。下一阶段进入依赖实体真机、真人受试者招募及参赛者本人授权上线/提交的实测环节。
+- **已完成：**
+  1. **补齐 `P0-1` 开源许可与第三方素材边界：** 新增根目录 `LICENSE`（MIT License，明确仅适用于原创源码，排除 `web/public/pets/*.jpg` 的 Pexels License、内置 `OFL-1.1` 字体、Kokoro-82M 语音模型权重与受限竞赛数据二次授权）；`package.json` 增补 `"license": "MIT"` 与 `"check:release": "node ops/release-check.mjs"`。
+  2. **补齐 `P1-1` Kaggle 输入自动发现兜底：** 更新 `ml/train.py` 的 `discover()`，在优先匹配含 `'adoption'` 路径后追加其余 `/kaggle/input/**/train.csv` 按 `COLUMNS` 表头匹配兜底，并原位同步至 `ml/pawrelay.ipynb` 第 1 代码格（仅 3 行增量，100% 保留 `1..7` 执行序号、图表输出及冻结模型参数 `pr-lightgbm-db08cdcae5`）。
+  3. **补齐 `P2-1` 英文评委入口与视频区分：** 在 `README.md` 顶部增补 `English Quickstart for AI Fur Good Judges`，说明模拟边界、核心提交件、本地复现命令与 2 分钟评委核查路径，并明确区分 168 秒配音实录 `PawRelay.mp4` 与早期静音预演 `storyboard.mp4`。
+  4. **新增受控 HTTPS 部署模板与发布门禁：** 新增 `ops/deploy/{Caddyfile.example,pawrelay.service.example,README.md}`（`127.0.0.1:4317` 回环绑定 + Caddy TLS 同源代理 + `PAW_USAGE=trial` 14 天用量与热备规范）和 `ops/release-check.mjs`（一键校验许可证、全仓零密钥/零 `/Users/` 路径/零受限数据、Writeup 词数与 18 项指标、168s 视频规格、Notebook 源码一致性及内存 `PAW_PUBLIC_ORIGIN` 反向代理防线）。
+  5. **全量离线回归通过：** `tsc -p tsconfig.json && vite build` 通过，Node 单测 `37/37`，SSR + JSDOM/Canvas `5/5`，Playwright 双引擎 `22/22`（22.2s），`node ops/release-check.mjs` 通过，`python3 ml/tests/verify_report.py` `0` 失败 `3` 既有警告。
+- **待做（需硬件、真人参与或参赛者外部授权，未虚报完成）：**
+  1. **实体手机真机四项待验（UX1 / A07）：** 接入 Android（`adb reverse tcp:4321 tcp:4321`）或获授权上线 HTTPS 后在 iPhone Safari / Android Chrome 实测动态视口与软键盘、`navigator.share` 原生分享面板、相册权限拒绝回退及移动读屏；如需同 Wi-Fi 局域网直连测试，需显式授权修改 `api/server.ts` 与 `tests/ledger.test.ts`。
+  2. **真人无提示双会话试用（VAL1 / A09）：** 当前实测 `0 / 5`，由参赛者按 `design/usability.md` 组织 5–8 名独立成年人执行并匿名填表 A；若首批通过 `< 4/5`，按高频 `S0` 失败编码划定前端修复范围。
+  3. **参赛资格/规则核实与授权上线提交（LEG1 / A08 / DOC1 / PUB1）：** 参赛者确认个人报名资格与早期外部 AI 助手审查代码规则边界后，按 `ops/deploy/README.md` 部署受控 HTTPS 实例并采集 14 天 `trial` 用量，在 Kaggle 干净环境实跑 `ml/pawrelay.ipynb`，上传 YouTube 视频与公开 GitHub 仓库（公开前可按需决定是否从公开分支移除旧 `submission/storyboard.mp4` 及替换 `LICENSE` 署名），最后向 `submission/writeup.md` 回填公开 URL 并保存提交回执。
+- **只许改的文件范围（下一段接力建议）：**
+  - **场景 A（回填真机核验或真人试用匿名结果）：** `design/usability.md`、`review/phase4.md`、`PROGRESS.md`、`ISSUES.md`、`TASK_BOARD.md`、`HANDOFF.md`。
+  - **场景 B（开启本机同 Wi-Fi 局域网真机调试开关）：** `api/server.ts`、`tests/ledger.test.ts`、`ops/部署说明.md`、`review/phase4.md` 及四份共享记录。
+  - **场景 C（获参赛者上线授权后回填公开链接与实测摘要）：** `submission/writeup.md`、`README.md`、`LICENSE`（仅当参赛者替换正式署名时）、`review/phase6.md` 及四份共享记录。
+- **完成标准（下一段接续）：**
+  - 所选场景改动后 `pnpm build`、`pnpm test`（≥ 37 项）、`pnpm check:ui`、`pnpm check:release`、`pnpm test:browser`（≥ 22 项）及 `python3 ml/tests/verify_report.py` 全部零失败；真机/真人实测与模拟数据持续严格分列且零 PII。
+- **禁止事项：**
+  - 禁止并行写同一文件、向外部上传私有代码或受限比赛数据、修改冻结模型参数（`ml/export/*`）或重开留出集调参、以自动化脚本或自测冒充真人试用、发起真实收付款、未经参赛者明确授权擅自联网部署/发布或提交。
+- **本段改动清单：**
+  - `LICENSE`
+  - `package.json`
+  - `README.md`
+  - `ml/train.py`
+  - `ml/pawrelay.ipynb`
+  - `ops/deploy/Caddyfile.example`
+  - `ops/deploy/pawrelay.service.example`
+  - `ops/deploy/README.md`
+  - `ops/release-check.mjs`
+  - `review/phase6.md`
+  - `PROGRESS.md`
+  - `ISSUES.md`
+  - `TASK_BOARD.md`
+  - `HANDOFF.md`
