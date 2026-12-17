@@ -70,3 +70,19 @@ h2{font-size:28px}
 table{font-size:clamp(11px,3.5vw,13px)}
 tbody th{white-space:normal;overflow-wrap:anywhere;max-width:64px}
 }
+#activity{margin:20px 0}
+#activity h2{margin:7px 0}
+#signal{color:var(--sub);overflow-wrap:anywhere}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.steps div{background:var(--mint);border-radius:14px;padding:13px 16px;font-size:14px;font-weight:600;display:flex;flex-direction:column;justify-content:space-between}
+.steps b{font:700 37px Georgia,serif;display:block;margin-top:8px}
+.steps div:nth-child(3){color:white;background:var(--ink)}
+#nudge{margin:18px 0 0}
+#activity details{padding-left:0}
+#thanks{padding:18px;border-radius:16px;background:#fff4e5}
+#delivery{display:block;margin-top:9px}
+@media(max-width:700px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps div{padding:12px}}
+
+#words{padding:0 0 14px}
+#words label{display:block;margin-top:10px}
+#message{width:100%;padding:10px;resize:vertical;color:inherit;background:white;border-radius:12px;border:1px solid var(--line);font:inherit;font-size:14px;margin:7px 0;overflow-wrap:anywhere}

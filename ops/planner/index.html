@@ -54,12 +54,39 @@
 <label for="url">Local relay link</label>
 <input id="url" aria-label="Local relay link" readonly>
 <div class="pair"><button id="copy" class="primary">Copy link</button><button id="dismiss" class="outline">Close</button></div>
+<details id="words"><summary>Include a short invitation</summary>
+<label for="message">Preview for a second browser</label>
+<textarea readonly id="message" rows="7"></textarea>
+<button id="copyMessage" class="outline">Copy invitation</button>
+</details>
 <p role="status" id="notice"></p>
 <small>Open the link in a separate browser profile on this computer. Check the latest quote before each turn. No external messages are sent.</small>
 </div>
 <p id="sync" role="status"></p>
 </section>
 </div>
+<section class="body" id="activity" aria-labelledby="follow">
+<div class="label">After sharing · simulated activity</div>
+<h2 id="follow">Follow the relay</h2>
+<p id="signal" role="status"></p>
+<div id="report" hidden>
+<div class="steps">
+<div>Opened link<b id="opened"></b></div><div>Started checkout<b id="started"></b></div>
+<div>Net contributors<b id="converted"></b></div><div>Returned ≥24h later<b id="returned"></b></div>
+</div>
+<p id="nudge"></p>
+<details><summary>How is credit counted?</summary>
+<p>Each browser session counts once per pet across its links. We count valid opens, then sessions that started a matching checkout, then those with a paid gift still on the ledger. Failed attempts stay in starts. A refund removes the gift and its credit. A return requires an accepted open at least 24 hours after the first.</p>
+<p>Self-opens, previews and same-day repeats on the same link are filtered. Cookies can be reset. These counts cannot identify people or establish demand.</p>
+<p id="account"></p></details>
+<div id="thanks" hidden>
+<b>Leave a note on the existing link</b>
+<p id="draft"></p>
+<button class="primary" id="thank">Add thank-you to demo</button>
+<small id="delivery">Only the local project changes. No messages are sent.</small>
+</div>
+</div>
+</section>
 <footer><span>Isolated demo · Closing the server clears this ledger.</span><a href="/evidence" target="_blank" rel="noopener">Inspect referral activity ↗</a></footer>
 </div>
 </main><script type="module" src="/planner/app.mjs"></script>

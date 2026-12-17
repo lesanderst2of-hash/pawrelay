@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict'
 import {mkdtempSync,readFileSync,writeFileSync,rmSync} from 'node:fs'
 import {execFileSync,spawn} from 'node:child_process'
+import {request} from 'node:https'
 import {once} from 'node:events'
 import {createServer} from 'node:net'
 import {join} from 'node:path'
@@ -41,6 +42,21 @@ try{
     const exit=once(proc,'exit')
     try{
       await probe(port,tls?readFileSync(join(tmp,'local.pem')):undefined)
+      if(tls){
+        const get=path=>new Promise((resolve,reject)=>{
+          const req=request({hostname:'127.0.0.1',port,path,headers:{Host:host},
+            servername:host,ca:readFileSync(join(tmp,'local.pem')),agent:false,timeout:4000},r=>{
+            r.resume();r.on('end',()=>resolve(r.headers['cache-control']))
+          })
+          req.on('error',reject);req.on('timeout',()=>req.destroy(Error('Cache check timed out')));req.end()
+        })
+        const index=readFileSync(new URL('../../dist/index.html',import.meta.url),'utf8')
+        const names=[...index.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g)].map(m=>m[1])
+        assert.ok(names.length>=2)
+        for(const path of names)assert.match(await get(path),/immutable/)
+        for(const path of ['/demo','/r/abc','/api/v1/health','/assets/index-zzzzzzzz.js'])assert.equal(await get(path),'no-store')
+        assert.equal(await get('/pets/milo.jpg'),'no-cache')
+      }
       assert.equal(proc.exitCode,null)
       console.log('PASS',name,'validate + local traffic, headers, body limits, secure session and relay')
     }catch(e){console.error(log);throw e}

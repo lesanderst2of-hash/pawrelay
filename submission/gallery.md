@@ -42,6 +42,7 @@ All gifts, projects and receipts are simulated. The walkthrough uses two isolate
 6. [Card](relay-card.png) — The balance stays off the image. Opening the link shows the current amount.
 7. [Try the model](screens/fig-1080.png) — Change Fig’s profile in the offline guide. The highlighted band shows where the model overestimated long waits. Of 66 held-out listings with scores from 50% to under 60%, 25 were still waiting after 100 days.
 8. [Validation](screens/evidence-768.png) — Compare model performance with the baseline and inspect calibration failures.
+9. [Follow the relay](screens/follow-1040.png) — A scripted friend covers the last RM9.10 after fees. The organizer can thank the group on the existing local link. The counts illustrate simulated checkout, not real donor activity.
 
 ## Files
 

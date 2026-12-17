@@ -117,7 +117,23 @@ try {
   }
 
   const candidate = join(stageParent, archiveName)
-  execFileSync('/usr/bin/zip', ['-rq', candidate, 'PawRelay'], { cwd: stageParent })
+  // Encode non-ASCII names as UTF-8 explicitly. A locale-dependent zip can
+  // silently corrupt the Chinese launcher names when read by other platforms.
+  execFileSync('python3', ['-I', '-B', '-c', `
+from pathlib import Path
+from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
+import sys
+files = sorted(p for p in Path('PawRelay').rglob('*') if p.is_file())
+with ZipFile(sys.argv[1], 'x') as archive:
+    for path in files:
+        entry = ZipInfo(path.as_posix())
+        entry.create_system = 3
+        entry.external_attr = (0o100755 if path.suffix == '.command' else 0o100644) << 16
+        archive.writestr(entry, path.read_bytes(), compress_type=ZIP_DEFLATED)
+with ZipFile(sys.argv[1]) as archive:
+    if archive.namelist() != [p.as_posix() for p in files] or archive.testzip():
+        raise ValueError('Archive name or CRC mismatch')
+`, candidate], {cwd:stageParent})
 
   const zipBytes = readFileSync(candidate)
   const digest = createHash('sha256').update(zipBytes).digest('hex')
@@ -140,6 +156,9 @@ try {
     'submission/screens/fig-1080.png',
     'ops/judging/fig-verify.mjs',
     'ops/planner/host.mjs',
+    'ops/planner/activity.mjs', 'ops/planner/funnel.mjs', 'ops/planner/replay.mjs',
+    'ops/judging/budget.mjs', 'submission/screens/follow-1040.png',
+    'ops/deploy/transfer.json', 'ops/deploy/transfer.mjs', 'ops/deploy/transfer-check.mjs',
     '启动接力规划.command',
     'ml/pawrelay.ipynb',
     'ops/reproduce/prepare.py',
@@ -150,6 +169,11 @@ try {
     'design/participant-card.en.md',
   ]) {
     assert.ok(existsSync(join(unpacked, required)), `Archive missing required file: ${required}`)
+  }
+  for(const rel of allFiles){
+    const dest=join(unpacked,rel)
+    assert.ok(readFileSync(dest).equals(readFileSync(join(stageRoot,rel))), 'Changed archive entry: '+rel)
+    if(rel.endsWith('.command'))assert.ok(statSync(dest).mode & 0o100,'Missing launcher execute permission')
   }
   for(const rel of excluded)assert.ok(!existsSync(join(unpacked,rel)), 'Internal item in archive: '+rel)
   execFileSync(process.execPath,['ops/deploy/check-docker.mjs','--offline'],{cwd:unpacked,stdio:'pipe'})
@@ -177,6 +201,7 @@ try {
   execFileSync(process.execPath, ['ops/judging/build.mjs'], { cwd: unpacked, stdio: 'pipe' })
   execFileSync(process.execPath, ['--disable-warning=ExperimentalWarning', 'ops/judging/fig-verify.mjs'], { cwd: unpacked, stdio: 'pipe' })
   execFileSync(process.execPath, ['--disable-warning=ExperimentalWarning', 'ops/planner/verify.mjs'], { cwd: unpacked, stdio: 'pipe' })
+  execFileSync(process.execPath, ['ops/planner/replay.mjs'], {cwd:unpacked,stdio:'pipe'})
   execFileSync('python3', ['-B','ops/reproduce/check.py'], {cwd:unpacked,stdio:'pipe'})
   execFileSync(process.execPath, ['ops/deploy/rehearse.mjs'], {cwd:unpacked,stdio:'pipe',timeout:45000})
   // 1) Run all unit & ledger & ML tests with zero node_modules

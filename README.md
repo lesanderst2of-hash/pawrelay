@@ -25,9 +25,17 @@
   1. **Fresh input & ranking (`/demo`):** Click **New pet**, create `Fig` (`cat`, `1` month, `male`, `medium`, `golden`, net goal `RM70`), then **Edit pet** to `42` months. Local LightGBM (`pr-lightgbm-db08cdcae5`) updates the 100-day wait estimate from `7.66%` to `45.30%`, moving blended rank `#4 → #1` while views-only stays `#1`.
   2. **Two-session relay, replay & refund (`/p/milo`):** Simulate `RM10.00` (`RM1.30` fee, `RM8.70` net → `RM60.90`), verify **Test payment tools → Replay confirmation** is idempotent, click **Pass the relay**, open the `/r/…` link in a second browser or incognito profile to cover the remaining `RM9.10` (`RM10.41` gross → `Fully funded`), inspect filtered referral attribution on `/evidence`, and test **Refund** under **Test ledger & refunds**.
 
+## Inspect the community replay
+
+Open [Community](submission/judge.html#impact) after extracting the complete archive. Select **Reach goal**, **Return after 24h**, **Reverse last gift**, then **Give again**. Three distinct sessions still count as three. One returns under a simulated clock. After the reversal, the original contributor covers the gap. The final two retained gifts belong to one contributor. The replay uses a separate synthetic ledger from the video.
+
+Under [Monthly costs](submission/judge.html#cost), change the number of refunds. Compare the minimum retained gifts at a fixed volume with the extra gifts needed if existing refunds stand. Open the data comparison for 20 browser runs. No live payments or measured human conversion are represented.
+
 ## Shelter planner
 
 From the extracted archive with Node.js 24, run `node ops/planner/host.mjs` and open [Plan a food relay](http://127.0.0.1:4322/planner/). No install, sign-in or network service is needed. [See the planner](submission/screens/planner-1180.png).
+
+To try a relay, open Milo’s project in another tab of the same profile and simulate RM10. Refresh the planner balance. Prepare a link and choose **Copy link** or **Include a short invitation**. Use another browser profile on the same computer to simulate the remaining RM10.41. Refresh the organizer tab and scroll to [Follow the relay](submission/screens/follow-1040.png). Leave a single demo thank-you and reopen the original link. Refund the final gift from the organizer’s project page and refresh both views. The original link reopens for RM9.10 net. The note makes no claim of a transfer. The planner uses its own in-memory ledger and clears when stopped. Its features are separate from the frozen field app and VPS runtime.
 
 1. Start with Milo. Compare the RM10 and RM10.41 limits. The latter removes one transaction and RM1.03 in assumed fees. A limit is a planning suggestion. Checkout always shows the live quote.
 2. Select **Open project and checkout**. Simulate RM10. Return to the planner, refresh and prepare a link. Open it in a separate browser profile on the same computer to finish with RM10.41. Refresh again, then try a refund from the original project tab.

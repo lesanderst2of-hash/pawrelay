@@ -12,6 +12,8 @@ const [model,photos]=await Promise.all([
   fetch('/planner/photos.json').then(r=>r.json()).catch(()=>({})),
 ])
 let projects=[],selected='milo',current,alternative,request=0,ready=false,invitation=0
+let link=''
+const note=url=>'Help plan a week of pet food in this local demo. Check the fee and remaining gap before taking a turn, or just follow care updates. No real money moves. Open on this computer.\n'+url
 const choice=$('project')
 const input=$('cap')
 const buttons=document.querySelectorAll('[data-cap]')
@@ -21,6 +23,9 @@ const readCap=()=>input.validity.valid?Math.round(input.valueAsNumber*100):null
 function clearInvite(){
   invitation++
   text('sync','')
+  link=''
+  $('words').open=false
+  $('message').value=''
   $('url').value=''
   show('invite',false)
   text('notice','')
@@ -123,6 +128,7 @@ function renderProject(p,ranked){
   $('detail').href='/p/'+p.id
   text('sync','')
   renderPlan()
+  follow(p)
 }
 function renderList(){
   const ranked=rank(projects,runModel)
@@ -132,7 +138,45 @@ function renderList(){
   if(!chosen)throw Error('No open projects')
   renderProject(chosen,ranked)
 }
+let sequence=0
+async function follow(p,post=false){
+  const seq=++sequence
+  if(post)$('thank').disabled=true
+  if($('report').dataset.pet!==p.id)show('report',false)
+  try{
+    const r=await fetch('/planner/activity/'+p.id,{signal:AbortSignal.timeout(5000),
+      ...(post?{method:'POST',headers:{'X-Planner-Action':'thank-you'}}:{})})
+    if(!r.ok)throw Error()
+    const m=await r.json()
+    if(seq!==sequence||p!==current)return
+    text('signal',p.name+' · '+rm(m.netSen)+' in retained referral proceeds')
+    $('report').dataset.pet=p.id
+    for(const [id,n] of Object.entries({opened:m.visits,started:m.starters,converted:m.converters,returned:m.returners}))text(id,n)
+    const next=m.noted&&m.eligible?'Your thank-you is on the original link.':
+      m.eligible?'The target is covered. Thank the group without asking for more.':
+      !p.remainingNetSen?'The target is covered. No more gifts are needed.':
+      p.reservedNetSen?'Wait for the pending checkout before inviting anyone else.':
+      m.reversedSen?'A gift was reversed. Check the new balance before sharing.':
+      !m.visits?'Prepare one link. A friend can open it in another browser on this computer.':
+      !m.starters?'No checkout yet. Check the fee and the smallest affordable turn before sharing again.':
+      !m.converters?'No retained gift yet. Check for abandoned or failed payments before another request.':
+      'Use the current gap above to plan the next turn.'
+    text('nudge',next)
+    text('account','Referred receipts '+rm(m.grossSen)+' − fees '+rm(m.feeSen)+' − reversed net '+rm(m.reversedSen)+
+      ' = '+rm(m.netSen)+'. The operator would absorb '+rm(m.lostSen)+' in unrecovered fees on refunds.')
+    show('thanks',m.eligible&&!m.noted)
+    text('draft',m.thanks)
+    show('report',true)
+  }catch{
+    if(seq!==sequence||p!==current)return
+    show('report',false)
+    text('signal','Activity unavailable. Refresh to check the current state before retrying.')
+  }finally{if(seq===sequence)$('thank').disabled=false}
+}
+$('thank').onclick=()=>follow(current,true)
 function fail(){
+  sequence++
+  show('report',false)
   clearInvite()
   current=undefined
   ready=false
@@ -154,6 +198,7 @@ async function refresh(force=false){
     show('loading',false)
     show('workspace',true)
     if(redraw)renderList()
+    else follow(current)
     if(changed)text('sync','Balance changed. Review the new plan before sharing.')
   }catch{if(seq===request)fail()}
 }
@@ -185,6 +230,8 @@ $('prepare').onclick=async()=>{
     const {url,shareCode}=await api.relay(p.id)
     if(id!==invitation || !await stillCurrent(id,p,shareCode))return
     if(url!==location.origin+'/r/'+shareCode)throw Error('Wrong origin')
+    link=url
+    $('message').value=note(link)
     $('url').value=url
     text('sync','')
     show('actions',false)
@@ -194,18 +241,23 @@ $('prepare').onclick=async()=>{
   }catch{if(id===invitation)fail()}
   finally{if(id===invitation)$('prepare').disabled=false}
 }
-$('copy').onclick=async()=>{
+$('copy').onclick=()=>copyInvite(false)
+$('copyMessage').onclick=()=>copyInvite(true)
+async function copyInvite(withNote){
   const id=invitation,p=current
   try{
-    const code=new URL($('url').value).pathname.slice(3)
+    if(!link)return
+    const code=new URL(link).pathname.slice(3)
+    const field=$(withNote?'message':'url')
+    const content=withNote?note(link):link
     if(!await stillCurrent(id,p,code))return
     try{
-      await navigator.clipboard.writeText($('url').value)
-      if(id===invitation)text('notice','Link copied. Only the current project link is included.')
+      await navigator.clipboard.writeText(content)
+      if(id===invitation)text('notice',withNote?'Invitation copied. No message sent.':'Link copied. Only the current project link is included.')
     }catch{
       if(id!==invitation)return
-      $('url').focus();$('url').select()
-      text('notice','Link selected. Use your device’s Copy command.')
+      field.value=content;field.focus();field.select()
+      text('notice',withNote?'Invitation selected. Use your device’s Copy command.':'Link selected. Use your device’s Copy command.')
     }
   }catch(e){
     if(id!==invitation)return

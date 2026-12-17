@@ -1,8 +1,11 @@
 // Keep the inspection page usable directly from a file URL, even without a JS module server.
 import assert from 'node:assert/strict'
 import {readFileSync,writeFileSync} from 'node:fs'
+import {replay as scriptRelay} from '../planner/replay.mjs'
+import {validate as transfer} from '../deploy/transfer-check.mjs'
 import {figBundle} from './fig-bundle.mjs'
 import {analyze} from './sensitivity.mjs'
+import {breakEven} from './budget.mjs'
 import {calculate} from './scenario.mjs'
 import {scenarios} from '../../contracts/scenarios.ts'
 import {fee} from '../../contracts/money.ts'
@@ -23,6 +26,8 @@ const rows=analyze(counts).map(row=>{
 })
 assert.deepEqual(rows.map(r=>r.count),[124,86,144,134,94])
 const defaultCase={donors:30,giftSen:2000,hostingSen:2250,refunds:0}
+assert.equal(breakEven(2250,1840,160,30,30).minimum,4)
+assert.equal(breakEven(2250,1840,160,0,0).needed,2)
 const stressed=calculate({...defaultCase,refunds:3})
 assert.deepEqual(stressed,{grossSen:60000,feesSen:4800,refundedGrossSen:6000,shelterSen:49680,operatorSen:2730,balanceSen:46950,breakEvenGifts:0})
 for(const c of scenarios()){
@@ -53,11 +58,17 @@ for(const [,dest] of read('submission/judge.html').matchAll(/(?:href|src)="([^"]
 }
 const modelDelta=replay.combinedShareDelta.noRisk
 assert.ok(Math.abs(modelDelta[0]-(rows[0].share-rows[4].share))<1e-7)
-const data={rows,trace,interval:replay.combinedShareDelta.exposure.slice(1),modelDelta}
+const bandwidth=transfer(json('ops/deploy/transfer.json'))
+for(let i=0;i<2;i++){
+  assert.ok(bandwidth[i+2].steps[2]<bandwidth[i].steps[2])
+  assert.ok(bandwidth[i+2].total<bandwidth[i].total)
+}
+const data={frames:scriptRelay(),bandwidth,rows,trace,interval:replay.combinedShareDelta.exposure.slice(1),modelDelta}
 const guide='submission/judge.html'
 const page=read(guide)
 const library=read('ops/judging/scenario.mjs').replace('export function calculate','function calculate')
-const embedded='/* source:start */\n'+library+'\nconst evidence = '+JSON.stringify(data)+'\n/* source:end */'
+const budget=read('ops/judging/budget.mjs').replace('export function breakEven','function breakEven')
+const embedded='/* source:start */\n'+budget+'\n'+library+'\nconst evidence = '+JSON.stringify(data)+'\n/* source:end */'
 const pattern=/\/\* source:start \*\/[\s\S]*?\/\* source:end \*\//
 assert.match(page,pattern)
 const figPattern=/\/\* fig:start \*\/[\s\S]*?\/\* fig:end \*\//
@@ -69,6 +80,8 @@ const writeup=read('submission/writeup.md')
 const money=x=>'RM'+(x/100).toFixed(2)
 const pp=x=>(100*x).toFixed(1)
 for(const item of [
+  ...['Chromium','WebKit'].map((name,i)=>pp(1-bandwidth[i+2].steps[2]/bandwidth[i].steps[2])+'% in '+name),
+  'Two retained RM20 gifts','at least four must remain',
   money(stressed.shelterSen),money(stressed.balanceSen),money(stressed.operatorSen),
   ...rows.slice(0,4).map(r=>r.count+' ('+pp(r.share)+'%)'),
   'fell to '+rows[4].count, 'added '+(rows[0].count-rows[4].count)+' long waits',

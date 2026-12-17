@@ -1,0 +1,435 @@
+{
+  "scope": "Synthetic 390x844, local HTTP via Caddy, encoded response bodies only",
+  "caddy": "v2.11.9",
+  "digest": "f85738a4facda4cb939e1fcb131b53f81fc5a26848c160cb15aa00f9418e6313",
+  "runs": [
+    {
+      "engine": "chromium",
+      "version": "151.0.7922.34",
+      "versioned": false,
+      "samples": [
+        [
+          {
+            "name": "organizer",
+            "requests": 17,
+            "staticBytes": 270543,
+            "apiBytes": 3024
+          },
+          {
+            "name": "friend",
+            "requests": 11,
+            "staticBytes": 270543,
+            "apiBytes": 1236
+          },
+          {
+            "name": "reopen",
+            "requests": 10,
+            "staticBytes": 270543,
+            "apiBytes": 630
+          }
+        ],
+        [
+          {
+            "name": "organizer",
+            "requests": 17,
+            "staticBytes": 270543,
+            "apiBytes": 3036
+          },
+          {
+            "name": "friend",
+            "requests": 11,
+            "staticBytes": 270543,
+            "apiBytes": 1242
+          },
+          {
+            "name": "reopen",
+            "requests": 10,
+            "staticBytes": 270543,
+            "apiBytes": 631
+          }
+        ],
+        [
+          {
+            "name": "organizer",
+            "requests": 17,
+            "staticBytes": 270543,
+            "apiBytes": 3028
+          },
+          {
+            "name": "friend",
+            "requests": 11,
+            "staticBytes": 270543,
+            "apiBytes": 1242
+          },
+          {
+            "name": "reopen",
+            "requests": 10,
+            "staticBytes": 270543,
+            "apiBytes": 632
+          }
+        ],
+        [
+          {
+            "name": "organizer",
+            "requests": 17,
+            "staticBytes": 270543,
+            "apiBytes": 3035
+          },
+          {
+            "name": "friend",
+            "requests": 11,
+            "staticBytes": 270543,
+            "apiBytes": 1240
+          },
+          {
+            "name": "reopen",
+            "requests": 10,
+            "staticBytes": 270543,
+            "apiBytes": 632
+          }
+        ],
+        [
+          {
+            "name": "organizer",
+            "requests": 17,
+            "staticBytes": 270543,
+            "apiBytes": 3030
+          },
+          {
+            "name": "friend",
+            "requests": 11,
+            "staticBytes": 270543,
+            "apiBytes": 1241
+          },
+          {
+            "name": "reopen",
+            "requests": 10,
+            "staticBytes": 270543,
+            "apiBytes": 632
+          }
+        ]
+      ]
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "versioned": false,
+      "samples": [
+        [
+          {
+            "name": "organizer",
+            "requests": 17,
+            "staticBytes": 269047,
+            "apiBytes": 3068
+          },
+          {
+            "name": "friend",
+            "requests": 11,
+            "staticBytes": 269047,
+            "apiBytes": 1246
+          },
+          {
+            "name": "reopen",
+            "requests": 10,
+            "staticBytes": 269047,
+            "apiBytes": 629
+          }
+        ],
+        [
+          {
+            "name": "organizer",
+            "requests": 17,
+            "staticBytes": 269047,
+            "apiBytes": 3062
+          },
+          {
+            "name": "friend",
+            "requests": 11,
+            "staticBytes": 269047,
+            "apiBytes": 1245
+          },
+          {
+            "name": "reopen",
+            "requests": 10,
+            "staticBytes": 269047,
+            "apiBytes": 629
+          }
+        ],
+        [
+          {
+            "name": "organizer",
+            "requests": 17,
+            "staticBytes": 269047,
+            "apiBytes": 3068
+          },
+          {
+            "name": "friend",
+            "requests": 11,
+            "staticBytes": 269047,
+            "apiBytes": 1248
+          },
+          {
+            "name": "reopen",
+            "requests": 10,
+            "staticBytes": 269047,
+            "apiBytes": 630
+          }
+        ],
+        [
+          {
+            "name": "organizer",
+            "requests": 17,
+            "staticBytes": 269047,
+            "apiBytes": 3071
+          },
+          {
+            "name": "friend",
+            "requests": 11,
+            "staticBytes": 269047,
+            "apiBytes": 1246
+          },
+          {
+            "name": "reopen",
+            "requests": 10,
+            "staticBytes": 269047,
+            "apiBytes": 629
+          }
+        ],
+        [
+          {
+            "name": "organizer",
+            "requests": 17,
+            "staticBytes": 269047,
+            "apiBytes": 3077
+          },
+          {
+            "name": "friend",
+            "requests": 11,
+            "staticBytes": 269047,
+            "apiBytes": 1244
+          },
+          {
+            "name": "reopen",
+            "requests": 10,
+            "staticBytes": 269047,
+            "apiBytes": 630
+          }
+        ]
+      ]
+    },
+    {
+      "engine": "chromium",
+      "version": "151.0.7922.34",
+      "versioned": true,
+      "samples": [
+        [
+          {
+            "name": "organizer",
+            "requests": 17,
+            "staticBytes": 270543,
+            "apiBytes": 3033
+          },
+          {
+            "name": "friend",
+            "requests": 11,
+            "staticBytes": 270543,
+            "apiBytes": 1241
+          },
+          {
+            "name": "reopen",
+            "requests": 6,
+            "staticBytes": 75317,
+            "apiBytes": 631
+          }
+        ],
+        [
+          {
+            "name": "organizer",
+            "requests": 17,
+            "staticBytes": 270543,
+            "apiBytes": 3030
+          },
+          {
+            "name": "friend",
+            "requests": 11,
+            "staticBytes": 270543,
+            "apiBytes": 1239
+          },
+          {
+            "name": "reopen",
+            "requests": 6,
+            "staticBytes": 75317,
+            "apiBytes": 631
+          }
+        ],
+        [
+          {
+            "name": "organizer",
+            "requests": 17,
+            "staticBytes": 270543,
+            "apiBytes": 3030
+          },
+          {
+            "name": "friend",
+            "requests": 11,
+            "staticBytes": 270543,
+            "apiBytes": 1243
+          },
+          {
+            "name": "reopen",
+            "requests": 6,
+            "staticBytes": 75317,
+            "apiBytes": 631
+          }
+        ],
+        [
+          {
+            "name": "organizer",
+            "requests": 17,
+            "staticBytes": 270543,
+            "apiBytes": 3031
+          },
+          {
+            "name": "friend",
+            "requests": 11,
+            "staticBytes": 270543,
+            "apiBytes": 1242
+          },
+          {
+            "name": "reopen",
+            "requests": 6,
+            "staticBytes": 75317,
+            "apiBytes": 632
+          }
+        ],
+        [
+          {
+            "name": "organizer",
+            "requests": 17,
+            "staticBytes": 270543,
+            "apiBytes": 3026
+          },
+          {
+            "name": "friend",
+            "requests": 11,
+            "staticBytes": 270543,
+            "apiBytes": 1240
+          },
+          {
+            "name": "reopen",
+            "requests": 6,
+            "staticBytes": 75317,
+            "apiBytes": 630
+          }
+        ]
+      ]
+    },
+    {
+      "engine": "webkit",
+      "version": "26.5",
+      "versioned": true,
+      "samples": [
+        [
+          {
+            "name": "organizer",
+            "requests": 17,
+            "staticBytes": 269047,
+            "apiBytes": 3066
+          },
+          {
+            "name": "friend",
+            "requests": 11,
+            "staticBytes": 269047,
+            "apiBytes": 1243
+          },
+          {
+            "name": "reopen",
+            "requests": 6,
+            "staticBytes": 75322,
+            "apiBytes": 629
+          }
+        ],
+        [
+          {
+            "name": "organizer",
+            "requests": 17,
+            "staticBytes": 269047,
+            "apiBytes": 3079
+          },
+          {
+            "name": "friend",
+            "requests": 11,
+            "staticBytes": 269047,
+            "apiBytes": 1246
+          },
+          {
+            "name": "reopen",
+            "requests": 6,
+            "staticBytes": 75322,
+            "apiBytes": 630
+          }
+        ],
+        [
+          {
+            "name": "organizer",
+            "requests": 17,
+            "staticBytes": 269047,
+            "apiBytes": 3069
+          },
+          {
+            "name": "friend",
+            "requests": 11,
+            "staticBytes": 269047,
+            "apiBytes": 1249
+          },
+          {
+            "name": "reopen",
+            "requests": 6,
+            "staticBytes": 75322,
+            "apiBytes": 629
+          }
+        ],
+        [
+          {
+            "name": "organizer",
+            "requests": 17,
+            "staticBytes": 269047,
+            "apiBytes": 3049
+          },
+          {
+            "name": "friend",
+            "requests": 11,
+            "staticBytes": 269047,
+            "apiBytes": 1247
+          },
+          {
+            "name": "reopen",
+            "requests": 6,
+            "staticBytes": 75322,
+            "apiBytes": 628
+          }
+        ],
+        [
+          {
+            "name": "organizer",
+            "requests": 17,
+            "staticBytes": 269047,
+            "apiBytes": 3072
+          },
+          {
+            "name": "friend",
+            "requests": 11,
+            "staticBytes": 269047,
+            "apiBytes": 1247
+          },
+          {
+            "name": "reopen",
+            "requests": 6,
+            "staticBytes": 75322,
+            "apiBytes": 629
+          }
+        ]
+      ]
+    }
+  ]
+}

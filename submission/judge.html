@@ -40,7 +40,7 @@ summary{cursor:pointer;font-weight:650}details p{margin-top:12px}footer{display:
 @media(max-width:380px){#fig .group{gap:5px}#fig button{padding:8px;font-size:12px}#fig select{padding-left:6px}#fig-queue li{font-size:11px;padding:8px 3px}.fig-metrics small{font-size:13px}}
 @media print{section,.hero{break-inside:avoid}body{font-size:12px}nav{display:none}}
 </style></head>
-<body><header><div class="brand"><img src="../web/public/paw.svg" width="31" height="31" alt="">PawRelay</div><nav aria-label="Guide"><a href="#relay">Receipts</a><a href="#fig">Try the model</a><a href="#ranking">Ranking</a><a href="#cost">Monthly costs</a></nav></header>
+<body><header><div class="brand"><img src="../web/public/paw.svg" width="31" height="31" alt="">PawRelay</div><nav aria-label="Guide"><a href="#relay">Receipts</a><a href="#fig">Try the model</a><a href="#ranking">Ranking</a><a href="#impact">Community</a><a href="#cost">Monthly costs</a></nav></header>
 <main>
 <div class="hero"><div class="copy">
 <div class="kicker">AI Fur Good &nbsp; / &nbsp; Interactive guide</div>
@@ -105,8 +105,23 @@ summary{cursor:pointer;font-weight:650}details p{margin-top:12px}footer{display:
 <p class="muted">The blended policy gained 11.0 percentage points over low exposure alone. The 95% paired interval was <span id="ci"></span> points for this allocation. The top calibration bin averaged 51.9% predicted versus 37.9% observed. A longer wait says nothing about a pet’s worth or how much a visitor will give.</p>
 <details><summary>Reproduce the fresh-input test in the app</summary><p>Start a fresh session. In Demo studio create Fig, a one-month-old male cat with medium adult size and a golden coat. Change only his age to 42 months. The blended position moves from fourth to first in this example. The lowest-views policy keeps him first. Try a different profile next.</p></details>
 </section>
+<section id="impact" class="grid">
+<div><div class="kicker">04 &nbsp; / &nbsp; Community · scripted test</div>
+<h2>Who came back?</h2>
+<p>In this separate simulation three friends open Milo’s links. Two try checkout. Follow each step to see how a return or a refund changes the ledger.</p>
+<div id="journey" class="group" role="group" aria-label="Referral replay">
+<button>Filter noise</button><button>Hold last gift</button><button>Reach goal</button>
+<button>Return after 24h</button><button>Reverse last gift</button><button>Give again</button>
+</div>
+<small>Scripted sessions and a simulated clock. These counts test attribution. They cannot measure donor demand or prove the effect of a thank-you.</small>
+<p style="margin-top:14px"><a href="screens/follow-1040.png">See the organizer’s thank-you</a> · <a href="../README.md">Try it locally</a></p></div>
+<div class="box" id="journey-card" aria-live="polite">
+<div class="kicker">Referred net for food</div><b class="value" id="journey-net"></b>
+<div id="journey-stats"></div><p id="journey-note" style="margin-top:16px"></p>
+<small id="journey-money"></small></div>
+</section>
 <section id="cost">
-<div class="kicker">04 &nbsp; / &nbsp; Monthly assumptions</div><h2>What could a shelter keep?</h2>
+<div class="kicker">05 &nbsp; / &nbsp; Monthly assumptions</div><h2>What could a shelter keep?</h2>
 <p>Try one gift per donor among 1,000 monthly active visitors. The operator pays hosting and absorbs unrecovered fees on full refunds. A future payment partner would route the remaining gift proceeds directly to verified shelters.</p>
 <div class="grid">
 <div><div class="group" id="cases"><button>Base case</button><button>3 refunds</button><button>Low turnout</button></div>
@@ -117,12 +132,68 @@ summary{cursor:pointer;font-weight:650}details p{margin-top:12px}footer{display:
 <p role="alert" id="warn"></p>
 <small>Baseline hosting assumes US$5 at RM4.50 per dollar. Inference runs locally with no per-call fee. Excludes labor, currency charges and overages. All figures are scenarios.</small></div>
 <div class="box" aria-live="polite" id="money"></div></div>
+<details class="box tinted" id="traffic" style="margin-top:20px"><summary>What does a return visit cost in data?</summary>
+<p>Five runs per browser and setting. Two fresh browser profiles complete a simulated relay. The second reopens its link. Only versioned scripts, styles and fonts get long-lived caching. Each visit still fetches the current balance.</p>
+<div id="transfer"></div>
+<p class="muted">Medians of encoded response bodies on local HTTP via Caddy, in decimal kilobytes. Excludes headers, TLS, uploads and external network costs. The same three-step journey can involve two visitors. This test does not estimate monthly traffic.</p>
+<a href="../ops/deploy/transfer.json">Inspect all 20 runs</a> · <a href="../ops/deploy/README.md">Reproduce locally</a></details>
 </section>
 <footer><a href="PawRelay.srt">Transcript</a><a href="../ml/pawrelay.ipynb">Notebook</a><a href="../ml/report/final.json">Model results</a><a href="demo-trace.json">Test receipts</a><a href="../ops/benchmark.json">Local benchmark</a><a href="../README.md">Run locally</a></footer>
 </main>
 <script>
 'use strict';
 /* source:start */
+const MAX_INPUT = 1_000_000_000;
+const MAX_SAFE = BigInt(Number.MAX_SAFE_INTEGER);
+const MIN_SAFE = BigInt(Number.MIN_SAFE_INTEGER);
+
+function validateArg(value, name) {
+  if (typeof value !== 'number' || !Number.isSafeInteger(value)) {
+    throw new TypeError(`${name} must be a safe integer Number`);
+  }
+  if (value < 0 || value > MAX_INPUT) {
+    throw new RangeError(`${name} must be between 0 and ${MAX_INPUT}`);
+  }
+  return BigInt(value);
+}
+
+function toSafeNumber(value, name) {
+  if (value < MIN_SAFE || value > MAX_SAFE) {
+    throw new RangeError(`${name} exceeds safe integer range`);
+  }
+  return Number(value);
+}
+
+function breakEven(fixed, net, lost, total, retained) {
+  const f = validateArg(fixed, 'fixed');
+  const n = validateArg(net, 'net');
+  const l = validateArg(lost, 'lost');
+  const t = validateArg(total, 'total');
+  const r = validateArg(retained, 'retained');
+
+  if (n <= 0n) {
+    throw new RangeError('net must be greater than 0');
+  }
+  if (r > t) {
+    throw new RangeError('retained must be less than or equal to total');
+  }
+
+  const balanceBig = r * n - (t - r) * l - f;
+
+  const minNumerator = f + t * l;
+  const minDenominator = n + l;
+  const minBig = (minNumerator + minDenominator - 1n) / minDenominator;
+  const minimum = minBig <= t ? toSafeNumber(minBig, 'minimum') : null;
+
+  const neededBig = balanceBig >= 0n ? 0n : (-balanceBig + n - 1n) / n;
+
+  return {
+    balance: toSafeNumber(balanceBig, 'balance'),
+    minimum,
+    needed: toSafeNumber(neededBig, 'needed'),
+  };
+}
+
 function assertIntInRange(value, min, max, name) {
   if (!Number.isInteger(value) || value < min || value > max) {
     throw new RangeError(`${name} must be an integer between ${min} and ${max}`);
@@ -167,7 +238,7 @@ function calculate(params) {
   };
 }
 
-const evidence = {"rows":[{"method":"blend","count":124,"share":0.3583815028901734,"extraVsExposure":38,"differencePP":10.982658959537572,"cat":0.28795812,"dog":0.30263158},{"method":"exposure","count":86,"share":0.24855491329479767,"extraVsExposure":0,"differencePP":0,"cat":0.20418848,"dog":0.20614035},{"method":"risk","count":144,"share":0.4161849710982659,"extraVsExposure":58,"differencePP":16.76300578034682,"cat":0.28272251,"dog":0.39473684},{"method":"withoutRotation","count":134,"share":0.3872832369942196,"extraVsExposure":48,"differencePP":13.872832369942197,"cat":0.30890052,"dog":0.32894737},{"method":"withoutModel","count":94,"share":0.27167630057803466,"extraVsExposure":8,"differencePP":2.3121387283236996,"cat":0.21989529,"dog":0.22807018}],"trace":{"mode":"fictional","before":{"age":1,"risk":0.07661716887175592,"position":4,"byViews":1},"after":{"age":42,"risk":0.4529556586373564,"position":1,"byViews":1},"milo":5220,"a":{"gross":1000,"fee":130,"net":870,"total":6090},"replays":10,"b":{"gross":1041,"fee":131,"net":910,"total":7000},"credit":{"visits":1,"filtered":0,"started":1,"donors":1,"orders":1,"grossSen":1041,"feeSen":131,"reversedSen":0,"netSen":910},"refund":6090},"interval":[0.05936449,0.15311636],"modelDelta":[0.0867052,0.0372545,0.12884177]}
+const evidence = {"frames":[{"visits":0,"starters":0,"converters":0,"paidOrders":0,"returners":0,"grossSen":0,"feeSen":0,"reversedSen":0,"netSen":0,"lostSen":0},{"visits":3,"starters":2,"converters":1,"paidOrders":1,"returners":0,"grossSen":1000,"feeSen":130,"reversedSen":0,"netSen":870,"lostSen":0},{"visits":3,"starters":2,"converters":2,"paidOrders":2,"returners":0,"grossSen":2041,"feeSen":261,"reversedSen":0,"netSen":1780,"lostSen":0},{"visits":3,"starters":2,"converters":2,"paidOrders":2,"returners":1,"grossSen":2041,"feeSen":261,"reversedSen":0,"netSen":1780,"lostSen":0},{"visits":3,"starters":2,"converters":1,"paidOrders":1,"returners":1,"grossSen":2041,"feeSen":261,"reversedSen":910,"netSen":870,"lostSen":131},{"visits":3,"starters":2,"converters":1,"paidOrders":2,"returners":1,"grossSen":3082,"feeSen":392,"reversedSen":910,"netSen":1780,"lostSen":131}],"bandwidth":[{"engine":"chromium","versioned":false,"steps":[273573,271784,271175],"total":816532},{"engine":"webkit","versioned":false,"steps":[272115,270293,269676],"total":812087},{"engine":"chromium","versioned":true,"steps":[273573,271784,75948],"total":621307},{"engine":"webkit","versioned":true,"steps":[272116,270294,75951],"total":618363}],"rows":[{"method":"blend","count":124,"share":0.3583815028901734,"extraVsExposure":38,"differencePP":10.982658959537572,"cat":0.28795812,"dog":0.30263158},{"method":"exposure","count":86,"share":0.24855491329479767,"extraVsExposure":0,"differencePP":0,"cat":0.20418848,"dog":0.20614035},{"method":"risk","count":144,"share":0.4161849710982659,"extraVsExposure":58,"differencePP":16.76300578034682,"cat":0.28272251,"dog":0.39473684},{"method":"withoutRotation","count":134,"share":0.3872832369942196,"extraVsExposure":48,"differencePP":13.872832369942197,"cat":0.30890052,"dog":0.32894737},{"method":"withoutModel","count":94,"share":0.27167630057803466,"extraVsExposure":8,"differencePP":2.3121387283236996,"cat":0.21989529,"dog":0.22807018}],"trace":{"mode":"fictional","before":{"age":1,"risk":0.07661716887175592,"position":4,"byViews":1},"after":{"age":42,"risk":0.4529556586373564,"position":1,"byViews":1},"milo":5220,"a":{"gross":1000,"fee":130,"net":870,"total":6090},"replays":10,"b":{"gross":1041,"fee":131,"net":910,"total":7000},"credit":{"visits":1,"filtered":0,"started":1,"donors":1,"orders":1,"grossSen":1041,"feeSen":131,"reversedSen":0,"netSen":910},"refund":6090},"interval":[0.05936449,0.15311636],"modelDelta":[0.0867052,0.0372545,0.12884177]}
 /* source:end */
 const el=id=>document.getElementById(id)
 const rm=x=>(x<0?'−':'')+'RM'+(Math.abs(x)/100).toFixed(2)
@@ -200,6 +271,28 @@ choose('policies',i=>{
   const r=evidence.rows[i]
   el('comparison').innerHTML='<div class="kicker">Long waits selected</div><b class="value">'+r.count+' of 346</b><p>'+notes[i]+'</p>'+line('Long-wait cats reached',pct(r.cat))+line('Long-wait dogs reached',pct(r.dog))
 })
+const journeyNotes=[
+  'The organizer opens the link and previews it as a friend. Neither counts.',
+  'One friend retries after a failed attempt. Another reserves the last gift. A reservation adds no proceeds.',
+  'Two gifts close the gap. The organizer can leave one thank-you on the original link, without contacting anyone.',
+  'A browser opens another link for the same pet at least 24 hours later. The audience stays at three.',
+  'A full refund reopens the link. The checkout still counts. The operator would absorb RM1.31 in lost fees.',
+  'The first contributor fills the gap again. Two retained gifts now belong to one session.'
+]
+choose('journey',i=>{
+  const s=evidence.frames[i]
+  el('journey-net').textContent=rm(s.netSen)
+  el('journey-stats').innerHTML=line('Distinct sessions',s.visits)+line('Started checkout',s.starters)+
+    line('Net contributors',s.converters)+line('Retained gifts',s.paidOrders)+line('Returned ≥24h later',s.returners)
+  el('journey-note').textContent=journeyNotes[i]
+  el('journey-money').textContent=rm(s.grossSen)+' gross − '+rm(s.feeSen)+' fees − '+rm(s.reversedSen)+' reversed net = '+rm(s.netSen)
+})
+const kb=n=>(n/1000).toFixed(1)+' kB'
+el('transfer').innerHTML=['Chromium','WebKit'].map((browser,i)=>{
+  const before=evidence.bandwidth[i],after=evidence.bandwidth[i+2]
+  return line(browser+' · reopen',kb(before.steps[2])+' → '+kb(after.steps[2]))+
+    line(browser+' · full journey',kb(before.total)+' → '+kb(after.total))
+}).join('')
 const inputs=['donors','gift','refunds','hosting'].map(el)
 function update(){
   const [d,g,r,h]=inputs
@@ -210,11 +303,14 @@ function update(){
   if(error)return
   const hostingSen=Math.round(h.valueAsNumber*100)
   const m=calculate({donors:d.valueAsNumber,giftSen:Math.round(g.valueAsNumber*100),hostingSen,refunds:r.valueAsNumber})
-  const extra=m.breakEvenGifts
+  const gross=Math.round(g.valueAsNumber*100),fee=100+Math.floor((3*gross+50)/100)
+  const {minimum,needed:extra}=breakEven(hostingSen,gross-fee,fee,d.valueAsNumber,d.valueAsNumber-r.valueAsNumber)
+  const threshold=minimum===null?'Even keeping every gift would fall short.':
+    'At this volume, at least '+minimum+' of '+d.valueAsNumber+' gifts must remain for shelter proceeds to cover hosting and lost fees in aggregate.'
   const note=extra?(extra>1000-d.valueAsNumber?'This shortfall cannot be covered within 1,000 visitors at this gift size.':extra+' more non-refunded gift'+(extra===1?'':'s')+' would cover the shortfall.'):'This balance compares the shelter proceeds with the operator’s expenses. The shelter keeps the amount above.'
   el('money').innerHTML='<div class="kicker">Shelter proceeds</div><b class="value">'+rm(m.shelterSen)+'</b>'+
     line('Gross gifts',rm(m.grossSen))+line('Full refunds',rm(m.refundedGrossSen))+line('Fees on retained gifts',rm(m.feesSen-m.operatorSen+hostingSen))+
-    line('Hosting + lost fees',rm(m.operatorSen))+line('Proceeds less operator costs',rm(m.balanceSen))+'<p class="muted" style="margin-top:12px">'+note+'</p>'
+    line('Hosting + lost fees',rm(m.operatorSen))+line('Proceeds less operator costs',rm(m.balanceSen))+'<p class="muted" style="margin-top:12px">'+note+'</p><p id="threshold">'+threshold+'</p>'
 }
 choose('cases',i=>{
   const values=[[30,20,0,22.5],[30,20,3,22.5],[1,10,0,22.5]][i]

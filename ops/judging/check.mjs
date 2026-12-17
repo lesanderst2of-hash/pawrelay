@@ -4,7 +4,7 @@ import {chromium,webkit} from '@playwright/test'
 import golden from '../../ml/export/golden.json' with { type:'json' }
 import {fileURLToPath,pathToFileURL} from 'node:url'
 const guide=process.argv[2]?pathToFileURL(process.argv[2]):new URL('../../submission/judge.html',import.meta.url)
-const out=fileURLToPath(new URL('../../local-run/phase15/',import.meta.url))
+const out=fileURLToPath(new URL('../../local-run/phase18/',import.meta.url))
 mkdirSync(out,{recursive:true})
 for(const engine of [chromium,webkit]){
   const browser=await engine.launch()
@@ -88,6 +88,23 @@ for(const engine of [chromium,webkit]){
       await contains('#fig-score','7.66%')
       await contains('#sum','RM60.90')
       await contains('#money','RM529.50')
+      await contains('#threshold','4 of 30')
+      await contains('#journey-net','RM0.00')
+      for(const [i,label,value] of [[1,'Hold last gift','8.70'],[2,'Reach goal','17.80'],[3,'Return after 24h','17.80'],[4,'Reverse last gift','8.70'],[5,'Give again','17.80']]){
+        await click(label)
+        await contains('#journey-net','RM'+value)
+        const totals=await page.locator('#journey-stats strong').allTextContents()
+        assert.deepEqual(totals.map(Number),[3,2,i===1||i>=4?1:2,i===1||i===4?1:2,i>=3?1:0])
+        if(i===4)await contains('#journey-money','RM20.41 gross − RM2.61 fees − RM9.10 reversed net')
+        await fits()
+      }
+      await page.locator('#impact').screenshot({path:out+engine.name()+'-community-'+width+'.png'})
+      await click('Filter noise')
+      await page.locator('#traffic summary').click()
+      await contains('#transfer','271.2 kB → 75.9 kB')
+      await contains('#transfer','269.7 kB → 76.0 kB')
+      await fits()
+      await page.locator('#traffic summary').click()
       await contains('#comparison','124 of 346')
       await contains('#gain','30 more long waits')
       await fits()
@@ -104,7 +121,7 @@ for(const engine of [chromium,webkit]){
         await click(label);await contains('#comparison',count+' of 346');await fits()
       }
       await click('3 refunds');await contains('#money','RM469.50');await contains('#money','RM496.80')
-      await click('Low turnout');await contains('#money','−RM13.80');await contains('#money','2 more')
+      await click('Low turnout');await contains('#money','−RM13.80');await contains('#money','2 more');await contains('#threshold','fall short')
       await page.fill('#donors','0');await contains('#money','−RM22.50')
       await page.fill('#refunds','1');assert.ok(await page.locator('#money').isHidden())
       await click('Base case')
@@ -134,6 +151,6 @@ for(const engine of [chromium,webkit]){
       assert.ok(await page.locator('#fig-queue li').evaluateAll(items=>items.every(x=>x.scrollWidth<=x.clientWidth)))
     }
     assert.deepEqual(errors,[])
-    console.log('PASS offline '+engine.name()+' desktop and mobile · 20 reference profiles, score bands, unsupported inputs, links, assets, receipts, policies, refunds, limits, no network')
+    console.log('PASS offline '+engine.name()+' desktop and mobile · 20 reference profiles, score bands, unsupported inputs, links, assets, receipts, community replay, cache, break-even, policies, refunds, limits, no network')
   } finally {await browser.close()}
 }

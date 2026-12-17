@@ -1,4 +1,5 @@
 // Loopback-only companion. Keep the main server, its static build and all field studies untouched.
+import {activity} from './activity.mjs'
 import { once } from 'node:events'
 import { readFileSync, existsSync } from 'node:fs'
 import { stripTypeScriptTypes } from 'node:module'
@@ -51,6 +52,23 @@ export async function startPlanner(port=0) {
     // Cookies span ports. Only bridge the companion's own namespace into its disposable app.
     req.headers.cookie=(req.headers.cookie||'').split(';').map(s=>s.trim())
       .filter(s=>/^plan_pr_(visitor|friend)=[0-9a-f]{36}$/.test(s)).map(s=>s.slice(5)).join('; ')
+    const route=/^\/planner\/activity\/([a-zA-Z0-9_-]+)$/.exec(pathname)
+    if(route){
+      const post=req.method==='POST'
+      if(!post&&req.method!=='GET'){res.writeHead(405);res.end();return}
+      if(post&&(req.headers.origin!==origin||req.headers['x-planner-action']!=='thank-you')){
+        res.writeHead(403);res.end();return
+      }
+      const owner=req.headers.cookie.match(/(?:^|; )pr_visitor=([0-9a-f]{36})(?:;|$)/)?.[1]
+      res.setHeader('Cache-Control','no-store')
+      res.setHeader('Content-Type','application/json')
+      try{
+        const data=owner&&activity(db,owner,route[1],post)
+        res.statusCode=!data?404:post&&!data.noted?409:200
+        res.end(JSON.stringify(data||{}))
+      }catch{res.statusCode=500;res.end('{}')}
+      return
+    }
     const set=res.setHeader.bind(res)
     res.setHeader=(name,value)=>set(name,name.toLowerCase()==='set-cookie'?'plan_'+value:value)
     return app(req,res)
