@@ -35,6 +35,7 @@ if (!existsSync(file)) {
 
 const db = new DatabaseSync(file, { readOnly: true })
 try {
+  db.exec('BEGIN') // one snapshot, even during a concurrent refund
   const demoRows = db.prepare('SELECT rowid, id FROM demos ORDER BY rowid ASC').all() as {
     rowid: number
     id: string
@@ -60,17 +61,18 @@ try {
   )
   const creatorStmt = db.prepare(
     `SELECT count(CASE WHEN status='paid' THEN 1 END) AS paid,
-            count(CASE WHEN status='pending' THEN 1 END) AS pending,
+            count(CASE WHEN status='pending' AND expiresAt>? THEN 1 END) AS pending,
             count(CASE WHEN status='failed' THEN 1 END) AS failed
        FROM orders
       WHERE room=? AND shareCode IS NULL AND visitor NOT LIKE 'seed-%'`,
   )
 
+  const now = new Date().toISOString()
   const rooms = demoRows.map((d, idx) => {
     const label = 'R' + String(idx + 1).padStart(2, '0')
     const v = visitStmt.get(d.id) as Record<string, number>
     const r = relayStmt.get(d.id) as Record<string, number>
-    const c = creatorStmt.get(d.id) as Record<string, number>
+    const c = creatorStmt.get(now, d.id) as Record<string, number>
     return {
       room: label,
       creatorPaidOrders: Number(c.paid),
@@ -90,7 +92,7 @@ try {
     rooms.reduce((acc, row) => acc + Number(row[k]), 0)
 
   const trialUsageDays = db
-    .prepare("SELECT * FROM daily_usage WHERE mode='trial' ORDER BY day ASC")
+    .prepare("SELECT day,mode,requests,cpuMicros,rowsReturned,rowsChanged,imageBytes,dbBytes,errors FROM daily_usage WHERE mode='trial' AND day GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]' ORDER BY day ASC")
     .all()
 
   console.log(

@@ -3,7 +3,7 @@
 **Before we begin**
 
 - This is a prototype demonstration. **No real money is used at any point**, and you will never be asked for a bank card or payment account.
-- **No personal information is collected.** Please do not type your real name, contact details, or upload personal photos.
+- The site uses a random session cookie and records simulated orders, link visits and usage counts. The facilitator records task outcomes without your name. You can stop at any time. Please do not type your real name, contact details, or upload personal photos.
 - There are no right or wrong answers—we are testing the site, not you. Please **think out loud** as you go and do whatever you would naturally do.
 
 ---

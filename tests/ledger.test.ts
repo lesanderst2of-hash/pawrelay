@@ -6,7 +6,7 @@ import { request as httpRequest } from 'node:http'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { Ledger, token } from '../api/store.ts'
-import { serve } from '../api/server.ts'
+import { bindAddress, serve } from '../api/server.ts'
 import { net, fill } from '../contracts/money.ts'
 import milo from '../contracts/milo.json' with { type: 'json' }
 import type { Project } from '../contracts/v1.ts'
@@ -527,6 +527,8 @@ test('Server · opt-in RFC1918 LAN origin rejects public IPs, wrong Host/Origin,
   t.after(() => lanSrv.close())
   const lanPort = (lanSrv.address() as { port: number }).port
 
+  const loopback = await callRaw(lanPort, 'GET', '/api/v1/health', { Host: 'localhost:4321' })
+  assert.equal(loopback.status, 403)
   const wrongHost = await callRaw(lanPort, 'GET', '/api/v1/health', { Host: '192.168.1.99:4321' })
   assert.equal(wrongHost.status, 403)
   assert.equal(wrongHost.json.error.code, 'HOST')
@@ -563,4 +565,12 @@ test('Server · opt-in RFC1918 LAN origin rejects public IPs, wrong Host/Origin,
   )
   assert.equal(relay.status, 200)
   assert.ok(relay.json.url.startsWith(lanOrigin + '/r/'))
+})
+
+test('LAN binding selects only the configured interface and checks the port', () => {
+  assert.equal(bindAddress('', 4321), '127.0.0.1')
+  for (const ip of ['172.16.0.1', '172.31.255.254', '10.1.2.3', '192.168.10.1'])
+    assert.equal(bindAddress('http://' + ip + ':4321', 4321), ip)
+  assert.throws(() => bindAddress('http://192.168.10.1:4321', 4317))
+  assert.throws(() => bindAddress('http://172.15.255.255:4321', 4321))
 })

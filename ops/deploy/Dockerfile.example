@@ -28,7 +28,7 @@ COPY --from=build /build/dist ./dist
 # Bridge container HTTP port ($PORT, default 8080; e.g. 10000 on Render, 8080 on Fly.io)
 # to api/server.ts pinned on 127.0.0.1:4317 without altering loopback or Host/Origin checks.
 RUN mkdir -p /data /etc/caddy && chown -R node:node /data /app && \
-    printf ':{$PORT:8080} {\n  request_body {\n    max_size 32KB\n  }\n  reverse_proxy 127.0.0.1:4317\n}\n' > /etc/caddy/Caddyfile
+    printf ':{$PORT:8080} {\n  request_body {\n    max_size 32KB\n  }\n  handle /api/v1/health {\n    reverse_proxy 127.0.0.1:4317 {\n      header_up Host 127.0.0.1:4317\n    }\n  }\n  handle {\n    reverse_proxy 127.0.0.1:4317\n  }\n}\n' > /etc/caddy/Caddyfile
 
 USER node
 ENV NODE_ENV=production \

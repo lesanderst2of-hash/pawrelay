@@ -331,16 +331,17 @@ test('cross-engine relay and care note', async ({ page: a, browserName, playwrig
 })
 
 // Verify real HTTP LAN non-secure context (where crypto.randomUUID and navigator.clipboard may be unavailable).
-test('LAN HTTP non-secure context two-device relay', async ({ browser }) => {
-  const lanIp = Object.values(networkInterfaces())
+test(process.env.PAW_TEST_LAN_IP ? 'LAN HTTP two-session relay' : 'loopback relay without randomUUID', async ({ browser }) => {
+  const lanIp = process.env.PAW_TEST_LAN_IP
+  if (lanIp) expect(Object.values(networkInterfaces())
     .flat()
     .find(
       (n) =>
         n &&
         n.family === 'IPv4' &&
-        !n.internal &&
+        n.address === lanIp && !n.internal &&
         /^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(n.address),
-    )?.address
+    )?.address).toBe(lanIp)
   let lanSrv, targetBase
   if (lanIp) {
     const probe = createNetServer()

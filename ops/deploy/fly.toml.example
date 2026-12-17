@@ -1,6 +1,6 @@
 # Controlled Fly.io single-instance template for PawRelay.
 # DO NOT run `fly deploy` without explicit participant authorization.
-# Keep max_machines_running = 1 because SQLite resides on a single attached volume.
+# Verify one machine externally. min_machines_running is not a maximum.
 
 app = "pawrelay-demo-example"
 primary_region = "sin"

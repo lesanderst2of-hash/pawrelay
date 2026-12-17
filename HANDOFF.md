@@ -196,3 +196,15 @@
   - `ISSUES.md`
   - `TASK_BOARD.md`
   - `HANDOFF.md`
+
+## 第九阶段 · GPT 独立复核
+已读全部共享文档并核对 a640f38..1cb20ad。主控划定本段修复范围为 api/server.ts、ops/ui/browser.spec.mjs、ops/trial-summary.ts、tests 下的对应回归、ops 下发布与打包脚本、部署模板和说明、design 试用文档、review/phase8.md、review/phase9.md 与四份接力记录。仅离线复核寻路和冻结产物，不访问原表或训练。不得开启局域网、部署、付费、提交、发信或记录虚构试用。
+追加修复范围仅限 ml/train.py 和 ml/pawrelay.ipynb 的 discover 表头读取，以及 ml/tests 下的合成表头测试。已用空白候选文件复现 EmptyDataError 阻断后续正确文件。
+
+### 第九阶段检查点 · 独立验收结论
+五段 [agy] 原提交已按 Git 实际差异复核。本地修复后通过，不能据此宣布上线就绪。详见 review/phase9.md。基线 38 项 Node，修复后 40 项，双引擎两轮均 24 项通过，DOM 5 项，构建、合成表头、check:release、pack:public 和模型报告通过。真实 LAN 和真机未复跑。无参试者，未采集真人数据。独立复核未外发源码。
+
+本段改动清单为 api/server.ts、ops/ui/browser.spec.mjs、tests/{ledger,trial}.test.ts、ops/trial-summary.ts、ops/{release-check,pack-public}.mjs、ops/部署说明.md、ops/deploy/{README.md,Dockerfile.example,fly.toml.example}、design/{participant-card.en,usability}.md、ml/{train.py,pawrelay.ipynb,tests/discovery.py}、review/{phase8,phase9}.md、PROGRESS、ISSUES、TASK_BOARD 和本交接。仅 discover 有寻路调整，模型和实验报告保持冻结。
+
+下一段开工先读七份记录和 git status/log/diff。仅允许更新 review/phase4.md、design/usability.md 与四份接力记录的匿名批次汇总，逐人数据只放本机 local-run 私有副本。发现新问题由主控先指定修复文件。真机自测按 review/phase8.md 第 3 节使用 device-check 库，真人试用按 design/usability.md 使用独立 trial 库，先登记批次构建。完成标准为四项真机证据与首五名独立成年人 T1–T4 无提示通过人数，少于四人时按阻塞点修复、另批复测。缺少设备或参与者继续标待验。命令见 review/phase9.md。
+禁止同时写同一文件、公开内部仓库或旧包、传递私有代码和受限数据、重训或重开留出集、脚本冒充真人、真实收付款。规则问询仅草稿，未经参赛者明确授权不得代发、对外开放、部署、上传、付费或提交。交班更新本文件并按当前端约定提交。

@@ -56,10 +56,10 @@ curl --noproxy '*' -fs http://127.0.0.1:4321/api/v1/health
 2. **方式 U · Mac + Android 实体手机 USB 回环（当前 `待验`）：**
    - 接入开启 USB 调试的 Android 真机，执行 `adb reverse tcp:4321 tcp:4321`。Mac 浏览器运行会话 A，手机 Chrome 直接访问回环地址 `http://127.0.0.1:4321` 作为会话 B（符合 `api/server.ts` 的 `127.0.0.1` Host 白名单，无需开放局域网或公网）。
 3. **方式 P · 双实体手机 / 跨设备访问授权 HTTPS 部署（当前 `未授权 · 待验`）：**
-   - `api/server.ts` 默认仅绑定 `127.0.0.1` 且拒绝局域网 IP `Host`（同一 Wi-Fi 直连 `http://192.168.x.x:4321` 会拒绝连接或返回 `403 Local access only.`）。iPhone Safari 等无 `adb reverse` 的真机跨设备试用，须待参赛者确认合规并授权部署 HTTPS 反向代理（配置 `PAW_PUBLIC_ORIGIN=https://...`）后执行；**未获授权前严禁擅自联网部署或内网穿透**。
+   - `api/server.ts` 默认仅绑定 `127.0.0.1` 且拒绝局域网 IP `Host`（同一 Wi-Fi 直连 `http://192.168.x.x:4321` 会拒绝连接或返回 `403 Local access only.`）。iPhone Safari 等无 `adb reverse` 的真机跨设备试用，可在可信 Wi-Fi 使用 [指定私网地址](../ops/部署说明.md)。需安全上下文时可在授权后部署 HTTPS 反向代理（配置 `PAW_PUBLIC_ORIGIN=https://...`）后执行；**未获授权前严禁擅自联网部署或内网穿透**。
 
 **每位受试者收尾与换人清场（必做）：**
-1. 受试者完成 `T5`（及选做的 `S1`–`S4`）后，主持人在**会话 A** 访问 `http://127.0.0.1:4321/evidence`，从 `Relay activity` 面板抄录该独立空间的 5 项匿名计数（`Unique visits`、`Started checkout`、`Active donors`、`Simulated relay net`、`Filtered link opens`）。
+1. 受试者完成 `T5` 后、任何选做任务之前，主持人在**会话 A** 在原站点打开 `/evidence`（保持相同主机名与端口），从 `Relay activity` 面板抄录该独立空间的 5 项匿名计数（`Unique visits`、`Started checkout`、`Active donors`、`Simulated relay net`、`Filtered link opens`）。选做 S2 后再记一次，禁止用退款后数据覆盖主任务记录。表 A 的逐人记录只存本机 local-run 私有副本，仓库只回填去标识的批次统计。
 2. **彻底关闭**浏览器甲与浏览器乙的所有无痕/访客窗口（清空 `pr_visitor` / `pr_friend` Cookie、`localStorage` 与 `sessionStorage`）。
 3. 为下一位受试者重新打开两个全新无痕窗口。**不要**在共用试用库中通过点击 `Demo studio → Reset demo` 复用上一人的窗口（`ON DELETE CASCADE` 会清除上一位受试者的空间流水）。
 
@@ -154,7 +154,7 @@ curl --noproxy '*' -fs http://127.0.0.1:4321/api/v1/health
 
 > **填写说明：** `T1`–`T4`、`S1`–`S4` 每格仅填 `PASS` / `ASSIST` / `FAIL`（未做填 `—`）；`会话 B 方式` 必须注明 `桌面第二浏览器`、`桌面模拟窄屏(360/390)` 或 `实体手机(型号大类/OS)`，严禁混淆。
 
-| 编号 | 批次 | 背景类别 | 会话 A 环境（浏览器/屏宽） | 会话 B 方式（真机/模拟窄屏/第二浏览器） | T1 | T2（含所选金额） | T3 | T4 | T5 理解 | T1–T4 总用时 | S1 / S2 / S3 / S4 | 首次失败编码 | 严重度 | `/evidence` 核对（visits / donors / filtered / net） | 匿名原话与摩擦摘录（禁填姓名与短码） |
+| 编号 | 批次 | 背景类别 | 会话 A 环境（浏览器/屏宽） | 会话 B 方式（真机/模拟窄屏/第二浏览器） | T1 | T2（含所选金额） | T3 | T4 | T5 理解 | T1–T4 总用时 | S1 / S2 / S3 / S4 | 首次失败编码 | 严重度 | `/evidence` 核对（退款前后 visits / started / donors / filtered / net） | 匿名原话与摩擦摘录（禁填姓名与短码） |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | P01 | B1 | 待测 | 待测 | 待测 | — | — | — | — | — | — | — | — | — | — | — |
 | P02 | B1 | 待测 | 待测 | 待测 | — | — | — | — | — | — | — | — | — | — | — |

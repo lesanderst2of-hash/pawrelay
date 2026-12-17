@@ -16,7 +16,7 @@ pnpm test:browser
 python3 ml/tests/verify_report.py
 ```
 
-其中 `pnpm check:release`（`node ops/release-check.mjs`）会自动校验：根目录 `LICENSE` 与第三方素材声明、Git 跟踪文件零受限数据/零密钥/零本地用户路径、Writeup 词数与 18 项数据一致性、168 秒视频容器规格、已执行 Notebook 与 `train.py` 代码同步，并在内存中模拟验证 `PAW_PUBLIC_ORIGIN` 的 `Host` / `Origin` / `Secure Cookie` 反向代理防线。
+其中 `pnpm check:release`（`node ops/release-check.mjs`）会自动校验：根目录 `LICENSE` 与第三方素材声明、Git 跟踪文件常见敏感路径及密钥模式、Writeup 词数和 11 个数字片段、重算演示账本、168 秒视频容器规格、已执行 Notebook 与 `train.py` 代码同步，并在内存中模拟验证 `PAW_PUBLIC_ORIGIN` 的 `Host` / `Origin` / `Secure Cookie` 反向代理防线。
 
 ## 2. 单实例受控架构（获授权后执行）
 
@@ -24,7 +24,7 @@ python3 ml/tests/verify_report.py
 - **同源 HTTPS 代理：** 由同机 Caddy（见 [Caddyfile.example](Caddyfile.example)）终结 TLS，限制请求体 `≤ 32 KB`，并将原始 `Host` 与 `Origin` 转发给 `127.0.0.1:4317`。
 - **关键环境变量（见 [pawrelay.service.example](pawrelay.service.example)）：**
   - `PAW_PUBLIC_ORIGIN=https://<你的授权域名>`：必须为精确 HTTPS Origin（无末尾斜杠、无路径）。服务端据此拒绝伪造 `Host`（`403 HOST`）与跨源写请求（`403 ORIGIN`），并为匿名会话 Cookie 自动附加 `Secure; SameSite=Strict; HttpOnly`。
-  - `PAW_USAGE=trial`：将真实受控试用的日聚合请求、CPU 微秒、数据库读写行数、图片传输字节和库体积记入 `daily_usage` 的 `trial` 分区，与本地演示（`demo`）和压力测试（`load`）物理分离。
+  - `PAW_USAGE=trial`：将真实受控试用的日聚合请求、CPU 微秒、数据库读写行数、图片传输字节和库体积记入 `daily_usage` 的 `trial` 分区，与本地演示（`demo`）和压力测试（`load`）按字段区分。不同模式还须分别指定 PAW_DATA 才能隔离业务数据。
   - `PAW_DATA=/var/lib/pawrelay`：权限 `0700` 的持久化目录，仅存放匿名演示账本 `pawrelay.sqlite`，不含照片或个人身份字段。
 
 ## 3. 连续 14 天用量采集与备份（A08）
@@ -48,5 +48,5 @@ python3 ml/tests/verify_report.py
 若不采用裸机 VPS，而是在获授权后使用容器托管平台，可参考同目录下的四个模板：
 
 - [Dockerfile.example](Dockerfile.example) 与 [.dockerignore.example](.dockerignore.example)：第一阶段使用 `node:24-bookworm-slim` 构建前端静态资源；运行阶段以非特权 `node` 用户在容器内启动 `api/server.ts`（仍固定监听 `127.0.0.1:4317`），并由内置轻量 `caddy` 在容器 `:8080` 端口限制请求体 `≤ 32 KB` 后反向代理至 `127.0.0.1:4317`。该设计**无需改动 `api/server.ts` 任何回环绑定与 `Host` / `Origin` 校验逻辑**即可对接云平台边缘 HTTPS 负载均衡。
-- [fly.toml.example](fly.toml.example) 与 [render.yaml.example](render.yaml.example)：均强制限定 **单实例（`numInstances: 1` / 单挂载卷）** 并挂载 `1 GB` 持久化磁盘到 `/data`（`PAW_DATA=/data`、`PAW_USAGE=trial`）。因应用采用单机 SQLite WAL，**严禁水平扩展为多实例**，以免产生分叉账本。
-- 构建镜像前请先将 `.dockerignore.example` 复制为根目录 `.dockerignore`（或构建后清理），并将 `PAW_PUBLIC_ORIGIN` 替换为真实获批的 `https://` 域名（无末尾斜杠）。
+- [fly.toml.example](fly.toml.example) 与 [render.yaml.example](render.yaml.example)：要求单实例。Render 声明 `numInstances: 1`，Fly 的最小实例数和单卷配置不能保证最多一台，须在获授权创建时明确限制为一台并验收实际副本数。两者均挂载 `1 GB` 持久化磁盘到 `/data`（`PAW_DATA=/data`、`PAW_USAGE=trial`）。因应用采用单机 SQLite WAL，**严禁水平扩展为多实例**，以免产生分叉账本。
+- 构建镜像前请先将 `.dockerignore.example` 复制为根目录 `.dockerignore`，禁止把完整工作目录作为未过滤构建上下文，并将 `PAW_PUBLIC_ORIGIN` 替换为真实获批的 `https://` 域名（无末尾斜杠）。

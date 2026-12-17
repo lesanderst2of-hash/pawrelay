@@ -9,6 +9,8 @@ import {
   cpSync,
   existsSync,
   mkdirSync,
+  lstatSync,
+  renameSync,
   mkdtempSync,
   readdirSync,
   readFileSync,
@@ -38,21 +40,49 @@ const tracked = execFileSync('git', ['ls-files', '-z'], { cwd: root, encoding: '
   .split('\0')
   .filter(Boolean)
 
-const excluded = new Set(['submission/storyboard.mp4'])
+// Internal coordination, private study notes and unsent drafts stay local.
+const excluded = new Set([
+  'submission/storyboard.mp4', 'review/dispatch.md', 'review/organizer-inquiry.en.md',
+  'HANDOFF.md', 'PROGRESS.md', 'ISSUES.md', 'TASK_BOARD.md', 'PROJECT_CONTEXT.md',
+  'design/usability.md', 'review/phase4.md', 'review/phase8.md', 'review/phase9.md',
+])
 const includedTracked = tracked.filter((rel) => !excluded.has(rel))
 
 function walkDist(dir, prefix = 'dist') {
+  assert.ok(lstatSync(dir).isDirectory(), 'Expected a real dist directory')
   const list = []
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
     if (entry.name.startsWith('.') || entry.name.endsWith('.map')) continue
     const full = join(dir, entry.name)
     const rel = prefix + '/' + entry.name
     if (entry.isDirectory()) list.push(...walkDist(full, rel))
-    else if (entry.isFile()) list.push(rel)
+    else {
+      assert.ok(entry.isFile(), 'Unexpected link in dist')
+      const asset = rel.replace(/^dist\//, 'web/public/')
+      if (includedTracked.includes(asset)) {
+        assert.ok(readFileSync(full).equals(readFileSync(join(root, asset))), 'Stale public asset: ' + rel)
+      } else {
+        assert.ok(rel === 'dist/index.html' || /^dist\/assets\/[\w-]+\.(js|css|woff2)$/.test(rel),
+          'Unexpected build artifact: ' + rel)
+      }
+      list.push(rel)
+    }
   }
   return list
 }
 const distFiles = walkDist(resolve(root, 'dist'))
+const built = new Set(distFiles)
+for (const rel of includedTracked.filter(p => p.startsWith('web/public/')))
+  assert.ok(built.has('dist/' + rel.slice('web/public/'.length)), 'Missing built file: ' + rel)
+const html = readFileSync(join(root, 'dist/index.html'), 'utf8')
+const assets = [...html.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g)].map(m => 'dist' + m[1])
+assert.ok(assets.some(p => p.endsWith('.js')) && assets.some(p => p.endsWith('.css')))
+for (const path of assets) assert.ok(built.has(path), 'Missing linked asset: ' + path)
+for (const rel of distFiles.filter(p => p.startsWith('dist/assets/'))) {
+  const linked = assets.includes(rel) || (rel.endsWith('.woff2') && assets.some(p =>
+    p.endsWith('.css') && readFileSync(join(root, p), 'utf8').includes(rel.slice(4))))
+  assert.ok(linked, 'Unreferenced build asset: ' + rel)
+}
 const allFiles = [...includedTracked, ...distFiles]
 
 const stageParent = mkdtempSync(join(tmpdir(), 'pawrelay-stage-'))
@@ -74,20 +104,25 @@ try {
     const src = resolve(root, rel)
     const dst = join(stageRoot, rel)
     mkdirSync(dirname(dst), { recursive: true })
-    cpSync(src, dst)
+    assert.ok(lstatSync(src).isFile(), 'Unexpected non-file: ' + rel)
+    if (rel.endsWith('.md')) {
+      // Strip links to documents intentionally omitted from the public edition.
+      const doc = readFileSync(src, 'utf8').replace(/\[([^\]]+)\]\(([^)]+)\)/g, (link, title, target) =>
+        excluded.has(resolve(dirname(src), target.split('#')[0]).slice(root.length + 1)) ? title : link)
+      writeFileSync(dst, doc)
+    } else cpSync(src, dst)
     if (rel.endsWith('.command')) chmodSync(dst, 0o755)
   }
 
-  mkdirSync(outDir, { recursive: true })
-  if (existsSync(outZip)) rmSync(outZip)
-  execFileSync('/usr/bin/zip', ['-rq', outZip, 'PawRelay'], { cwd: stageParent })
+  const candidate = join(stageParent, archiveName)
+  execFileSync('/usr/bin/zip', ['-rq', candidate, 'PawRelay'], { cwd: stageParent })
 
-  const zipBytes = readFileSync(outZip)
+  const zipBytes = readFileSync(candidate)
   const digest = createHash('sha256').update(zipBytes).digest('hex')
-  writeFileSync(outSha, `${digest}  ${archiveName}\n`, 'utf8')
+
 
   // Clean-room extraction and zero-dependency verification
-  execFileSync('/usr/bin/unzip', ['-q', outZip, '-d', verifyParent])
+  execFileSync('/usr/bin/unzip', ['-q', candidate, '-d', verifyParent])
   const unpacked = join(verifyParent, 'PawRelay')
 
   for (const required of [
@@ -138,7 +173,7 @@ try {
   const runData = join(verifyParent, 'isolated-data')
   const child = spawn(process.execPath, ['api/server.ts'], {
     cwd: unpacked,
-    env: { ...process.env, PORT: String(port), PAW_DATA: runData, PAW_USAGE: 'trial' },
+    env: { ...process.env, PAW_LAN_ORIGIN: '', PAW_PUBLIC_ORIGIN: '', PORT: String(port), PAW_DATA: runData, PAW_USAGE: 'trial' },
     stdio: 'ignore',
   })
   try {
@@ -162,10 +197,23 @@ try {
       assert.equal(res.status, 200, `Unexpected status ${res.status} on ${route}`)
     }
   } finally {
-    child.kill('SIGTERM')
-    await once(child, 'exit').catch(() => {})
+    if (child.exitCode === null && child.signalCode === null) {
+      const stopped = once(child, 'exit')
+      child.kill('SIGTERM')
+      await stopped
+    }
   }
 
+  mkdirSync(outDir, { recursive: true })
+  const draft = mkdtempSync(join(outDir, '.check-'))
+  try {
+    writeFileSync(join(draft, archiveName), zipBytes)
+    writeFileSync(join(draft, 'digest'), `${digest}  ${archiveName}\n`, 'utf8')
+    renameSync(join(draft, archiveName), outZip)
+    renameSync(join(draft, 'digest'), outSha)
+  } finally {
+    rmSync(draft, { recursive: true, force: true })
+  }
   const mib = (statSync(outZip).size / 1048576).toFixed(2)
   console.log(
     `Public archive verified · ${outZip} (${mib} MiB, ${allFiles.length} files)\nSHA-256 · ${digest}\nClean-room self-test passed (0 node_modules, ${testFiles.length} test suites, ML verifier & live HTTP check).`,

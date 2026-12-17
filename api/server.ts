@@ -81,7 +81,7 @@ export function serve(
       const host = req.headers.host || ''
       const external = !!publicBase && 'https://' + host === publicBase
       const lan = !!lanBase && 'http://' + host === lanBase
-      if (!external && !lan && !/^(127\.0\.0\.1|localhost)(:\d+)?$/.test(host))
+      if (!external && !lan && (lanBase || !/^(127\.0\.0\.1|localhost)(:\d+)?$/.test(host)))
         throw new Failure(403, 'HOST', 'Local access only.')
       const origin = external ? publicBase : lan ? lanBase : 'http://' + host
       const track = usage.start(res)
@@ -158,21 +158,27 @@ export function serve(
   return server
 }
 
+export function bindAddress(lanOrigin: string, port: number) {
+  if (!lanOrigin) return '127.0.0.1'
+  const url = privateLanOrigin(lanOrigin)
+  if ((Number(url.port) || 80) !== port) throw Error('PAW_LAN_ORIGIN port must match PORT')
+  return url.hostname
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const data = process.env.PAW_DATA || fileURLToPath(new URL('../.data/', import.meta.url))
   mkdirSync(data, { recursive: true, mode: 0o700 })
   const port = Number(process.env.PORT || 4317)
   const mode = process.env.PAW_USAGE
   const lanOrigin = process.env.PAW_LAN_ORIGIN || ''
-  if (lanOrigin && (Number(privateLanOrigin(lanOrigin).port) || 80) !== port)
-    throw Error('PAW_LAN_ORIGIN port must match PORT')
+  const address = bindAddress(lanOrigin, port)
   const server = serve(
     new Ledger(resolve(data, 'pawrelay.sqlite')),
     process.env.PAW_PUBLIC_ORIGIN || '',
     mode === 'load' || mode === 'trial' ? mode : 'demo',
     lanOrigin,
   )
-  server.listen(port, lanOrigin ? '0.0.0.0' : '127.0.0.1', () =>
+  server.listen(port, address, () =>
     console.log(
       'PawRelay   ' +
         (lanOrigin || 'http://127.0.0.1:' + port) +

@@ -34,7 +34,15 @@ def discover(root=Path('/kaggle/input')):
         pool = [p for p in found if 'adoption' in str(p).lower()] + [p for p in found if 'adoption' not in str(p).lower()]
         pool += [Path('train/train.csv'), Path('train.csv'),Path.home()/'Downloads/train.csv']
     for path in pool:
-        if path.is_file() and set(COLUMNS).issubset(pd.read_csv(path,nrows=0).columns):
+        if not path.is_file():
+            continue
+        try:
+            header = pd.read_csv(path, nrows=0).columns
+        except (OSError, UnicodeError, pd.errors.EmptyDataError, pd.errors.ParserError):
+            if direct:
+                raise
+            continue
+        if set(COLUMNS).issubset(header):
             return path
     raise FileNotFoundError('Attach AI Fur Good / petfinder-adoption-prediction / train / train.csv in Kaggle, or set PAW_CSV to an authorized CSV. Required: '+', '.join(COLUMNS))
 

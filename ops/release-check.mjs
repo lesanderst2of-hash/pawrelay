@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { once } from 'node:events'
-import { existsSync, readFileSync, statSync } from 'node:fs'
+import { readdirSync, existsSync, readFileSync, statSync, lstatSync } from 'node:fs'
 import { request as httpRequest } from 'node:http'
 import { extname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -32,6 +32,13 @@ for (const f of ['dm-sans.txt', 'fraunces.txt', 'lucide-react.txt', 'react.txt',
   assert.ok(existsSync(p) && statSync(p).size > 200, `Missing bundled license: ops/licenses/${f}`)
 }
 
+const photos = read('ops/photo-sources.tsv').trim().split(/\r?\n/).map(row => {
+  const [slug, id] = row.split('\t')
+  assert.match(id, /^\d+$/)
+  return slug + '.jpg'
+})
+assert.deepEqual(photos.sort(), readdirSync(resolve(root, 'web/public/pets')).filter(f => f.endsWith('.jpg')).sort())
+
 // 1b. Participant task card must remain free of UI button spoilers and moderator failure codes
 const participantCard = read('design/participant-card.en.md')
 for (const taskId of ['T1.', 'T2.', 'T3.', 'T4.', 'T5.', 'S1.', 'S2.', 'S3.', 'S4.']) {
@@ -60,11 +67,13 @@ assert.ok(tracked.length >= 130, 'Unexpectedly few git-tracked files')
 const binaryExt = new Set(['.png', '.jpg', '.jpeg', '.webp', '.mp4', '.woff2'])
 const forbiddenExt = new Set(['.csv', '.sqlite', '.sqlite3', '.pem', '.onnx', '.bin', '.log'])
 const secretPattern =
-  /(sk-[A-Za-z0-9]{20,}|AIza[0-9A-Za-z-_]{35}|ghp_[A-Za-z0-9]{30,}|BEGIN (?:RSA|EC|OPENSSH|PRIVATE) KEY)/
+  /(sk-[A-Za-z0-9]{20,}|AIza[0-9A-Za-z-_]{35}|ghp_[A-Za-z0-9]{30,}|BEGIN (?:(?:RSA|EC|OPENSSH|ENCRYPTED) )?PRIVATE KEY)/
 
 for (const rel of tracked) {
   const ext = extname(rel).toLowerCase()
   assert.ok(!forbiddenExt.has(ext) && !rel.startsWith('.data/') && !rel.includes('.sqlite'), `Forbidden tracked file: ${rel}`)
+  assert.ok(lstatSync(resolve(root, rel)).isFile(), 'Not a regular file: ' + rel)
+  assert.ok(!/(^|\/)(?:\.env[^/]*|local-run|node_modules|\.data|\.git)(?:\/|$)/i.test(rel), 'Private path: ' + rel)
   if (binaryExt.has(ext)) continue
   const text = read(rel)
   assert.ok(!/\/users\/[a-z0-9_-]+/i.test(text), `Local macOS home path leaked in ${rel}`)
@@ -84,6 +93,8 @@ const freeze = JSON.parse(read('ml/report/freeze.json'))
 const model = JSON.parse(read('ml/export/model.json'))
 assert.equal(model.version, freeze.version)
 assert.equal(report.freeze.version, freeze.version)
+assert.deepEqual(JSON.parse(execFileSync(process.execPath, ['ops/demo-trace.ts'], { cwd: root, encoding: 'utf8' })),
+  JSON.parse(read('submission/demo-trace.json')), 'Demo ledger trace drifted')
 const midScenario = scenarios(1000, 5, 4.5)[1]
 for (const token of [
   report.audit.sourceRows.toLocaleString('en-US'),
@@ -280,5 +291,5 @@ try {
 }
 
 console.log(
-  `Release preflight passed · ${tracked.length} tracked files clean · writeup ${wordCount}/1500 words · video ${mp4.durationSec.toFixed(1)}s · notebook & HTTPS proxy verified.`,
+  `Release preflight passed · ${tracked.length} tracked files screened · writeup ${wordCount}/1500 words · video ${mp4.durationSec.toFixed(1)}s · notebook source & in-memory proxy checks passed.`,
 )
