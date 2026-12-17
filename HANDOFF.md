@@ -208,3 +208,15 @@
 
 下一段开工先读七份记录和 git status/log/diff。仅允许更新 review/phase4.md、design/usability.md 与四份接力记录的匿名批次汇总，逐人数据只放本机 local-run 私有副本。发现新问题由主控先指定修复文件。真机自测按 review/phase8.md 第 3 节使用 device-check 库，真人试用按 design/usability.md 使用独立 trial 库，先登记批次构建。完成标准为四项真机证据与首五名独立成年人 T1–T4 无提示通过人数，少于四人时按阻塞点修复、另批复测。缺少设备或参与者继续标待验。命令见 review/phase9.md。
 禁止同时写同一文件、公开内部仓库或旧包、传递私有代码和受限数据、重训或重开留出集、脚本冒充真人、真实收付款。规则问询仅草稿，未经参赛者明确授权不得代发、对外开放、部署、上传、付费或提交。交班更新本文件并按当前端约定提交。
+
+## 第十阶段 · 本机断网恢复与移动分享
+主控在 f032b2e 发现，订单预留成功而两次响应都丢失时浏览器没有 order ID，原会话无法找回预留。分享也缺少对设备拒绝图片、用户取消和剪贴板不可用的区分。限定本轮范围为 api/store.ts、contracts/v1.ts、web/src/{Detail,Card,ui}.tsx、相关样式、tests/ledger.test.ts、ops/ui/{check,browser.spec}.mjs、review/phase4.md 及四份接力文档。只在回环用合成订单和模拟分享接口验收，禁止外发、真支付、开放端口到局域网、改模型和填写真人结果。
+
+反重力通过两个 antigravity-worker 在空目录仅做独立抽象方案审查，无代码交付。Opus claude-opus-5-5-high 的续聊 ID 为 7e5fe510-c1cb-448c-89a5-db23e6e56544，Gemini gemini-4-neon-high 为 62a9afcc-7b4b-4682-8c27-0184d80a1bce。主控完成实际编辑并复核。跨标签按同一项目、会话与原链接恢复，原请求重试沿用幂等键，另一标签通过快照读取原订单，不传递凭据。
+
+### 第十阶段检查点 · 本地验收通过
+已完成丢失预留及支付响应后的恢复、过期与冲销后的重试核账、分享附件预检和取消/拒绝/手动复制回退。复测见 review/phase4.md 末节。实改 api/store.ts、contracts/v1.ts、web/src/{Detail,Card,ui}.tsx、tests/ledger.test.ts、ops/ui/browser.spec.mjs、review/phase4.md 及 HANDOFF、TASK_BOARD、ISSUES、PROGRESS。无表结构变更，未改冻结模型、原训练数据或参赛视频。版本字段仍为 0.4.0，以本段 Git 检查点识别构建。
+
+复验使用 Node 24，pnpm build、pnpm test、pnpm check:ui、pnpm test:browser、pnpm check:release、pnpm pack:public，另跑 python3 ml/tests/verify_report.py 及带 pandas 的 Python 执行 ml/tests/discovery.py。日志位于 local-run/gpt-phase10。Node 42 项、双引擎 30 项、DOM 5 组通过。启动 ./启动PawRelay.command，日常演示用 127.0.0.1:4317，仅限本机。
+
+下一段先读七份记录、核对 git log/status/diff。仅回填 review/phase4.md、design/usability.md 和四份接力文档的去标识汇总。发现真实问题再由主控划定新的修复文件。真机用独立 device-check 库，先核验软键盘、原生分享、权限和移动读屏。委托真人试用前确认安排，按设计手册使用独立 trial 库，首批 5 人核对 T1–T4 是否至少 4 人独立完成，未验项保持待验。禁止并写同一文件、外传源码或敏感数据、解封模型、真实收付、伪造体验或未经授权邀请、联网发布、付费和提交。

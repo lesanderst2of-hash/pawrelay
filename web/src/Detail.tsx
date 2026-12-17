@@ -167,12 +167,14 @@ export function Detail({
   const [fatal, fail] = useState('')
   const [order, record] = useState<Order>()
   const [relay, pass] = useState('')
+  const linkField = useRef<HTMLInputElement>(null)
   const shareTrigger = useRef<HTMLButtonElement | null>(null)
   const [kind, pick] = useState<'5' | '10' | 'rest' | undefined>()
   const opening = useRef<Promise<unknown> | undefined>(undefined)
   const [busy, pending] = useState(false)
   const [error, err] = useState('')
   const [info, tell] = useState('')
+  const [recovered, markRecovered] = useState(false)
   const target = useRef<HTMLDivElement>(null)
   const lock = useRef(false)
   const generation = useRef(0)
@@ -189,16 +191,22 @@ export function Detail({
     try {
       const next = await api.snapshot(id, share)
       const oid = sessionStorage.getItem(storeKey)
-      let receipt: Order | undefined
-      if (oid) {
+      let receipt = next.pendingOrder
+      if (!receipt && oid) {
         try {
-          receipt = (await api.order(oid)).order
+          const saved = (await api.order(oid)).order
+          if (saved.projectId === next.project.id && saved.shareCode === (share ?? null)) receipt = saved
         } catch (e) {
           if (!(e instanceof HttpError) || !['NOT_FOUND', 'FORBIDDEN'].includes(e.code)) throw e
           if (request === generation.current) sessionStorage.removeItem(storeKey)
         }
       }
       if (request !== generation.current) return
+      if (next.pendingOrder && next.pendingOrder.id !== oid) {
+        sessionStorage.setItem(storeKey, next.pendingOrder.id)
+        markRecovered(true)
+        warn(false)
+      }
       if (
         !receipt &&
         lastQuote.current !== undefined &&
@@ -206,10 +214,11 @@ export function Detail({
       )
         warn(true)
       lastQuote.current = next.project.availableNetSen
+      if (!next.pendingOrder) markRecovered(false)
       set(next)
       record(receipt)
       fail('')
-      return next
+      return { ...next, receipt }
     } catch (e) {
       if (request === generation.current) fail(message(e))
     }
@@ -268,6 +277,7 @@ export function Detail({
   function apply(c: Checkout) {
     lastQuote.current = c.project.availableNetSen
     warn(false)
+    markRecovered(false)
     remember(c.order)
     set((old) => (old ? { ...old, project: c.project } : old))
     scrollToReceipt()
@@ -282,8 +292,16 @@ export function Detail({
     try {
       await work()
     } catch (e) {
-      await reload()
-      err(message(e) + ' Check the current balance before continuing.')
+      const restored = await reload()
+      if (order?.status === 'pending' && restored?.receipt?.id === order.id &&
+          restored.receipt.status !== 'pending') {
+        tell('Receipt recovered. The latest status is shown above.')
+        scrollToReceipt()
+      } else if (restored?.pendingOrder && !order) {
+        scrollToReceipt()
+      } else {
+        err(message(e) + ' Check the current balance before continuing.')
+      }
     } finally {
       pending(false)
       lock.current = false
@@ -407,6 +425,7 @@ export function Detail({
                 <h3>
                   <Clock3 /> Confirm your test payment
                 </h3>
+                {recovered && <p role="status">Reservation restored. Review the amount before confirming.</p>}
                 <small>
                   Reserved until {new Date(order.expiresAt).toLocaleTimeString()} · Local time
                 </small>
@@ -541,9 +560,9 @@ export function Detail({
             Share {p.name}’s food budget. Anyone with this link can follow updates and help cover the
             rest.
           </p>
-          <input aria-label="Relay link" readOnly value={relay} onFocus={(e) => e.target.select()} />
+          <input ref={linkField} aria-label="Relay link" readOnly value={relay} onFocus={(e) => e.target.select()} />
           <div className="actions">
-            <Copy url={relay} />
+            <Copy url={relay} input={linkField} />
             {!share && (
               <a className="text" href={relay + '?preview=friend'} target="_blank" rel="noopener">
                 Try as a friend <ArrowRight size={16} />

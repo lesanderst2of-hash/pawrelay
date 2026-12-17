@@ -408,3 +408,110 @@ test(process.env.PAW_TEST_LAN_IP ? 'LAN HTTP two-session relay' : 'loopback rela
     }
   }
 })
+
+test('recover lost reservation responses across tabs without double payment', async ({ page: a }) => {
+  await a.goto(base + '/p/milo')
+  const attempts = []
+  await a.route('**/api/v1/orders', async (route) => {
+    // Commit on the real test server, then lose both replies before the UI can store an ID.
+    const response = await route.fetch()
+    expect(response.status()).toBe(200)
+    attempts.push((await response.json()).order.id)
+    await route.abort('failed')
+  })
+  await button(a, 'Continue with RM10.00').click()
+  await expect(a.getByText('Confirm your test payment')).toBeVisible({timeout: 4500})
+  expect(attempts.length).toBe(2)
+  expect(new Set(attempts).size).toBe(1)
+  await show(a, 'RM52.20 net raised')
+  const next = await a.context().newPage()
+  await next.goto(base + '/p/milo')
+  await show(next, 'Confirm your test payment')
+  await button(next, 'Simulate payment').click()
+  await show(next, 'RM60.90 net raised')
+  await a.reload()
+  await show(a, 'Payment simulated')
+  await show(a, 'RM60.90 net raised')
+  await expect(a.locator('.order')).toHaveCount(7)
+  await next.close()
+})
+
+// No system share sheet or clipboard is used. All effects remain in the isolated page.
+test('mobile share keeps the link usable after cancellation, denial and clipboard refusal', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 })
+  await page.addInitScript(() => {
+    window.calls = []
+    window.mode = 'cancel'
+    Object.defineProperties(navigator, {
+      clipboard: { value: { writeText: async () => { throw new DOMException('blocked', 'NotAllowedError') } } },
+      canShare: { value: (payload) => !payload.files || window.mode !== 'unsupported' },
+      share: { value: async (payload) => {
+        window.calls.push({
+          url: payload.url,
+          file: payload.files?.[0]?.name ?? null,
+          mime: payload.files?.[0]?.type ?? null,
+        })
+        if (window.mode === 'cancel') throw new DOMException('cancel', 'AbortError')
+        if (window.mode === 'denied') throw new DOMException('blocked', 'NotAllowedError')
+      } },
+    })
+  })
+  await page.goto(base + '/p/milo')
+  await button(page, 'Share this project').click()
+  const link = page.getByLabel('Relay link')
+  const url = await link.inputValue()
+  const sendCard = page.getByRole('button', { name: 'Share card and link', exact: true })
+  const sendLink = page.getByRole('button', { name: 'Share link only', exact: true })
+  await sendCard.click()
+  await show(page, 'Sharing canceled')
+  await expect(page.getByRole('dialog')).toBeVisible()
+  expect(await page.evaluate(() => window.calls.length)).toBe(1)
+  await page.evaluate(() => { window.mode = 'denied' })
+  await sendCard.click()
+  await show(page, 'Couldn’t share the card')
+  await page.evaluate(() => { window.mode = 'ok' })
+  await sendLink.click()
+  const file = { url, file: 'pawrelay.png', mime: 'image/png' }
+  const plain = { url, file: null, mime: null }
+  expect(await page.evaluate(() => window.calls)).toEqual([file, file, plain])
+  await button(page, 'Copy link').click()
+  await expect(link).toBeFocused()
+  expect(await link.evaluate((el) => el.value.slice(el.selectionStart, el.selectionEnd))).toBe(url)
+  await show(page, 'Link selected')
+  await page.evaluate(() => { window.mode = 'unsupported' })
+  await page.locator('input[type=file]').setInputFiles('web/public/pets/pepper.jpg')
+  await show(page, 'This device can share the link')
+  await expect(sendCard).toHaveCount(0)
+  await sendLink.click()
+  expect(await page.evaluate(() => window.calls.at(-1))).toEqual(plain)
+  await expect(button(page, 'Save PNG')).toBeEnabled()
+})
+
+test('lost payment replies reconcile the exact receipt without asking the friend to pay again', async ({ page: a, browser }) => {
+  await a.goto(base + '/p/milo')
+  await button(a, 'Continue with RM10.00').click()
+  await button(a, 'Simulate payment').click()
+  await button(a, 'Pass the relay').click()
+  const b = await browser.newPage({ viewport: { width: 390, height: 844 } })
+  try {
+    await b.goto(await a.getByLabel('Relay link').inputValue())
+    await button(b, 'Continue with RM10.41').click()
+    const receipts = []
+    await b.route('**/api/v1/orders/*/simulate', async (route) => {
+      const result = await (await route.fetch()).json()
+      receipts.push(result.order.id)
+      await route.abort('failed')
+    })
+    await button(b, 'Simulate payment').click()
+    await show(b, 'Payment simulated')
+    await show(b, 'Fully funded')
+    expect(receipts.length).toBe(2)
+    expect(new Set(receipts).size).toBe(1)
+    await show(b, 'Receipt recovered')
+    await expect(b.getByRole('alert')).toHaveCount(0)
+    await a.reload()
+    await show(a, '1 relay payment · RM9.10 net')
+  } finally {
+    await b.close()
+  }
+})

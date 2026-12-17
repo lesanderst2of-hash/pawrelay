@@ -38,7 +38,7 @@ export type Order = {
   shareCode: string | null
 }
 export type Update = { id: string; createdAt: string; text: string }
-export type Snapshot = { project: Project; updates: Update[] }
+export type Snapshot = { project: Project; updates: Update[]; pendingOrder?: Order }
 export type Checkout = { order: Order; project: Project }
 export type Demo = { demoId: string; projects: Project[] }
 export type NewProject = Pick<Project, 'name' | 'pet' | 'beneficiary' | 'budgetNote' | 'targetNetSen'>

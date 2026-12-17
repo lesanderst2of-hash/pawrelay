@@ -143,7 +143,7 @@ export function DemoFlag() {
     </small>
   )
 }
-export function Copy({ url }: { url: string }) {
+export function Copy({ url, input }: { url: string; input: React.RefObject<HTMLInputElement | null> }) {
   const [state, set] = useState('')
   return (
     <>
@@ -154,14 +154,19 @@ export function Copy({ url }: { url: string }) {
             await navigator.clipboard.writeText(url)
             set('done')
           } catch {
-            set('manual')
+            const field = input.current
+            if (!field) return
+            field.focus()
+            field.select()
+            set(field.selectionStart === 0 && field.selectionEnd === url.length ? 'selected' : 'manual')
           }
         }}
       >
         {state === 'done' ? <Check /> : <CopyIcon />}
         {state === 'done' ? 'Copied' : 'Copy link'}
       </button>
-      {state === 'manual' && <small>Select the full link above and copy it manually.</small>}
+      {state === 'manual' && <small role="status">Select the full link and copy it manually.</small>}
+      {state === 'selected' && <small role="status">Link selected. Use your device’s Copy command.</small>}
     </>
   )
 }

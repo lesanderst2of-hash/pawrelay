@@ -148,9 +148,20 @@ export class Ledger {
       this.project(room, r.id),
     )
   }
-  snapshot(room: string, id: string) {
+  // Recover a lost hold response without exposing another visitor's order, even
+  // when two links refer to the same project. handle() has already swept expiry.
+  pendingOrder(room: string, id: string, visitor: string, code: string | null) {
+    const row = this.one(
+      `SELECT * FROM orders WHERE room=? AND projectId=? AND visitor=?
+       AND shareCode IS ? AND status='pending' ORDER BY rowid DESC LIMIT 1`,
+      room, id, visitor, code,
+    )
+    return row ? publicOrder(row as PrivateOrder) : undefined
+  }
+  snapshot(room: string, id: string, visitor: string, code: string | null) {
     return {
       project: this.project(room, id),
+      pendingOrder: this.pendingOrder(room, id, visitor, code),
       updates: this.rows(
         'SELECT id,text,createdAt FROM updates WHERE room=? AND projectId=? ORDER BY rowid DESC',
         room,
@@ -242,8 +253,16 @@ export class Ledger {
         if (cached) {
           if (payload !== cached.payload)
             throw new Failure(409, 'KEY_REUSED', 'This key was already used with different details.')
+          // Replay the operation's identity, never a stale checkout state.
+          // Access is still scoped by visitor, operation, payload and key.
+          const result = JSON.parse(cached.result)
+          if (result.order && result.project) {
+            const current = this.order(result.order.id)
+            result.order = publicOrder(current)
+            result.project = this.project(current.room, current.projectId)
+          }
           this.db.exec('COMMIT')
-          return JSON.parse(cached.result)
+          return result
         }
       }
       const { room, result } = this.dispatch(ctx, ms)
@@ -286,7 +305,7 @@ export class Ledger {
     }
     if (group === 'relays' && get && id && !action) {
       const s = this.one('SELECT * FROM shares WHERE code=?', id) ?? missing()
-      return { room: s.room, result: this.snapshot(s.room, s.projectId) }
+      return { room: s.room, result: this.snapshot(s.room, s.projectId, visitor, id) }
     }
     if ((group === 'orders' && !id && post) || (path === '/events' && post)) {
       const pid = check(b.projectId, 100),
@@ -337,6 +356,8 @@ export class Ledger {
       )
         bad('Choose a valid amount.')
       if (p.revision !== b.revision || net(b.grossSen) > p.availableNetSen) stale()
+      if (this.pendingOrder(room, pid, visitor, code))
+        throw new Failure(409, 'CHECKOUT_PENDING', 'Finish or cancel your open checkout first.')
       // A fresh idempotency key or a new relay link must not reset the reservation budget.
       const since = new Date(ms - 10 * minute).toISOString()
       const attempts = this.one(
@@ -429,7 +450,7 @@ export class Ledger {
       }
       if (!id) missing()
       const p = this.project(room, id)
-      if (!action && get) return { room, result: this.snapshot(room, id) }
+      if (!action && get) return { room, result: this.snapshot(room, id, visitor, null) }
       if (!action && method === 'PATCH') {
         fields(b, ['pet', 'revision'])
         if (b.revision !== p.revision) stale()

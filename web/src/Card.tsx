@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Download, ImagePlus, Share2 } from 'lucide-react'
 import type { Project } from '../../contracts/v1.ts'
 import { photo } from './ui.tsx'
@@ -94,13 +94,39 @@ export function RelayCard({ p, url }: { p: Project; url: string }) {
   const [src, change] = useState('')
   const [error, err] = useState('')
   const [ready, set] = useState(false)
-  useEffect(() => {
+  const [file, setFile] = useState<File>()
+  const [notice, notify] = useState('')
+  const [sharing, setSharing] = useState(false)
+  const native = typeof navigator.share === 'function'
+  const post = {
+    title: 'PawRelay',
+    text: 'Join ' + p.name + '’s food relay. Demo only — no real money moves.',
+    url,
+  }
+  useLayoutEffect(() => {
     let live = true
     const node = canvas.current!
+    node.getContext('2d')?.clearRect(0, 0, node.width, node.height)
     set(false)
+    setFile(undefined)
+    notify('')
     draw(node, p, src, () => live)
       .then(() => {
-        if (live) set(true)
+        if (!live) return
+        set(true)
+        // Prepare the attachment before the tap. Sharing must start in the
+        // original user gesture, including on devices with slow PNG encoders.
+        if (!native || !navigator.canShare) return
+        node.toBlob((blob) => {
+          if (!live || !blob) return
+          try {
+            const image = new File([blob], 'pawrelay.png', { type: 'image/png' })
+            if (navigator.canShare({ ...post, files: [image] })) setFile(image)
+            else notify('This device can share the link. Save the PNG to send it separately.')
+          } catch {
+            notify('Save the PNG and send it separately with the link.')
+          }
+        }, 'image/png')
       })
       .catch(() => {
         if (!live) return
@@ -110,7 +136,7 @@ export function RelayCard({ p, url }: { p: Project; url: string }) {
     return () => {
       live = false
     }
-  }, [p.id, p.status, p.pet.species, p.name, src])
+  }, [p.id, p.status, p.pet.species, p.name, src, native, url])
   useEffect(
     () => () => {
       if (src) URL.revokeObjectURL(src)
@@ -122,37 +148,42 @@ export function RelayCard({ p, url }: { p: Project; url: string }) {
       canvas.current!.toBlob((b) => (b ? resolve(b) : reject(Error())), 'image/png'),
     )
   }
-  async function send(native: boolean) {
+  async function share(attachment?: File) {
+    if (sharing) return
+    setSharing(true)
+    notify('')
+    try {
+      await navigator.share(attachment ? { ...post, files: [attachment] } : post)
+    } catch (e) {
+      if (e instanceof DOMException && e.name === 'AbortError') {
+        notify('Sharing canceled. The link and card are still here.')
+      } else if (attachment) {
+        notify('Couldn’t share the card. Try the link only, or save the PNG.')
+      } else {
+        notify('Couldn’t share the link. Use Copy link above.')
+      }
+    } finally {
+      setSharing(false)
+    }
+  }
+  async function save() {
     if (!ready) return
     try {
-      const file = new File([await imageBlob()], 'pawrelay.png', { type: 'image/png' })
-      if (native) {
-        const post = {
-          title: 'PawRelay',
-          text: 'Join ' + p.name + '’s food relay. Demo only — no real money moves.',
-          url,
-        }
-        await navigator.share(
-          navigator.canShare?.({ files: [file], ...post }) ? { ...post, files: [file] } : post,
-        )
-      } else {
-        const a = document.createElement('a')
-        a.href = URL.createObjectURL(file)
-        a.download = file.name
-        a.click()
-        setTimeout(() => URL.revokeObjectURL(a.href), 5000)
-      }
-    } catch (e) {
-      if (!(e instanceof DOMException && e.name === 'AbortError'))
-        err('Sharing is unavailable. Copy the relay link above.')
+      const a = document.createElement('a')
+      a.href = URL.createObjectURL(file ?? await imageBlob())
+      a.download = 'pawrelay.png'
+      a.click()
+      setTimeout(() => URL.revokeObjectURL(a.href), 5000)
+    } catch {
+      err('Couldn’t save the card. You can still copy the link above.')
     }
   }
   return (
     <details className="card-maker" open>
       <summary>Make a free relay card</summary>
       <p>
-        Pair {p.name} with your pet or keep the paw print. Photos stay on this device. Send the link with
-        your card.
+        Pair {p.name} with your pet or keep the paw print. The photo is added on this device.
+        Sharing the card includes your photo. Send the link so friends can join.
       </p>
       <canvas ref={canvas} width={800} height={800} aria-label={'A food relay for ' + p.name} />
       <div className="actions">
@@ -187,16 +218,22 @@ export function RelayCard({ p, url }: { p: Project; url: string }) {
         )}
       </div>
       <div className="actions">
-        <button className="button primary" disabled={!ready} onClick={() => send(false)}>
+        <button className="button primary" disabled={!ready} onClick={save}>
           <Download size={17} />
           Save PNG
         </button>
-        {typeof navigator.share === 'function' && (
-          <button className="button" disabled={!ready} onClick={() => send(true)}>
-            <Share2 size={18} /> Share
+        {native && file && (
+          <button className="button" disabled={sharing} onClick={() => share(file)}>
+            <Share2 size={18} /> Share card and link
+          </button>
+        )}
+        {native && (
+          <button className="button" disabled={sharing} onClick={() => share()}>
+            <Share2 size={18} /> Share link only
           </button>
         )}
       </div>
+      {notice && <p role="status">{notice}</p>}
       {error && <p role="status">{error}</p>}
     </details>
   )
