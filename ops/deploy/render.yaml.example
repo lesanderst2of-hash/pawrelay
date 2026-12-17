@@ -17,6 +17,6 @@ services:
       - key: PAW_DATA
         value: /data
       - key: PAW_USAGE
-        value: trial
+        value: demo
       - key: PAW_PUBLIC_ORIGIN
         value: https://pawrelay.example.org

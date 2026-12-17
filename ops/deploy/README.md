@@ -48,7 +48,7 @@ python3 ml/tests/verify_report.py
 若不采用裸机 VPS，而是在获授权后使用容器托管平台，可参考同目录下的四个模板：
 
 - [Dockerfile.example](Dockerfile.example) 与 [.dockerignore.example](.dockerignore.example)：第一阶段使用 `node:24-bookworm-slim` 构建前端静态资源；运行阶段以非特权 `node` 用户在容器内启动 `api/server.ts`（仍固定监听 `127.0.0.1:4317`），并由内置轻量 `caddy` 在容器 `:8080` 端口限制请求体 `≤ 32 KB` 后反向代理至 `127.0.0.1:4317`。该设计**无需改动 `api/server.ts` 任何回环绑定与 `Host` / `Origin` 校验逻辑**即可对接云平台边缘 HTTPS 负载均衡。
-- [fly.toml.example](fly.toml.example) 与 [render.yaml.example](render.yaml.example)：要求单实例。Render 声明 `numInstances: 1`，Fly 的最小实例数和单卷配置不能保证最多一台，须在获授权创建时明确限制为一台并验收实际副本数。两者均挂载 `1 GB` 持久化磁盘到 `/data`（`PAW_DATA=/data`、`PAW_USAGE=trial`）。因应用采用单机 SQLite WAL，**严禁水平扩展为多实例**，以免产生分叉账本。
+- [fly.toml.example](fly.toml.example) 与 [render.yaml.example](render.yaml.example)：要求单实例。Render 声明 `numInstances: 1`，Fly 的最小实例数和单卷配置不能保证最多一台，须在获授权创建时明确限制为一台并验收实际副本数。两者均挂载 `1 GB` 持久化磁盘到 `/data`（`PAW_DATA=/data`、`PAW_USAGE=demo`）。因应用采用单机 SQLite WAL，**严禁水平扩展为多实例**，以免产生分叉账本。
 - 构建镜像前请先将 `.dockerignore.example` 复制为根目录 `.dockerignore`，禁止把完整工作目录作为未过滤构建上下文，并将 `PAW_PUBLIC_ORIGIN` 替换为真实获批的 `https://` 域名（无末尾斜杠）。
 
 ## 5. 第十六阶段的离线演练
@@ -65,6 +65,39 @@ node ops/deploy/stage.mjs ./pawrelay-runtime
 
 第二条只接受全新目录。运行副本供单机 VPS 使用，包含 dist、Node 入口、数据库结构、用量工具、环境检查及授权材料。服务账号须对 app 目录及其父级有读取和遍历权限。将完整候选包内的 systemd 与 Caddy 示例留在运行目录之外。运行副本不含训练数据、Notebook、视频、试用记录或开发依赖。保留上一个可运行版本和在线备份，禁止将空数据库覆盖现有持久化卷。
 
-上线仍需授权。部署前以运行账号检查 PAW_DATA 是独立、绝对、可写的真实挂载目录，权限 0700，设置 PAW_USAGE=trial、PORT 和已获批的标准 HTTPS Origin。运行 node ops/deploy/config.mjs 检查配置。示例域名、路径、尾斜杠、IP、非标准端口和局域网覆盖均会拒绝。这个检查不能证明域名归属、真实挂载、DNS 或证书有效性。
+上线仍需授权。部署前以运行账号检查 PAW_DATA 是独立、绝对、可写的真实挂载目录，权限 0700，设置 PAW_USAGE=demo、PORT 和已获批的标准 HTTPS Origin。运行 node ops/deploy/config.mjs 检查配置。示例域名、路径、尾斜杠、IP、非标准端口和局域网覆盖均会拒绝。这个检查不能证明域名归属、真实挂载、DNS 或证书有效性。
 
-容器入口从同一 Origin 生成主机白名单。只有健康探针可用独立探测 Host，其余路径按域名限制。容器启动会先执行配置检查与 caddy validate。容器端口须与内部 4317 不同，卷须能被 node 用户写入。构建上下文只从干净归档准备，复制白名单 .dockerignore.example。模板仍需实际 Docker 构建、Caddy 解析、真实证书、重启与恢复验收。未验收前勿把本机演练作为已上线凭据。
+容器入口从同一 Origin 生成主机白名单。只有健康探针可用独立探测 Host，其余路径按域名限制。容器启动会先执行配置检查与 caddy validate。容器端口须与内部 4317 不同，卷须能被 node 用户写入。构建上下文只从干净归档准备，复制白名单 .dockerignore.example。模板已在隔离虚拟机运行。正式环境仍需单独验证域名、证书、平台转发、卷权限、备份恢复、重启及持续可用性。
+
+## 6. 可复现的代理与容器实测
+
+所有模板默认 demo。公开评审流量和自动探针不得算作独立试用。获准组织受控试用时才单独设置 trial，切换到新的专用数据目录或卷。不要在有参与者数据的实例上做以下测试。云平台提供的空卷可能由 root 所有，需要在授权后由管理员单独初始化挂载权限，不能让应用提权或递归改动已有卷。
+
+从候选包根目录执行。第一行只覆盖绑定解析。第二行要求 Node 24、Caddy v2、OpenSSL 和 dist，先校验两份原始配置，再在临时副本替换监听地址、上游端口和本机测试证书。它只访问回环，不申请公网证书或修改系统信任。第三行独立覆盖预留期间重启、热备还原与退款。
+
+```sh
+node ops/deploy/check-docker.mjs --offline
+node ops/deploy/check-caddy.mjs
+node ops/deploy/rehearse.mjs
+```
+
+容器测试仅用于一次性 Linux 虚拟机，使用本机 Docker Engine 28+、cgroup v2（需支持 memory.peak）、Node 24 与 2 GiB 或更大虚拟机内存。不要挂载主机目录、转发凭据或使用远端构建器。只将以下列出的公开候选文件传入虚拟机的干净工作目录。构建会获取基础镜像和锁定依赖。测试用本地新镜像名，在空虚拟机执行，避免覆盖已有标签。基础镜像摘要更新时需复测。
+
+```sh
+set -eu
+ctx=$(mktemp -d)
+tar cf - package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.json vite.config.ts \
+  api contracts ml/export ml/report/final.json web ops/deploy/Dockerfile.example \
+  ops/deploy/config.mjs ops/deploy/edge.Caddyfile | tar -xf - -C "$ctx"
+cp ops/deploy/.dockerignore.example "$ctx/.dockerignore"
+(cd "$ctx" && docker --host=unix:///var/run/docker.sock build -f ops/deploy/Dockerfile.example -t pawrelay-rehearsal:local .)
+node ops/deploy/check-docker.mjs --local-vm
+```
+
+先确认示例域名、端口冲突及 load 模式被拒。随后检查容器只向 127.0.0.1 发布单一随机端口，非 root 且移除全部 capabilities。8080 与 10000 两次启动共用全新命名卷，验证 GET/HEAD 健康、伪造 Host、跨源请求、大小限制、Cookie、原始邀请和替换容器后的余额。临时容器及卷在测试结束后移除，镜像、构建缓存与工作目录随一次性虚拟机处置。容器 HTTP 入口依赖外层平台强制 HTTPS，不能直接给公网使用。
+
+[两轮受限测试记录](docker-benchmark.json) 使用 1 CPU、256 MiB、禁用额外交换空间。8080 通过本机 HTTP 代理每批并发 4 个合成会话，共 1,000 个，每个建立演示并查看 Milo，前 30 个另下单和模拟确认。独立接力检查另有一笔，汇总断言共 31 笔未撤销的非种子模拟订单。延迟只计批测的 2,060 个响应，计时至收到完整正文，按最近秩取分位数。内存峰值含初始化与文件缓存。运行结果随负载变化，复测不要用旧分位数作为通关阈值。修改受检代码后重新运行，核对终端输出并同步记录、摘要和英文稿。离线门禁核对文件和数字，不会自动启动 Docker。
+
+这些是容量样本。它们无法证明线上月费、真实转化、TLS 开销或长期稳定性。授权后以实际账单和流量复算，另设卷空间告警、留存期限、边缘限流与备份恢复检查。
+
+相同脚本从干净包复跑一次，两次各 2,060 个响应全部成功。首轮 p95 为 111.99 ms，复跑 49.00 ms。首轮同时有本机回归任务，未隔离宿主机负载。两次观测不能分离缓存、调度、磁盘与其他进程的影响，不据此承诺响应时间。

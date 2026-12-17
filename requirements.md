@@ -18,11 +18,11 @@
 
 **首版边界。** 只支持单只猫或狗的口粮费用。暂缓照片打分、性格推断、医疗紧迫度、订阅、品牌配捐、机构收费后台和实物配送。上线一个风险模型。宠物相似性由用户自选物种与毛色，不显示虚构的相似度百分比。
 
-**支付边界。** [本届数据说明](https://www.kaggle.com/competitions/petfinder-ai-fur-good/data)与[工作人员答疑](https://www.kaggle.com/competitions/petfinder-ai-fur-good/discussion/768581#3570340)允许模拟支付。全程显示 “Demo only — no real money moves.” 演示只用虚构机构和测试凭证，不接收银行卡信息，不发起真实扣款。将来的设想是合资格的机构通过获准的渠道直接收款，平台记录用途和状态。开户、费率和结算均未验证。
+**支付边界。** [本届数据说明](https://www.kaggle.com/competitions/petfinder-ai-fur-good/data)与[赛事讨论回复](https://www.kaggle.com/competitions/petfinder-ai-fur-good/discussion/768581#3570340)允许模拟支付。全程显示 “Demo only — no real money moves.” 演示只用虚构机构和测试凭证，不接收银行卡信息，不发起真实扣款。将来的设想是合资格的机构通过获准的渠道直接收款，平台记录用途和状态。开户、费率和结算均未验证。
 
 ## 2. 接力分工
 
-主控负责拆分、审查、测试与合并。由 Antigravity MCP 显式指定模型 ID，依次优先 claude-opus-5-5-high、gemini-4-neon-xhigh、claude-sonnet-5-5-high。额度不足先核查各共享池，再按记录交由已接入且有明确 ID 的 Astra。不可用时主控接续。每次读取七份共享记录，单文件只允许一方修改。重要变更前保存可恢复版本，只传相关的脱敏源码和汇总。完成每项立即更新进度。详见 PROJECT_CONTEXT.md 与 HANDOFF.md。
+主控负责拆分、审查、测试与合并。先核查 Antigravity MCP 实际额度与连接，显式指定模型 ID。复杂任务 claude-opus-5-5-high，常规 gemini-4-neon-high，快查 gemini-4-neon-low。Claude 紧张时优先使用可用的 Gemini。不可用时按接力记录检查 Astra，仍不可用则由主控接续。每次读取七份共享记录，单文件只允许一方修改。重要变更前保存可恢复版本。外派限公开信息、抽象问题和独立通用任务。不得向外部助手传私有源码、比赛数据、现场文件或凭据。逐项核对实际差异与测试再记录进度。参赛者需理解成果、核对工具授权并承担提交责任。
 
 ## 3. 用户流程与页面
 

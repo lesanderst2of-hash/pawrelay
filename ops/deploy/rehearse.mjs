@@ -91,7 +91,8 @@ try {
   version=JSON.parse(readFileSync(join(root,'package.json'))).version
   const cfgSample={PAW_PUBLIC_ORIGIN:'https://site.synthetic-demo.org',PORT:'4317',PAW_USAGE:'trial',PAW_DATA:work}
   assert.equal(checkConfig(cfgSample,root),'site.synthetic-demo.org')
-  for(const invalid of [{PAW_PUBLIC_ORIGIN:'https://pawrelay.example.org'},{PAW_PUBLIC_ORIGIN:'http://site.synthetic-demo.org'},
+  assert.equal(checkConfig({...cfgSample,PAW_USAGE:'demo'},root),'site.synthetic-demo.org')
+  for(const invalid of [{PAW_USAGE:''},{PAW_PUBLIC_ORIGIN:'https://pawrelay.example.org'},{PAW_PUBLIC_ORIGIN:'http://site.synthetic-demo.org'},
     {PAW_PUBLIC_ORIGIN:'https://127.0.0.1'},{PAW_PUBLIC_ORIGIN:'https://site.synthetic-demo.org/'},{PAW_USAGE:'load'},
     {PAW_DATA:root},{PAW_DATA:'relative'},{PAW_LAN_ORIGIN:'http://localhost'},{PORT:'65536'}])
     assert.throws(()=>checkConfig({...cfgSample,...invalid},root))

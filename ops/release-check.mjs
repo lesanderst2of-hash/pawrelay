@@ -244,8 +244,27 @@ for (let i = 0; i < markers.length; i++) {
 }
 
 execFileSync('python3', ['-B','ops/reproduce/check.py'], {cwd:root,stdio:'inherit'})
+const run=JSON.parse(read('ops/deploy/docker-benchmark.json'))
+assert.equal(run.http200,2*(run.syntheticSessions+run.simulatedGifts))
+assert.equal(run.syntheticSessions,1000)
+for(const k of ['syntheticSessions','concurrency','simulatedGifts','http200'])assert.equal(run.repeat[k],run[k])
+assert.ok(run.repeat.cgroupPeakBytes>0 && run.repeat.cgroupPeakBytes<=run.cgroupPeakBytes)
+assert.ok(writeup.includes(run.repeat.p95ms.toFixed(2)+' ms p95'))
+assert.ok(run.cgroupPeakBytes>0 && run.cgroupPeakBytes<=run.memoryLimitMiB*1048576)
+assert.ok(writeup.includes((run.cgroupPeakBytes/1048576).toFixed(1)+' MiB'))
+assert.ok(writeup.includes(us(run.http200)+' synthetic requests at '+run.p95ms+' ms p95'))
+for(const name of ['probe.mjs','Dockerfile.example','check-docker.mjs','edge.Caddyfile'])assert.ok(run.sha256['ops/deploy/'+name])
+for(const [file,digest] of Object.entries(run.sha256)){
+  assert.match(file,/^(?:ops\/deploy|api)\/[a-zA-Z0-9.\-]+$/)
+  assert.equal(createHash('sha256').update(bytes(file)).digest('hex'),digest,'Rerun Docker benchmark after changing '+file)
+}
+execFileSync(process.execPath,['ops/deploy/check-docker.mjs','--offline'],{cwd:root,stdio:'inherit'})
 const docker=read('ops/deploy/Dockerfile.example')
 const entry=JSON.parse(docker.split('\n').find(line=>line.startsWith('CMD [')).slice(4))
+assert.ok(docker.includes('PAW_USAGE=demo') && docker.includes('USER node'))
+for(const name of ['render.yaml.example','fly.toml.example','pawrelay.service.example']){
+  assert.doesNotMatch(read('ops/deploy/'+name),/\btrial\b/)
+}
 assert.ok(entry[2].includes('node ops/deploy/config.mjs') && entry[2].includes('caddy validate'))
 assert.ok(read('ops/deploy/edge.Caddyfile').includes('@approved host {$PAW_PUBLIC_HOST}'))
 assert.ok(read('ops/deploy/.dockerignore.example').startsWith('**\n'))

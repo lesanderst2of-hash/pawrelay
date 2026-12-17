@@ -6,7 +6,7 @@ import {isIP} from 'node:net'
 
 export function checkConfig(env,root){
   const {PAW_PUBLIC_ORIGIN:origin,PAW_USAGE:mode,PAW_DATA:data,PORT:port}=env
-  if(env.PAW_LAN_ORIGIN || mode!=='trial')throw Error('Use trial mode without a LAN override.')
+  if(env.PAW_LAN_ORIGIN || !['demo','trial'].includes(mode))throw Error('Use demo or trial mode without a LAN override.')
   if(!/^[1-9]\d{0,4}$/.test(port)||Number(port)>65535)throw Error('Check the port.')
   let u
   try{u=new URL(origin)}catch{throw Error('Supply the authorized HTTPS origin.')}

@@ -1,0 +1,36 @@
+{
+  "system": "Linux arm64, Docker 29.5.2, Node 24.24.0, Caddy 2.11.9",
+  "cpus": 1,
+  "memoryLimitMiB": 256,
+  "syntheticSessions": 1000,
+  "concurrency": 4,
+  "simulatedGifts": 30,
+  "http200": 2060,
+  "p50ms": 24.23,
+  "p95ms": 111.99,
+  "cgroupPeakBytes": 195301376,
+  "scope": "Local HTTP via Caddy, synthetic only. Latency excludes health, relay checks and static assets. Memory includes cache and setup.",
+  "sha256": {
+    "ops/deploy/check-docker.mjs": "f6866120cb9d428596887168e4102a55f5a6d65984c324353876a3f26712d51a",
+    "ops/deploy/probe.mjs": "0bda3a43d71fa84261552252cc6d4b757fc04dce1d6349793aacd454306c9fec",
+    "ops/deploy/edge.Caddyfile": "f5dab30ac20f3617c8886b1b585ace1a552ff0ff1e3bd9548dcfbf6cff751d6b",
+    "ops/deploy/Dockerfile.example": "00cd33df77795fe279ccb19e890e78dc52ce0f369c118c8997f0ce72a9aa739f",
+    "ops/deploy/config.mjs": "80f6fee2d93a314514f5407b97355e0cd40140b3b4e8e8a31805b0f0bceb4186",
+    "ops/deploy/binds.mjs": "771f84de773ff19f9ed5def01434285f074780a4b5b30579d934f9c352a23f93",
+    "ops/deploy/.dockerignore.example": "0c55676e42f68c75ea691185a18e0b48cb3d54ae76259eb18f52a737a8a53c48",
+    "api/store.ts": "934ce7642f7ae7acaf35f8583e7f1e842d912dce17c4737a155d63cec5874dc6",
+    "api/schema.sql": "50976e1d172a50ad3a944a617c5b3b10c10be974ee62061a90a3972673bcbe44",
+    "api/server.ts": "f01c79170038e5fead3cb8675f0ddf3af88437cc3555bec9fe116d277da21e05",
+    "api/usage.ts": "c8db8cf19c8193e6d9e499559257eef2d92ba16a1c7db58b062dbbb78327dffe",
+    "api/seed.ts": "8484462f7084e737bc4bc09f004ed373224cc5ef5cf86b2bc9c2848a0997472e"
+  },
+  "repeat": {
+    "syntheticSessions": 1000,
+    "concurrency": 4,
+    "simulatedGifts": 30,
+    "http200": 2060,
+    "p50ms": 16.59,
+    "p95ms": 49,
+    "cgroupPeakBytes": 190095360
+  }
+}

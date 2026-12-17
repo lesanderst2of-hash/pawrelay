@@ -2,7 +2,7 @@
 
 Milo’s shelter needs another RM17.80 to cover his food for the week. One visitor can spare RM10. What should a friend give to finish the week, once both fees are counted?
 
-PawRelay turns that question into a shareable link. It also tackles a decision that comes before checkout. When more pets need help than a visitor will see, which ones should appear first? We use historical adoption delays to prioritize visibility. Visitors choose whom to support.
+PawRelay answers with a shareable link. Historical adoption delays help decide which pets appear first. Visitors choose whom to support.
 
 ## Try a new case
 
@@ -42,14 +42,14 @@ After usability testing, we would randomize new demo organizers to a plain proje
 
 ## Monthly scenarios per 1,000 active visitors
 
-We assume one gift per donor, no paid inference API, and the fee above. At 1% giving RM15, modeled net proceeds are RM135.50. At 3% giving RM20, RM600 gross yields RM552. At 5% giving RM25, the estimate is RM1,162.50. Suppose the operator pays US$5 for hosting at RM4.50 per dollar. The shelter would receive RM552 in the middle scenario, exceeding operator costs by RM529.50. Two retained RM20 gifts would cover that hosting cost in aggregate.
+We assume one gift per donor, no paid inference API, and the fee above. At 1% giving RM15, modeled net proceeds are RM135.50. At 3% giving RM20, RM600 gross yields RM552. At 5% giving RM25, the estimate is RM1,162.50. Suppose the operator pays US$5 for hosting at RM4.50 per dollar. The shelter would receive RM552 in the middle scenario, exceeding operator costs by RM529.50. Hosting costs RM0.75 per gift at 30 donors and RM2.25 at ten.
 
 With three full refunds and no recovery of their processing fees, the shelter would receive RM496.80 from 27 retained gifts. The operator would pay RM27.30, including RM4.80 in lost fees and RM22.50 for hosting. Shelter proceeds minus operating expenses would total RM469.50. This stress test is separate from the simulated ledger. The offline judge guide lets reviewers vary each assumption. Labor, currency charges and traffic overages are excluded. Neither a conversion rate nor a hosting bill has been observed.
 
 ## What we measured locally
 
-On an Apple Silicon Mac running Node 24, we opened 1,000 synthetic sessions in groups of four. Each loaded a demo and one pet. The script assigned 30 sessions a simulated RM10 checkout. All 2,060 local API requests succeeded, with a median of 10.1 ms and a 95th percentile of 48.6 ms. The database occupied 47.45 MiB after a checkpoint, including the seeded history for each session. The compact model is 32,430 bytes. In a separate warm Node benchmark, scoring eight profiles took 0.045 ms at the 95th percentile. This local workload excludes static assets, external networks, TLS and rendering. It cannot estimate donor demand or hosted performance. Reproduce with `node ops/bench.mjs` after building and compare with `ops/benchmark.json`.
+On an Apple Silicon Mac running Node 24, we opened 1,000 synthetic sessions in groups of four. Each loaded a demo and one pet. The script assigned 30 sessions a simulated RM10 checkout. All 2,060 local API requests succeeded, with a median of 10.1 ms and a 95th percentile of 48.6 ms. The database occupied 47.45 MiB after a checkpoint, including the seeded history for each session. The compact model is 32,430 bytes. In a separate warm Node benchmark, scoring eight profiles took 0.045 ms at the 95th percentile. A separate local Docker run through Caddy (one CPU, 256 MiB) completed all 2,060 synthetic requests at 111.99 ms p95. A repeat completed all requests at 49.00 ms p95. Peak memory including cache reached 186.3 MiB across the two runs. See `ops/deploy/docker-benchmark.json` and `ops/benchmark.json` for reproducible test settings. All tests exclude static assets, external networks, TLS and rendering. Neither measures demand or hosted performance.
 
 ## Reproduction and assistance
 
-The notebook reproduces model training, validation, ranking comparisons and export. The prototype uses fictional profiles and synthetic transactions. Generative AI assisted engineering, analysis, copy and visual design. Antigravity assisted implementation and independent review. The narrated demo uses local Kokoro speech synthesis and two scripted Chromium sessions with edited timing. The hero illustration is generated, while the example portraits have a separate source register. No individual competition record is included in the application.
+The notebook covers training, validation, ranking and export. Profiles and transactions are fictional. OpenAI Codex and Antigravity (Claude and Gemini) assisted development, source review, analysis, tests and writing. The edited demo uses local Kokoro narration and two scripted Chromium sessions. The hero illustration is AI-generated. Portrait credits are included. No individual competition record is included in the application.

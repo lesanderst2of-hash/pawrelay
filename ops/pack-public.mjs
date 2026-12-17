@@ -42,6 +42,7 @@ const tracked = execFileSync('git', ['ls-files', '-z'], { cwd: root, encoding: '
 
 // Internal coordination, private study notes and unsent drafts stay local.
 const excluded = new Set([
+  'review/phase17.md', 'review/rules.md',
   'submission/storyboard.mp4', 'review/dispatch.md', 'review/organizer-inquiry.en.md',
   'HANDOFF.md', 'PROGRESS.md', 'ISSUES.md', 'TASK_BOARD.md', 'PROJECT_CONTEXT.md',
   'design/usability.md', 'review/phase4.md', 'review/phase8.md', 'review/phase9.md',
@@ -143,12 +144,15 @@ try {
     'ml/pawrelay.ipynb',
     'ops/reproduce/prepare.py',
     'ops/reproduce/replay.py',
+    'ops/deploy/check-caddy.mjs', 'ops/deploy/check-docker.mjs', 'ops/deploy/docker-benchmark.json',
     'ops/deploy/rehearse.mjs',
     'ops/deploy/edge.Caddyfile',
     'design/participant-card.en.md',
   ]) {
     assert.ok(existsSync(join(unpacked, required)), `Archive missing required file: ${required}`)
   }
+  for(const rel of excluded)assert.ok(!existsSync(join(unpacked,rel)), 'Internal item in archive: '+rel)
+  execFileSync(process.execPath,['ops/deploy/check-docker.mjs','--offline'],{cwd:unpacked,stdio:'pipe'})
   assert.ok(!existsSync(join(unpacked, 'submission/storyboard.mp4')), 'Legacy storyboard.mp4 should be excluded')
   assert.ok(!existsSync(join(unpacked, 'node_modules')), 'node_modules must not be packaged')
   assert.ok(!existsSync(join(unpacked, '.data')), '.data must not be packaged')

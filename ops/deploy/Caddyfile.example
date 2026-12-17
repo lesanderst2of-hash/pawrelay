@@ -11,12 +11,20 @@ pawrelay.example.org {
 	}
 
 	header {
-		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		Strict-Transport-Security "max-age=31536000"
 		X-Frame-Options "DENY"
 		Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
 		-Server
 	}
 
 	# api/server.ts binds exclusively to 127.0.0.1:4317 and verifies Host + Origin against PAW_PUBLIC_ORIGIN.
+	@headHealth {
+		method HEAD
+		path /api/v1/health
+	}
+	reverse_proxy @headHealth 127.0.0.1:4317 {
+		method GET
+		rewrite /api/v1/health
+	}
 	reverse_proxy 127.0.0.1:4317
 }

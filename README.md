@@ -106,11 +106,11 @@ python3 ml/tests/verify_report.py
 ## 文件导航
 
 - [本轮验收记录](ops/验收记录.md) · [测试原始输出](ops/test-results.txt) · [素材来源](ops/素材来源.md)
-- [项目需求](requirements.md) · [接力记录](HANDOFF.md) · [优先级](TASK_BOARD.md) · [共用类型](contracts/v1.ts) · [本机升级与独立试用](ops/部署说明.md)
+- [项目需求](requirements.md) · [部署及容器验收](ops/deploy/README.md) · [共用类型](contracts/v1.ts) · [本机升级与独立试用](ops/部署说明.md)
 - [实验记录](EXPERIMENTS.md) · [复现说明](ml/README.md) · [已执行 Notebook](ml/pawrelay.ipynb) · [模型审查](review/ml-audit.md)
-- [比赛核查](review/rules.md) · [评审和改进](review/antigravity.md) · [真人试用方案](design/usability.md)
-- [英文稿](submission/writeup.md) · [封面](submission/cover.png) · [录制脚本](submission/storyboard.md) · [165 秒静音分镜预演](submission/storyboard.mp4) · [分享卡样张](submission/relay-card.png)
-- 用 pnpm boards 重建插图分镜至 local-run/frames，需先有模型报告、demo-trace.json、relay-card.png 和 narration.json。可用 PAW_CARD_OUT=local-run/test.png pnpm check:ui 将测试卡保存到现有目录。用 FFmpeg 将每帧图板展示 11 秒即可重制预演。公开用成片须录制真实网页操作。
+- [比赛规则](https://www.kaggle.com/competitions/petfinder-ai-fur-good/rules) · [评审和改进](review/antigravity.md) · [Docker 模拟实测](ops/deploy/docker-benchmark.json)
+- [英文稿](submission/writeup.md) · [封面](submission/cover.png) · [录制脚本](submission/storyboard.md) · [168 秒英文实录](submission/PawRelay.mp4) · [分享卡样张](submission/relay-card.png)
+- 用 pnpm boards 重建插图分镜至 local-run/frames，需先有模型报告、demo-trace.json、relay-card.png 和 narration.json。可用 PAW_CARD_OUT=local-run/test.png pnpm check:ui 将测试卡保存到现有目录。用 FFmpeg 将每帧图板展示 11 秒即可重制预演。正式候选片使用双会话网页录屏。
 - `web/src/` 包含页面、组件、模型适配和推荐逻辑。`api/` 包含本地 HTTP 服务、建表、种子和事务账本。`tests/` 使用 node:test。`ops/cost.ts` 的可选参数依次为月活、每月托管美元数和假设汇率。
 
 ## Reproducibility and deployment rehearsal
