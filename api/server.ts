@@ -32,9 +32,35 @@ async function parse(req: IncomingMessage) {
   }
 }
 
-export function serve(ledger: Ledger, publicBase = '', mode: 'demo' | 'trial' | 'load' = 'demo') {
+function privateLanOrigin(lanBase: string) {
+  let u: URL
+  try {
+    u = new URL(lanBase)
+  } catch {
+    throw Error('Expected HTTP RFC1918 LAN origin with no path')
+  }
+  const octets = u.hostname.split('.')
+  const isRfc1918 =
+    octets.length === 4 &&
+    octets.every((p) => /^\d{1,3}$/.test(p) && Number(p) <= 255) &&
+    (Number(octets[0]) === 10 ||
+      (Number(octets[0]) === 192 && Number(octets[1]) === 168) ||
+      (Number(octets[0]) === 172 && Number(octets[1]) >= 16 && Number(octets[1]) <= 31))
+  if (u.protocol !== 'http:' || u.origin !== lanBase || !isRfc1918)
+    throw Error('Expected HTTP RFC1918 LAN origin with no path')
+  return u
+}
+
+export function serve(
+  ledger: Ledger,
+  publicBase = '',
+  mode: 'demo' | 'trial' | 'load' = 'demo',
+  lanBase = '',
+) {
+  if (publicBase && lanBase) throw Error('Use either PAW_PUBLIC_ORIGIN or PAW_LAN_ORIGIN, not both')
   if (publicBase && (!publicBase.startsWith('https://') || new URL(publicBase).origin !== publicBase))
     throw Error('Expected HTTPS origin with no path')
+  if (lanBase) privateLanOrigin(lanBase)
   const usage = usageLogger(ledger, mode)
   const buckets = new Map<string, { until: number; hits: number }>()
   const server = createServer(async (req, res) => {
@@ -54,9 +80,10 @@ export function serve(ledger: Ledger, publicBase = '', mode: 'demo' | 'trial' | 
     try {
       const host = req.headers.host || ''
       const external = !!publicBase && 'https://' + host === publicBase
-      if (!external && !/^(127\.0\.0\.1|localhost)(:\d+)?$/.test(host))
+      const lan = !!lanBase && 'http://' + host === lanBase
+      if (!external && !lan && !/^(127\.0\.0\.1|localhost)(:\d+)?$/.test(host))
         throw new Failure(403, 'HOST', 'Local access only.')
-      const origin = external ? publicBase : 'http://' + host
+      const origin = external ? publicBase : lan ? lanBase : 'http://' + host
       const track = usage.start(res)
       const url = new URL(req.url || '/', origin)
       const method = req.method || 'GET'
@@ -136,13 +163,21 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   mkdirSync(data, { recursive: true, mode: 0o700 })
   const port = Number(process.env.PORT || 4317)
   const mode = process.env.PAW_USAGE
+  const lanOrigin = process.env.PAW_LAN_ORIGIN || ''
+  if (lanOrigin && (Number(privateLanOrigin(lanOrigin).port) || 80) !== port)
+    throw Error('PAW_LAN_ORIGIN port must match PORT')
   const server = serve(
     new Ledger(resolve(data, 'pawrelay.sqlite')),
     process.env.PAW_PUBLIC_ORIGIN || '',
     mode === 'load' || mode === 'trial' ? mode : 'demo',
+    lanOrigin,
   )
-  server.listen(port, '127.0.0.1', () =>
-    console.log('PawRelay   http://127.0.0.1:' + port + '  •  Demo only'),
+  server.listen(port, lanOrigin ? '0.0.0.0' : '127.0.0.1', () =>
+    console.log(
+      'PawRelay   ' +
+        (lanOrigin || 'http://127.0.0.1:' + port) +
+        (lanOrigin ? '  •  LAN trial (Demo only)' : '  •  Demo only'),
+    ),
   )
   for (const signal of ['SIGINT', 'SIGTERM'] as const) process.once(signal, () => server.close())
 }

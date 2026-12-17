@@ -163,3 +163,36 @@
   - `ISSUES.md`
   - `TASK_BOARD.md`
   - `HANDOFF.md`
+
+## 第八阶段 · 受控局域网真机调试开关与试用库零 PII 汇总检查点（2026-12-17 · Antigravity）
+
+- **当前阶段：** 第八阶段已完成（基线 `97ff810`）；至此本地演示、同 Wi-Fi 真机直连开关、非 HTTPS 局域网兼容性修复、双会话试用套件（主持人脚本 + 受试者单页英文卡 + 零 PII 数据库对账脚本）、开源许可证、Kaggle 路径兜底、VPS/容器部署模板与干净公开归档自检已全部闭环。剩余步骤全部为需要物理手机、真人受试者或参赛者本人线上账号执行的操作。
+- **已完成：**
+  1. **受控 RFC 1918 局域网真机开关（`api/server.ts`）：** 新增可选 `PAW_LAN_ORIGIN` 参数（未设置时仍固定绑定 `127.0.0.1` 并拒绝非回环 `Host`；设置时严格校验 `http://` + RFC 1918 私网 IPv4 且端口匹配 `PORT`，拒绝公网 IP、`0.0.0.0`、域名或与 `PAW_PUBLIC_ORIGIN` 混用，HTTP 局域网下省去 `Secure` Cookie 属性以便 iOS/Android 持久化会话）。
+  2. **修复局域网非安全上下文首屏崩溃隐患（`web/src/api.ts`）：** 实测 Chromium 与 WebKit 在 `http://192.168.x.x`（`isSecureContext=false`）下 `crypto.randomUUID` 为 `undefined`；已补 `crypto.getRandomValues` 144-bit 十六进制兜底，重新编译 `dist/` 并通过实网段双引擎浏览器测试。
+  3. **试用库零 PII 离线汇总（`ops/trial-summary.ts` / `pnpm trial:summary`）：** 只读汇总 `local-run/trial/pawrelay.sqlite` 各独立空间的匿名接力漏斗（编号 `R01`、`R02`…）与 `trial` 日用量，零输出访客令牌、`demoId`、`orderId` 或 `shareCode`。
+  4. **新增单测、双引擎回归与运行文档：** `tests/ledger.test.ts` 扩至 `38/38`；`ops/ui/browser.spec.mjs` 扩至 `24/24`（Chromium 12/12、WebKit 12/12，实跑真实局域网 IP 非安全上下文双会话接力）；更新 `ops/部署说明.md`、`package.json` 并新增 `review/phase8.md`；`pack-public.mjs` 沙盒零依赖自检与 `verify_report.py`（`0` 失败 `3` 警告）全部通过。
+- **待做（均需实体手机、真人受试者或参赛者本人线上执行）：**
+  1. **实体手机真机四项实测（UX1 / A07 · `待验`）：** 按 `review/phase8.md` 第 3 节命令启动同 Wi-Fi `PAW_LAN_ORIGIN` 服务（测原生 `navigator.share` 时另走 Android `adb reverse` 或上线 HTTPS），在真机核验动态视口与软键盘、原生分享面板、相册权限拒绝回退及移动读屏，完成后回填 `review/phase4.md`。
+  2. **真人无提示双会话试用（VAL1 / A09 · `0 / 5` 未开展）：** 使用 `design/participant-card.en.md` 组织 5–8 名独立成年人测试，用 `pnpm trial:summary` 对账并回填 `design/usability.md` 表 A；若首批 `< 4/5` 通过，针对最高频 `S0` 失败点迭代修复并开启新批次。
+  3. **合规确认、受控部署、14 天用量与正式提交（LEG1 / A08 / DOC1 / PUB1 · `未授权`）：** 参赛者确认个人资格与外部 AI 助手规则边界（可参考 `review/organizer-inquiry.en.md`）后，部署在线 HTTPS 实例采集 14 天 `trial` 用量、在 Kaggle 干净内核实跑 `ml/pawrelay.ipynb`、上传视频与公开 GitHub 仓库，回填 `submission/writeup.md` 公开链接并保存提交回执。
+- **只许改的文件范围（下一段接力建议）：**
+  - **回填真机或真人试用实测记录：** `design/usability.md`、`review/phase4.md`、`review/phase8.md`、`PROGRESS.md`、`ISSUES.md`、`TASK_BOARD.md`、`HANDOFF.md`。
+  - **修复真机/试用发现的界面摩擦或回填正式上线链接：** 由主控或参赛者根据实测结论显式指定 `web/src/*` 或 `submission/writeup.md`、`README.md`、`LICENSE` 及四份共享记录。
+- **完成标准（下一段接续）：**
+  - 改动后 `pnpm build`、`pnpm test`（≥ 38 项）、`pnpm check:ui`、`pnpm check:release`、`pnpm pack:public`、`pnpm test:browser`（≥ 24 项）及 `python3 ml/tests/verify_report.py` 全部零失败；实测与模拟数据持续严格分列且零 PII。
+- **禁止事项：**
+  - 禁止并行写同一文件、向外部上传私有代码或受限比赛数据、修改冻结模型参数（`ml/export/*`）或重开留出集调参、以自动化脚本或自测冒充真人试用、发起真实收付款、未经参赛者明确授权擅自联网部署/发布或提交。
+- **本段改动清单：**
+  - `api/server.ts`
+  - `web/src/api.ts`
+  - `tests/ledger.test.ts`
+  - `ops/ui/browser.spec.mjs`
+  - `ops/trial-summary.ts`
+  - `ops/部署说明.md`
+  - `package.json`
+  - `review/phase8.md`
+  - `PROGRESS.md`
+  - `ISSUES.md`
+  - `TASK_BOARD.md`
+  - `HANDOFF.md`

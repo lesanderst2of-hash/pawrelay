@@ -18,6 +18,7 @@
     "trace": "node ops/demo-trace.ts",
     "cost": "node ops/cost.ts",
     "usage": "node ops/usage.ts",
+    "trial:summary": "node ops/trial-summary.ts",
     "check:release": "node ops/release-check.mjs",
     "pack:public": "node ops/pack-public.mjs"
   },

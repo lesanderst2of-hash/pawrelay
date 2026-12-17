@@ -2,6 +2,7 @@ import { test, type TestContext } from 'node:test'
 import { strict as assert } from 'node:assert'
 import { once } from 'node:events'
 import { mkdtempSync, rmSync } from 'node:fs'
+import { request as httpRequest } from 'node:http'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { Ledger, token } from '../api/store.ts'
@@ -459,4 +460,107 @@ test('Reservation throttle · across links, retries, isolation and recovery', as
   await hold(c)
   advance()
   await hold(b)
+})
+
+test('Server · opt-in RFC1918 LAN origin rejects public IPs, wrong Host/Origin, and omits Secure on HTTP', async (t) => {
+  for (const bad of [
+    'http://8.8.8.8:4321',
+    'http://0.0.0.0:4321',
+    'http://pawrelay.example.org:4321',
+    'https://192.168.1.25:4321',
+    'http://192.168.1.25:4321/demo',
+    'http://172.32.0.1:4321',
+  ]) {
+    const l = new Ledger(':memory:')
+    t.after(() => l.db.close())
+    assert.throws(() => serve(l, '', 'trial', bad))
+  }
+  const both = new Ledger(':memory:')
+  t.after(() => both.db.close())
+  assert.throws(() => serve(both, 'https://pawrelay.example.org', 'trial', 'http://192.168.1.25:4321'))
+
+  const callRaw = (port: number, method: string, path: string, headers: Record<string, string>, body?: object) =>
+    new Promise<{ status: number; headers: Record<string, any>; json: any }>((resolvePromise, reject) => {
+      const payload = body === undefined ? undefined : JSON.stringify(body)
+      const req = httpRequest(
+        {
+          host: '127.0.0.1',
+          port,
+          method,
+          path,
+          headers: payload
+            ? { 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(payload), ...headers }
+            : headers,
+        },
+        (res) => {
+          const chunks: Buffer[] = []
+          res.on('data', (c) => chunks.push(c))
+          res.on('end', () =>
+            resolvePromise({
+              status: res.statusCode ?? 0,
+              headers: res.headers,
+              json: JSON.parse(Buffer.concat(chunks).toString('utf8')),
+            }),
+          )
+        },
+      )
+      req.on('error', reject)
+      if (payload) req.write(payload)
+      req.end()
+    })
+
+  // Default server without lanBase continues to block LAN Host headers
+  const defaultSrv = serve(new Ledger(':memory:'))
+  defaultSrv.listen(0, '127.0.0.1')
+  await once(defaultSrv, 'listening')
+  t.after(() => defaultSrv.close())
+  const defaultPort = (defaultSrv.address() as { port: number }).port
+  const blockedDefault = await callRaw(defaultPort, 'GET', '/api/v1/health', { Host: '192.168.1.25:' + defaultPort })
+  assert.equal(blockedDefault.status, 403)
+  assert.equal(blockedDefault.json.error.code, 'HOST')
+
+  // Opt-in LAN server allows only its exact RFC1918 origin + local loopback
+  const lanOrigin = 'http://192.168.1.25:4321'
+  const lanSrv = serve(new Ledger(':memory:'), '', 'trial', lanOrigin)
+  lanSrv.listen(0, '127.0.0.1')
+  await once(lanSrv, 'listening')
+  t.after(() => lanSrv.close())
+  const lanPort = (lanSrv.address() as { port: number }).port
+
+  const wrongHost = await callRaw(lanPort, 'GET', '/api/v1/health', { Host: '192.168.1.99:4321' })
+  assert.equal(wrongHost.status, 403)
+  assert.equal(wrongHost.json.error.code, 'HOST')
+
+  const wrongOrigin = await callRaw(
+    lanPort,
+    'POST',
+    '/api/v1/demos',
+    { Host: '192.168.1.25:4321', Origin: 'http://192.168.1.99:4321', 'Idempotency-Key': 'lan-bad-origin' },
+    {},
+  )
+  assert.equal(wrongOrigin.status, 403)
+  assert.equal(wrongOrigin.json.error.code, 'ORIGIN')
+
+  const okDemo = await callRaw(
+    lanPort,
+    'POST',
+    '/api/v1/demos',
+    { Host: '192.168.1.25:4321', Origin: lanOrigin, 'Idempotency-Key': 'lan-ok-demo' },
+    {},
+  )
+  assert.equal(okDemo.status, 200)
+  const setCookie = String(okDemo.headers['set-cookie']?.[0] || '')
+  assert.ok(setCookie.includes('HttpOnly') && setCookie.includes('SameSite=Strict'))
+  assert.ok(!setCookie.includes('Secure'), 'Plain HTTP LAN session must omit Secure flag so phones persist cookie')
+
+  const cookie = setCookie.split(';')[0]
+  const relay = await callRaw(
+    lanPort,
+    'POST',
+    '/api/v1/projects/milo/relays',
+    { Host: '192.168.1.25:4321', Origin: lanOrigin, Cookie: cookie, 'Idempotency-Key': 'lan-relay' },
+    {},
+  )
+  assert.equal(relay.status, 200)
+  assert.ok(relay.json.url.startsWith(lanOrigin + '/r/'))
 })

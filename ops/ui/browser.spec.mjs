@@ -2,6 +2,8 @@
 import { test, expect } from '@playwright/test'
 import { once } from 'node:events'
 import { readFileSync } from 'node:fs'
+import { createServer as createNetServer } from 'node:net'
+import { networkInterfaces } from 'node:os'
 import { serve } from '../../api/server.ts'
 import { Ledger } from '../../api/store.ts'
 let srv, base
@@ -325,5 +327,83 @@ test('cross-engine relay and care note', async ({ page: a, browserName, playwrig
     await show(b, 'Payment refunded')
   } finally {
     await second.close()
+  }
+})
+
+// Verify real HTTP LAN non-secure context (where crypto.randomUUID and navigator.clipboard may be unavailable).
+test('LAN HTTP non-secure context two-device relay', async ({ browser }) => {
+  const lanIp = Object.values(networkInterfaces())
+    .flat()
+    .find(
+      (n) =>
+        n &&
+        n.family === 'IPv4' &&
+        !n.internal &&
+        /^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(n.address),
+    )?.address
+  let lanSrv, targetBase
+  if (lanIp) {
+    const probe = createNetServer()
+    probe.listen(0, lanIp)
+    await once(probe, 'listening')
+    const port = probe.address().port
+    probe.close()
+    await once(probe, 'close')
+    targetBase = `http://${lanIp}:${port}`
+    lanSrv = serve(new Ledger(':memory:'), '', 'trial', targetBase)
+    lanSrv.listen(port, lanIp)
+    await once(lanSrv, 'listening')
+  } else {
+    targetBase = base
+  }
+  const ctxA = await browser.newContext({ viewport: { width: 1280, height: 800 } })
+  const ctxB = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    isMobile: true,
+    hasTouch: true,
+  })
+  if (!lanIp) {
+    for (const ctx of [ctxA, ctxB]) {
+      await ctx.addInitScript(() => {
+        Object.defineProperty(Crypto.prototype, 'randomUUID', { value: undefined, configurable: true })
+      })
+    }
+  }
+  try {
+    const errors = []
+    const a = await ctxA.newPage()
+    const b = await ctxB.newPage()
+    for (const p of [a, b]) p.on('pageerror', (e) => errors.push(e.message))
+    await a.goto(targetBase + '/p/milo')
+    if (lanIp) {
+      expect(await a.evaluate(() => [window.isSecureContext, typeof crypto.randomUUID])).toEqual([
+        false,
+        'undefined',
+      ])
+    } else {
+      expect(await a.evaluate(() => typeof crypto.randomUUID)).toBe('undefined')
+    }
+    await show(a, 'RM52.20 net raised')
+    await button(a, 'Continue with RM10.00').click()
+    await button(a, 'Simulate payment').click()
+    await show(a, 'RM60.90 net raised')
+    await button(a, 'Pass the relay').click()
+    const url = await a.getByLabel('Relay link').inputValue()
+    expect(new URL(url).origin).toBe(targetBase)
+    await button(a, 'Copy link').click()
+
+    await b.goto(url)
+    await show(b, 'RM9.10 still needed')
+    await button(b, 'Continue with RM10.41').tap()
+    await button(b, 'Simulate payment').tap()
+    await show(b, 'Fully funded')
+    expect(errors).toEqual([])
+  } finally {
+    await ctxA.close()
+    await ctxB.close()
+    if (lanSrv) {
+      lanSrv.closeAllConnections()
+      lanSrv.close()
+    }
   }
 })

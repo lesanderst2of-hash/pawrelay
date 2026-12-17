@@ -10,7 +10,11 @@ import type {
   PetInput,
   Update,
 } from '../../contracts/v1.ts'
-export const key = () => crypto.randomUUID()
+export const key = () => {
+  if (typeof crypto.randomUUID === 'function') return crypto.randomUUID()
+  const b = crypto.getRandomValues(new Uint8Array(18))
+  return Array.from(b, (n) => n.toString(16).padStart(2, '0')).join('')
+}
 export const preview = () =>
   location.pathname.startsWith('/r/') && new URLSearchParams(location.search).get('preview') === 'friend'
 export class HttpError extends Error {
