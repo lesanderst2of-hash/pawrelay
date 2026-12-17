@@ -42,9 +42,10 @@ export function summarize(rows) {
   const unfamiliar = rows.filter(r=>r.unfamiliar).length
   const complete = rows.length===5 && !counts('pending')
   const stages = reasons.map((_,i)=>rows.filter(r=>r.steps?.[i]==='pass').length)
+  const t5 = Object.fromEntries(['yes','no','miss'].map(k=>[k,rows.filter(r=>r.t5===k).length]))
   const blockers = {}
   for (const r of rows) if (r.code) blockers[r.code] = (blockers[r.code] || 0) + 1
-  return { slots:rows.length, success, unfamiliar, stages, blockers,
+  return { slots:rows.length, success, unfamiliar, stages, blockers, t5,
     withdrawn:counts('withdrawn'), technical:counts('technical'), conflicts:counts('review'),
     result:!complete ? '未完成' : counts('review') || counts('withdrawn') || counts('technical') || unfamiliar<2 ?
       '需复核' : success>=4 ? '达到内部目标' : '未达标' }

@@ -259,7 +259,7 @@ export function Detail({
   const options = [
     { id: '5', label: 'RM5', value: 500 },
     { id: '10', label: 'RM10', value: 1000 },
-    { id: 'rest', label: 'Cover the rest', value: p.fillGrossSen },
+    { id: 'rest', label: p.reservedNetSen ? 'Cover available amount' : 'Cover the rest', value: p.fillGrossSen },
   ] as const
   const allowed = (v: number | null) => v !== null && net(v) <= p.availableNetSen
   const initial = share && p.fillGrossSen != null && p.fillGrossSen <= 1100 ? 'rest' : '10'
@@ -268,6 +268,12 @@ export function Detail({
   const active = order?.status === 'pending'
   const closed = p.status === 'funded'
   const noRoom = !p.availableNetSen
+  const afterGift = gross === null ? 0 : p.availableNetSen - net(gross)
+  const quoteHint = afterGift > 0
+    ? rm(afterGift) + ' would still be available to cover.'
+    : p.reservedNetSen
+      ? rm(p.reservedNetSen) + ' would still be pending in another checkout.'
+      : 'This would complete the weekly food budget.'
   function scrollToReceipt() {
     requestAnimationFrame(() => {
       target.current?.focus({ preventScroll: true })
@@ -327,7 +333,7 @@ export function Detail({
   return (
     <>
       <div className="line">
-        {share ? <strong>Continue this relay</strong> : <Back />}
+        {share ? <strong>{noRoom ? 'Relay update' : 'Continue this relay'}</strong> : <Back />}
         {preview() && <span className="badge">Friend preview · Separate session</span>}
       </div>
       <section className="detail">
@@ -356,7 +362,7 @@ export function Detail({
           </details>
           <div className="goal">
             <div className="line">
-              <strong>{closed ? 'Fully funded' : rm(p.remainingNetSen) + ' still needed'}</strong>
+              <strong role="status">{closed ? 'Fully funded' : rm(p.remainingNetSen) + ' still needed'}</strong>
               <button className="text" onClick={reload} aria-label="Refresh balance">
                 <RefreshCw size={15} />
               </button>
@@ -389,9 +395,13 @@ export function Detail({
                     <Breakdown gross={order.grossSen} />
                     <button disabled={busy} className="button primary block" onClick={shareLink}>
                       <Share2 />
-                      {closed ? 'Share an update' : 'Pass the relay'}
+                      {noRoom ? 'Share an update' : 'Pass the relay'}
                     </button>
-                    <p className="muted">Send the link with a free two-pet card. A photo is optional.</p>
+                    <p className="muted" role="status">
+                      {closed ? 'Food budget complete. Share the update with your friends.'
+                        : noRoom ? 'The remaining ' + rm(p.remainingNetSen) + ' is reserved, pending confirmation.'
+                          : 'Send the link with a free two-pet card. A photo is optional.'}
+                    </p>
                     {!share && (
                       <details className="creator-tools">
                         <summary>Test payment tools</summary>
@@ -472,6 +482,7 @@ export function Detail({
                 {gross !== null && (
                   <>
                     <Breakdown gross={gross} />
+                    <p className="quote-hint" role="status">{quoteHint}</p>
                     {changed ? (
                       <>
                         <p role="status">
@@ -550,15 +561,16 @@ export function Detail({
       </section>
       {relay && (
         <Modal
-          title="Pass the relay"
+          title={noRoom ? 'Share an update' : 'Pass the relay'}
           close={() => {
             pass('')
             requestAnimationFrame(() => shareTrigger.current?.focus())
           }}
         >
           <p>
-            Share {p.name}’s food budget. Anyone with this link can follow updates and help cover the
-            rest.
+            {closed ? p.name + '’s weekly food budget is fully funded. Send this link to share the latest update.'
+              : noRoom ? 'The remaining amount is reserved. Follow this link for the latest balance.'
+                : 'Share ' + p.name + '’s food budget. Friends can follow updates and help cover the available amount.'}
           </p>
           <input ref={linkField} aria-label="Relay link" readOnly value={relay} onFocus={(e) => e.target.select()} />
           <div className="actions">

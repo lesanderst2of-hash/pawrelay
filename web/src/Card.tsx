@@ -70,7 +70,7 @@ async function draw(canvas: HTMLCanvasElement, p: Project, src: string, stillCur
   c.font = '600 20px DM, sans-serif'
   c.fillText('ONE WEEK OF FOOD', 400, 126)
   portrait(c, host, 233, p.name, paw)
-  portrait(c, guest, 567, guest ? 'My companion' : 'Your turn', paw)
+  portrait(c, guest, 567, guest ? 'My companion' : p.availableNetSen ? 'Your turn' : 'Thank you', paw)
   circle(c, 400, 332, 51, '#fffdf5')
   c.fillStyle = '#c94d2c'
   c.beginPath()
@@ -80,7 +80,7 @@ async function draw(canvas: HTMLCanvasElement, p: Project, src: string, stillCur
   c.fill()
   c.fillStyle = green
   c.font = '600 58px Fraunces, Georgia'
-  c.fillText(p.status === 'funded' ? 'See how it went.' : 'Help fill the bowl.', 400, 624, 718)
+  c.fillText(p.availableNetSen ? 'Help fill the bowl.' : 'See how it went.', 400, 624, 718)
   c.font = '500 26px DM, sans-serif'
   c.fillText('Open the relay link for the latest update.', 400, 686, 732)
   c.fillStyle = green
@@ -98,9 +98,13 @@ export function RelayCard({ p, url }: { p: Project; url: string }) {
   const [notice, notify] = useState('')
   const [sharing, setSharing] = useState(false)
   const native = typeof navigator.share === 'function'
+  const accepting = p.availableNetSen > 0
+  const invitation = p.status === 'funded'
+    ? p.name + '’s weekly food budget is fully funded.'
+    : accepting ? 'Join ' + p.name + '’s food relay.' : 'Check the latest balance for ' + p.name + '’s food relay.'
   const post = {
     title: 'PawRelay',
-    text: 'Join ' + p.name + '’s food relay. Demo only — no real money moves.',
+    text: invitation + ' Demo only — no real money moves.',
     url,
   }
   useLayoutEffect(() => {
@@ -136,7 +140,7 @@ export function RelayCard({ p, url }: { p: Project; url: string }) {
     return () => {
       live = false
     }
-  }, [p.id, p.status, p.pet.species, p.name, src, native, url])
+  }, [p.id, p.status, accepting, p.pet.species, p.name, src, native, url])
   useEffect(
     () => () => {
       if (src) URL.revokeObjectURL(src)
@@ -183,7 +187,7 @@ export function RelayCard({ p, url }: { p: Project; url: string }) {
       <summary>Make a free relay card</summary>
       <p>
         Pair {p.name} with your pet or keep the paw print. The photo is added on this device.
-        Sharing the card includes your photo. Send the link so friends can join.
+        Sharing the card includes your photo. Send the link for the latest balance.
       </p>
       <canvas ref={canvas} width={800} height={800} aria-label={'A food relay for ' + p.name} />
       <div className="actions">

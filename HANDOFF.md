@@ -235,3 +235,15 @@
 - 复跑用 Node 24，项目根目录按顺序执行 pnpm build、pnpm test、pnpm check:ui、pnpm test:browser、node ops/field/check.mjs、pnpm check:release、pnpm pack:public。浏览器目录 PLAYWRIGHT_BROWSERS_PATH 指向 ../../work/v3/browsers 的绝对路径。另跑 python3 ml/tests/verify_report.py 和带 pandas 的 Python 执行 ml/tests/discovery.py。基准用 node ops/bench.mjs，禁止覆盖既有观测。保留日志在 local-run/phase11。复跑时关闭测试台，首批进行中不要重新构建。
 - 下一段先核对七份共享记录和 git log/status/diff。只许更新 review/phase4.md、design/usability.md 与四份接力记录中的匿名汇总。若实测发现问题由主控先划定修复范围并保留旧批次。手机四项分别记实，HTTP 原生分享最多为环境受限，实际接收端需另经授权在安全连接上验证。首批为 5 位独立成年人，至少 2 位平时不接触救助或众筹，至少 4 位无提示完成 T1–T4 且账本匹配，T5 仅诊断。有撤回、技术中断、冲突或背景不足则复核，不补位、不混合版本。
 - 仍待本人安排真人、核实资格与外部助手条款。Kaggle 干净运行、授权 HTTPS 部署及 14 天观测、视频和仓库公开与正式提交未执行。禁止多个智能体同改文件、解冻模型、发送邀请、写入虚构实测、外传私有记录、真实收付款、付费或擅自发布提交。收尾必须更新本文件并提交 [gpt] 检查点。
+
+## 第十二阶段 · 现场反馈与接力状态一致性
+从 0a40257 接续，七份共享记录和上次 Git diff 已核对。本人反馈已验证，现场目录未见结果文件，不据此认定参与者人数、通过率或设备能力。发现手机到时直接清空表单、已满项目仍邀请补齐、他人预留易误解为已付款。主控划定修复范围为 ops/field/、web/src/Detail.tsx、web/src/Card.tsx、web/src/style.css、ops/ui/browser.spec.mjs、design/usability.md、review/phase4.md、四份接力记录。只用回环、隔离临时目录及合成场景。保留原构建，若出现进行中的真人批次，停止替换构建。禁止访问真实支付、联网发布、提交、修改冻结模型、发出真实分享或代填现场数据。
+
+### 第十二阶段检查点 · 已安排真人试用，等待确认记录
+
+- 本机版本以 0a40257 为基线，已核对七份记录、Git 历史与差异。参赛者反馈已安排真人，核对时 local-run/field 无已保存结果。不能由此推断是否已有人完成，更不可填报通过率。原 dist 保留于 local-run/phase12/dist-before，本轮应用指纹 bcad423176b8a952。若首批在其他版本已开始，保留该版本，禁止混用或补位。
+- 通过反重力 MCP 分两路执行。claude-opus-5-5-high 只读审查超时、重启和重复请求，conversation_id 为 05c6ca53-0451-4038-8f07-8bdddc5fab44。gemini-4-neon-high 在隔离目录实现唯一文件 draft.mjs，conversation_id 为 1f5bc1a7-ccbc-4b32-9fbe-5f251dee9357。已核对临时目录、实际源码和引入差异，cmp 一致并独立测试。主控负责现场恢复、接力页面及回归。未向外援提供私有源码、试用数据或凭证。
+- 变更清单为 web/src/Detail.tsx、Card.tsx、style.css，ops/ui/browser.spec.mjs，ops/field 下 draft.mjs、host.mjs、panel.js、study.mjs、check.mjs，另有 design/usability.md、review/phase4.md、HANDOFF.md、PROGRESS.md、ISSUES.md、TASK_BOARD.md。没有改动模型、应用 API、合同、受试者任务卡或试用结果。
+- 筹满与预留在分享消息、卡片、入口和报价上区分。新增 4 项复现由红转绿。主持台可恢复同构建手机草稿，超时关网，重启不启动局域网。真人评分仅在原进程同标签页刷新时恢复。任何草稿均不自动确认。现场结果只看 device.json 和 first-five.json 已确认内容，禁止把 device-draft.json、截图、未决席位或演练计入。匿名汇总区分单步观察、首次受阻、T5 和完整核验。
+- 本段验收为构建、Node 42/42、DOM 5 组、双引擎 34/34、现场沙盒、寻路验证、发布门禁和独立包复跑通过。模型 0 失败 3 项既有警告。复跑命令同第十一阶段，日志 local-run/phase12。测试台沙盒使用临时回环端口。双击 开始现场测试.command 后点「真人试用」，T5 后先锁定再评分，见「本场已保存」后再换人。日常演示 ./启动PawRelay.command。不要在试用期间重建 dist、改任务卡、换数据库或替换启动中的进程。
+- 下段先核对七份记录、git status/log/diff 和批次状态。只许对 design/usability.md、review/phase4.md、四份接力记录填匿名汇总。出现本机问题先定修复范围并隔离构建。首批 5 人中至少 2 位平时不接触救助或众筹，T1–T4 至少 4 位无提示且账本一致，T5 单列。中断、撤回及冲突按规则复核。原生分享真实接收、资格和外部助手条款、Kaggle 干净内核、受控 HTTPS 及 14 天观测仍待条件。禁止擅自邀请、公开、付费、实收、提交、解冻模型、传递私有资料或伪造人为证据。结束更新交接并做 [gpt] 本地提交。

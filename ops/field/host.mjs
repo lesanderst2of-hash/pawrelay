@@ -2,11 +2,12 @@
 import { createServer } from 'node:http'
 import { once } from 'node:events'
 import { execFileSync } from 'node:child_process'
-import { readFileSync, mkdirSync, existsSync } from 'node:fs'
+import { readFileSync, mkdirSync, existsSync, rmSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { bindAddress, serve } from '../../api/server.ts'
 import { Ledger, token } from '../../api/store.ts'
+import { cleanDraft } from './draft.mjs'
 import { batch, fingerprint, evidence, save } from './study.mjs'
 
 const here=dirname(fileURLToPath(import.meta.url)), root=resolve(here,'../..')
@@ -57,10 +58,24 @@ export async function startPanel({dir=join(root,'local-run','field'),port=4320,s
     if(Object.values(records).some(d=>d.source!==source)) throw Error('设备记录来源不匹配，请核对现场目录。')
     return records
   }
+  const draftFile=join(dir,'device-draft.json')
+  function readDraft(){
+    if(!existsSync(draftFile)) return
+    const draft=JSON.parse(readFileSync(draftFile,'utf8'))
+    if(draft.source!==source || draft.build!==build) return
+    // A successful commit takes precedence after an interrupt during draft cleanup.
+    if(devices()[draft.platform]?.observation===draft.observation) return
+    return {...cleanDraft(draft),observation:draft.observation,version:draft.version}
+  }
+  function resume(draft){
+    return {kind:'device',offline:true,id:token(),draft}
+  }
   devices()
+  const recovered=readDraft()
+  if(recovered && !study.status().pending) run=resume(recovered)
   const taskState=()=>({build, sandbox, prompts, batch:study.status(),
     device:devices(),
-    run:run && {id:run.id,kind:run.kind,started:run.start,base:run.base,qr:run.qr,stats:run.stats,seconds:run.seconds}})
+    run:run && {id:run.id,kind:run.kind,offline:run.offline,draft:run.draft,started:run.start,base:run.base,qr:run.qr,stats:run.stats,seconds:run.seconds}})
   async function stop() {
     const r=run
     if(!r) return
@@ -68,6 +83,14 @@ export async function startPanel({dir=join(root,'local-run','field'),port=4320,s
     clearTimeout(r.timer)
     await closeServer(r.srv)
     await r.browser?.close().catch(()=>{})
+  }
+  async function expire(r){
+    if(!r || r!==run || r.kind!=='device' || r.offline) return
+    clearTimeout(r.timer)
+    r.offline=true
+    delete r.base
+    delete r.qr
+    await closeServer(r.srv)
   }
   async function begin(kind,body) {
     if(run || !['device','practice','study'].includes(kind)) throw Error('已有测试在运行。')
@@ -81,17 +104,18 @@ export async function startPanel({dir=join(root,'local-run','field'),port=4320,s
     const ledger=new Ledger(':memory:')
     const srv=serve(ledger,'',kind==='study'?'trial':'demo',mobile&&!sandbox?host:'')
     try {
-      srv.listen(4321,ip)
+      srv.listen(sandbox?0:4321,ip)
       await once(srv,'listening')
     } catch {
       ledger.db.close()
       throw Error('4321 端口不可用。请先关闭旧的试用服务。')
     }
-    const r=run={id:token(),kind,ledger,srv,base:host+'/',start:Date.now()}
+    const r=run={id:token(),kind,ledger,srv,base:'http://'+ip+':'+srv.address().port+'/',start:Date.now()}
     try {
       if(mobile){
         r.qr=qr(r.base)
-        r.timer=setTimeout(()=>void stop(),20*60*1000)
+        r.draft={observation:token(),version:0,platform:'',checks:Array(4).fill('unknown')}
+        r.timer=setTimeout(()=>void expire(r),20*60*1000)
         return
       }
       // Only open blank isolated contexts. Never click, type or navigate a participant's relay.
@@ -119,7 +143,7 @@ export async function startPanel({dir=join(root,'local-run','field'),port=4320,s
     if((run?.id||'')!==(id||'')) throw Error('场次已变，请刷新测试台。')
     if(action==='begin') return begin(body.kind,body)
     if(action==='folder' && !sandbox) return open(dir)
-    if(run && ['freeze','finish','deviceResult'].includes(action) && fingerprint(root)!==build)
+    if(run && ['freeze','finish','deviceDraft','deviceResult'].includes(action) && fingerprint(root)!==build)
       throw Error('构建已变。请记录技术中断或停止测试，退出后重新启动。')
     if(action==='freeze' && run && run.kind!=='device' && !run.stats){
       run.stats=evidence(run.ledger)
@@ -130,14 +154,30 @@ export async function startPanel({dir=join(root,'local-run','field'),port=4320,s
       study.finish(body,run.stats,run.seconds)
       return stop()
     }
-    if(action==='deviceResult' && run?.kind==='device'){
-      if(!Array.isArray(body.checks)||body.checks.length!==4||!body.checks.every(x=>['pass','fail','blocked','unknown'].includes(x))||
-        body.checks[1]==='pass'||!['ios','android'].includes(body.platform)||body.confirmed!==true)
-        throw Error('请核对手机类型和实测选项。HTTP 下不能确认原生分享通过。')
+    if(run?.kind==='device' && ['deviceDraft','deviceResult','end'].includes(action)){
+      const {observation,version}=run.draft
+      if(body.version!==version) throw Error('另一个窗口已更新草稿，请刷新核对。')
+      if(action==='end'){
+        await stop()
+        rmSync(draftFile,{force:true})
+        return
+      }
+      const {platform,checks}=cleanDraft(body)
+      if(action==='deviceDraft'){
+        const draft={platform,checks,observation,version:version+1}
+        save(draftFile,{...draft,source,build})
+        run.draft=draft
+        return
+      }
+      if(!platform || body.confirmed!==true || checks.every(x=>x==='unknown') ||
+        platform!==run.draft.platform || checks.some((v,i)=>v!==run.draft.checks[i]))
+        throw Error('请选择手机系统和至少一项结果，核对草稿并确认本人实测。')
       const current=devices()
-      current[body.platform]={build,source,revision,checks:body.checks}
+      current[platform]={build,source,revision,checks,observation}
       save(deviceFile,current)
-      return stop()
+      await stop()
+      rmSync(draftFile,{force:true})
+      return
     }
     if(action==='end'){
       if(run?.kind==='study'||(!run && study.status().pending)) study.end(body.reason)
@@ -180,7 +220,7 @@ export async function startPanel({dir=join(root,'local-run','field'),port=4320,s
   origin='http://'+loop+':'+panel.address().port
   // Only the in-process test runner can access the disposable sandbox contexts.
   return {origin,url:origin+'/#'+secret,
-    ...(sandbox?{testPages:()=>run.browser.contexts().map(c=>c.pages()[0])}:{}),
+    ...(sandbox?{expirePhone:()=>expire(run),testPages:()=>run.browser.contexts().map(c=>c.pages()[0])}:{}),
     close:async()=>{await stop();await closeServer(panel)}}
 }
 if(process.argv[1] && pathToFileURL(process.argv[1]).href===import.meta.url) {
