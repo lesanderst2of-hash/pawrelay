@@ -131,6 +131,8 @@ try {
     'README.md',
     'dist/index.html',
     'submission/PawRelay.mp4',
+    'submission/judge.html',
+    'submission/gallery.md',
     'submission/PawRelay.srt',
     'submission/writeup.md',
     'ml/pawrelay.ipynb',
@@ -159,6 +161,7 @@ try {
   }
   assertCleanTree(unpacked)
 
+  execFileSync(process.execPath, ['ops/judging/build.mjs'], { cwd: unpacked, stdio: 'pipe' })
   // 1) Run all unit & ledger & ML tests with zero node_modules
   const testFiles = readdirSync(join(unpacked, 'tests'))
     .filter((f) => f.endsWith('.test.ts'))

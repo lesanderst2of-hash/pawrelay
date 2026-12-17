@@ -247,3 +247,15 @@
 - 筹满与预留在分享消息、卡片、入口和报价上区分。新增 4 项复现由红转绿。主持台可恢复同构建手机草稿，超时关网，重启不启动局域网。真人评分仅在原进程同标签页刷新时恢复。任何草稿均不自动确认。现场结果只看 device.json 和 first-five.json 已确认内容，禁止把 device-draft.json、截图、未决席位或演练计入。匿名汇总区分单步观察、首次受阻、T5 和完整核验。
 - 本段验收为构建、Node 42/42、DOM 5 组、双引擎 34/34、现场沙盒、寻路验证、发布门禁和独立包复跑通过。模型 0 失败 3 项既有警告。复跑命令同第十一阶段，日志 local-run/phase12。测试台沙盒使用临时回环端口。双击 开始现场测试.command 后点「真人试用」，T5 后先锁定再评分，见「本场已保存」后再换人。日常演示 ./启动PawRelay.command。不要在试用期间重建 dist、改任务卡、换数据库或替换启动中的进程。
 - 下段先核对七份记录、git status/log/diff 和批次状态。只许对 design/usability.md、review/phase4.md、四份接力记录填匿名汇总。出现本机问题先定修复范围并隔离构建。首批 5 人中至少 2 位平时不接触救助或众筹，T1–T4 至少 4 位无提示且账本一致，T5 单列。中断、撤回及冲突按规则复核。原生分享真实接收、资格和外部助手条款、Kaggle 干净内核、受控 HTTPS 及 14 天观测仍待条件。禁止擅自邀请、公开、付费、实收、提交、解冻模型、传递私有资料或伪造人为证据。结束更新交接并做 [gpt] 本地提交。
+
+## 第十三阶段 · 参赛材料与独立评审工具
+基线 b242cbe。本人确认已安排，现场目录为空，仍不计算真人指标。按本轮要求由主控划定范围为 submission/、ops/film/、ops/ui/record.mjs、ops/judging/、ops/release-check.mjs、ops/pack-public.mjs、README.md、review/phase4.md 和四份接力记录。保持首批构建 bcad423176b8a952、实验卡与模型不变，全部复跑走本地回环隔离环境。不得邀请、发布、上传、实收、付费或向外部服务传递私有文件。
+
+### 第十三阶段检查点 · 参赛候选材料已复验
+
+- 现场试用已安排。开工和收尾均未发现现场结果，禁止从空目录推断是否已开始、人数、成功率或设备结论。应用指纹 bcad423176b8a952 保持不变，未触碰 web、api、contracts、ml、ops/field、受试者卡及现有服务。单独输出到 local-run/phase13/dist-verify 与原构建逐文件一致。未打开局域网、邀请、付费、收付或发布。
+- 已读七份共享记录和 Git 差异，实查模型与额度。反重力 MCP 三路均成功。claude-opus-5-5-high 只读审查评审要点，conversation_id 5a8e5f40-f4bb-4028-8c91-4a89663ab565。gemini-4-neon-high 在各自隔离目录实现 scenario.mjs 和 sensitivity.mjs，会话依次为 e4a04387-6716-4392-bf59-dc9154ddac35 和 ef055970-00a9-493c-bdd7-b6bc5c37c977。未给私有文件、个人信息或凭据。两份交付已核对目录、逐行复读和 cmp，主控在原四种方法上加入无预测对照并改正来源注释，独立测试通过。续派同一任务沿用对应会话。
+- 本段清单为 README.md、submission 下的 judge.html、gallery.md、writeup.md、PawRelay.mp4 和 screens 下四张 PNG，ops/judging 下的 scenario.mjs、sensitivity.mjs、build.mjs、check.mjs，ops/film 下的 cut.py 和 README.md，ops/release-check.mjs、ops/pack-public.mjs、review/phase4.md 及 HANDOFF、PROGRESS、ISSUES、TASK_BOARD 四份根记录。候选包在 local-run/release，工作日志与原片在 local-run/phase13。内部日志和原片均不进包。
+- 模型未重训。原报告复核 0 失败 3 既有警告。历史固定分配回放 124 对 94 与 124 对 86 分别隔离模型贡献和对比低曝光，不能冒充线上转化。费用与收入保留假设标签。独立评审页从应用测试轨迹和冻结报告取数。脚本复查 19,501 个金额、5 个策略、退款与非法输入。英文稿 1,398 词，影片 168 秒、4,200 帧完整解码，配音沿用既有 15 段。核对图库说明、章节时间、字幕、双会话操作与原片。应用 42/42、DOM 5 组、浏览器 34/34、现场沙盒、离线评审页双引擎与独立包均通过，详见 review/phase4.md。
+- 本机直接打开 submission/judge.html，保留目录结构。日常演示用 ./启动PawRelay.command，现场用 ./开始现场测试.command。Node 24 复验命令为 node ops/judging/build.mjs、node ops/judging/check.mjs、pnpm test、pnpm check:ui、pnpm test:browser、node ops/field/check.mjs、pnpm check:release、pnpm pack:public，另跑 python3 ml/tests/verify_report.py 和带 pandas 的 Python 执行 ml/tests/discovery.py。Playwright 目录同第十一阶段。改评审数据后可用 node ops/judging/build.mjs --write 更新嵌入块。试用期间用 node_modules/.bin/tsc -p tsconfig.json 和 node_modules/.bin/vite build --outDir 指向全新临时绝对路径，禁止覆盖 dist。
+- 下段先核对七份文档和 Git，再仅读 local-run/field 下已确认的匿名统计，排除演练、草稿与未决席位。只许向 design/usability.md、review/phase4.md 和四份根记录回填匿名汇总。未完成首批时保持构建冻结，新增独立材料由主控先界定范围。首批 5 人、至少 2 位平时不接触救助或众筹，至少 4 人无提示完成 T1–T4 且账本一致，T5 单列。不得补位或跨版本合并。仍待资格及外部助手条款核实、真实设备与安全分享、Kaggle 干净运行、14 天托管观测和明确发布授权。禁止多方并写、传递私有文件、修改冻结模型、伪造结果、擅自邀请、实收付、付费、联网发布或提交。结束更新交接并做 [gpt] 提交。

@@ -1,0 +1,44 @@
+# PawRelay | A week of food, one relay at a time
+
+## Video description
+
+Milo needs RM17.80 more for a week of food. Watch two browser sessions finish the same budget, then see what happens when the second gift is reversed. Create a new pet, change its age and compare the recommendation with a views-only ranking.
+
+All gifts, projects and receipts are simulated. The walkthrough uses two isolated Chromium sessions, scripted interactions, edited timing and synthesized English narration. Model validation uses historical adoption labels. The donation scenarios are assumptions.
+
+## Chapters
+
+00:00 A week of food for Milo
+
+00:08 Create Fig and change his age
+
+00:31 Compare rankings with and without the model
+
+00:43 Discover a golden cat
+
+00:54 Trace RM10 through fees and replay a confirmation
+
+01:16 Make a card and open a second session
+
+01:37 Cover the exact gap
+
+01:48 Check referral credit and reverse a gift
+
+02:12 Review validation and calibration
+
+02:25 Test the monthly cost assumptions
+
+02:36 Follow the proposed route to the shelter
+
+## Gallery order and captions
+
+1. [Cover](cover.png) — A shelter food budget that two friends can finish together.
+2. [Ranking](screens/studio-1440.png) — Edit Fig in Demo studio and compare the blended policy with a views-only list. The reserved fifth turn gives an underexposed pet a place.
+3. [Discovery](screens/discover-390.png) — Explore fictional profiles on a phone-sized screen. The visitor picks the project.
+4. [Friend checkout](screens/relay-360.png) — A simulated RM10.41 payment includes an RM1.31 fee. The remaining RM9.10 would finish Milo’s weekly goal.
+5. [Card](relay-card.png) — The balance stays off the image. Opening the link shows the current amount.
+6. [Validation](screens/evidence-768.png) — Compare model performance with the baseline and inspect calibration failures.
+
+## Files
+
+[Walkthrough](PawRelay.mp4) · [English subtitles](PawRelay.srt) · [Interactive guide](judge.html) · [Writeup](writeup.md) · [Notebook](../ml/pawrelay.ipynb)

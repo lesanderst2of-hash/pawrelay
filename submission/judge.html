@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' file:; media-src 'self' file:; base-uri 'none'; form-action 'none'">
+<title>PawRelay · A judge’s guide</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf9f3;color:#193e32;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}main,header,footer{width:min(1080px,92%);margin:auto}
+header,nav,.line,.group,footer{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header,footer,.line{justify-content:space-between}
+header{padding:20px 0}a{color:inherit;text-underline-offset:4px}nav a,footer a{font-size:14px}nav{gap:24px}
+.brand{display:flex;align-items:center;font:700 26px Georgia,serif;letter-spacing:-1px;gap:8px}
+.hero{display:grid;grid-template-columns:1.15fr 1fr;border-radius:26px;background:#ffdf97;overflow:hidden}
+.copy{padding:clamp(24px,4vw,52px)}.kicker{font-weight:750;letter-spacing:1.6px;font-size:12px;text-transform:uppercase;color:#87411b}
+h1,h2,h3,p{margin:0 0 14px}h1,h2{font-family:Georgia,serif;line-height:1.04;letter-spacing:-.04em}h1{font-size:clamp(42px,5.4vw,70px);margin-top:14px}h1 em{color:#9c351a}h2{font-size:clamp(33px,4vw,45px);margin-top:10px}h3{font-size:18px}p{max-width:72ch}
+.photo{position:relative;min-height:230px}.photo img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:50% 37%}.photo span{position:absolute;bottom:18px;left:18px;padding:6px 13px;background:#fffaf0;border-radius:20px;font-size:13px;font-weight:650}
+button,.cta{font:inherit;cursor:pointer;font-size:14px;font-weight:650;color:inherit;padding:10px 16px;min-height:44px;text-decoration:none;background:#fff;border:1px solid #c6d2c9;border-radius:24px}
+.cta,button[aria-pressed=true]{background:#184535;color:white;border-color:#184535}button:hover,.cta:hover{box-shadow:0 0 0 2px #cca25a}button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #c1491f;outline-offset:4px}.group{gap:8px;margin:18px 0}
+section{padding:44px 0;border-bottom:1px solid #d5ded6;scroll-margin-top:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}.box{padding:24px;border-radius:18px;background:white;border:1px solid #dce3d9;min-width:0}
+.line{padding:9px 0;gap:4px;border-bottom:1px solid #e5e9e2}.line strong{white-space:nowrap}
+.value{display:block;font:700 clamp(30px,4vw,43px)/1.3 Georgia,serif;letter-spacing:-.03em}
+small,.muted,footer{display:block;font-size:14px;color:#496055}.meter,.track{height:14px;background:#edf0e9;border-radius:9px;overflow:hidden;margin:16px 0}.meter i,.track i{display:block;background:#d95b32;height:100%;border-radius:9px}.track i{background:#39785d}
+.tinted{background:#e9f2e6;border-color:#dae6d4}.bars button{width:100%;display:grid;grid-template-columns:minmax(120px,1.05fr) 1fr 52px;gap:10px;align-items:center;text-align:left;margin:6px 0;padding:12px;border-radius:12px}.bars b{text-align:right}.track{margin:0;background:#e7eae3;height:11px}.bars button[aria-pressed=true] .track i{background:#fda968}
+label{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:15px;margin:11px 0}input{width:112px;border:1px solid #adbdad;border-radius:9px;color:inherit;padding:10px 8px;font:inherit;text-align:right;background:white}
+summary{cursor:pointer;font-weight:650}details p{margin-top:12px}footer{display:flex;padding:26px 0 46px}#warn{color:#a3330b;font-size:15px}#warn:empty{display:none}
+@media(max-width:760px){.hero,.grid{grid-template-columns:1fr}.photo{min-height:210px;grid-row:1}.copy{padding:22px}.box{padding:17px}.grid{gap:14px}nav{gap:14px}section{padding:28px 0}.bars button{grid-template-columns:1.4fr .7fr 44px;font-size:13px}header{gap:8px}label{font-size:14px}.line{font-size:14px}}
+@media print{section,.hero{break-inside:avoid}body{font-size:12px}nav{display:none}}
+</style></head>
+<body><header><div class="brand"><img src="../web/public/paw.svg" width="31" height="31" alt="">PawRelay</div><nav aria-label="Guide"><a href="#relay">Receipts</a><a href="#ranking">Ranking</a><a href="#cost">Monthly costs</a></nav></header>
+<main>
+<div class="hero"><div class="copy">
+<div class="kicker">AI Fur Good &nbsp; / &nbsp; Interactive guide</div>
+<h1>Two friends.<br><em>One full bowl.</em></h1>
+<p>Milo’s weekly food budget is RM17.80 short. Follow two simulated gifts to the last sen, then see how a shelter could bring less visible pets into view.</p>
+<div class="group"><a class="cta" href="PawRelay.mp4">▶ Watch the demo &nbsp; 2:48</a><a href="writeup.md">Read the writeup</a></div>
+<small>Fictional pets and receipts. No real payments.</small>
+</div><div class="photo"><img src="../web/public/pets/milo.jpg" alt="Milo, a golden tabby cat"><span>Milo &nbsp; · &nbsp; RM70 weekly goal</span></div></div>
+<noscript>Enable JavaScript to explore the examples offline.</noscript>
+<section id="relay" class="grid">
+<div><div class="kicker">01 &nbsp; / &nbsp; Simulated ledger</div><h2>Where does RM10 go?</h2>
+<p>Six earlier test receipts put Milo at RM52.20. Select a step to inspect the recorded balance. Fees are RM1 plus 3% per gift, rounded to the nearest sen.</p>
+<div class="group" id="actions"><button>First gift</button><button>Friend finishes</button><button>Refund friend</button></div>
+<small>This replays a fixed test. It never writes to the app.</small></div>
+<div class="box" aria-live="polite"><div class="kicker" id="stage"></div><b class="value" id="sum"></b><div class="meter"><i id="fill"></i></div><div id="receipts"></div><p id="explain" style="margin-top:14px"></p></div>
+</section>
+<section id="ranking">
+<div class="kicker">02 &nbsp; / &nbsp; Historical replay</div><h2>Who gets seen?</h2>
+<p>Each policy chose the same number of positions from 1,734 held-out listings. The bars show the share of those positions that went to pets still waiting after 100 days. Views and funding gaps were simulated.</p>
+<div class="grid"><div class="bars" id="policies"></div><div class="box tinted" aria-live="polite" id="comparison"></div></div>
+<p><strong>What did the model add?</strong> <span id="gain"></span></p>
+<p class="muted">The blended policy gained 11.0 percentage points over low exposure alone. The 95% paired interval was <span id="ci"></span> points for this allocation. The top calibration bin averaged 51.9% predicted versus 37.9% observed. A longer wait says nothing about a pet’s worth or how much a visitor will give.</p>
+<details><summary>Reproduce the fresh-input test in the app</summary><p>Start a fresh session. In Demo studio create Fig, a one-month-old male cat with medium adult size and a golden coat. Change only his age to 42 months. The blended position moves from fourth to first in this example. The lowest-views policy keeps him first. Try a different profile next.</p></details>
+</section>
+<section id="cost">
+<div class="kicker">03 &nbsp; / &nbsp; Monthly assumptions</div><h2>What could a shelter keep?</h2>
+<p>Try one gift per donor among 1,000 monthly active visitors. The operator pays hosting and absorbs unrecovered fees on full refunds. A future payment partner would route the remaining gift proceeds directly to verified shelters.</p>
+<div class="grid">
+<div><div class="group" id="cases"><button>Base case</button><button>3 refunds</button><button>Low turnout</button></div>
+<label>Donors out of 1,000<input type="number" id="donors" min="0" max="1000" value="30" required></label>
+<label>Gift per donor (RM)<input type="number" id="gift" min="5" max="200" step=".01" value="20" required></label>
+<label>Full refunds<input type="number" id="refunds" min="0" max="30" value="0" required></label>
+<label>Monthly hosting (RM)<input type="number" id="hosting" min="0" max="1000" step=".01" value="22.50" required></label>
+<p role="alert" id="warn"></p>
+<small>Baseline hosting assumes US$5 at RM4.50 per dollar. Inference runs locally with no per-call fee. Excludes labor, currency charges and overages. All figures are scenarios.</small></div>
+<div class="box" aria-live="polite" id="money"></div></div>
+</section>
+<footer><a href="PawRelay.srt">Transcript</a><a href="../ml/pawrelay.ipynb">Notebook</a><a href="../ml/report/final.json">Model results</a><a href="demo-trace.json">Test receipts</a><a href="../ops/benchmark.json">Local benchmark</a><a href="../README.md">Run locally</a></footer>
+</main>
+<script>
+'use strict'
+/* source:start */
+function assertIntInRange(value, min, max, name) {
+  if (!Number.isInteger(value) || value < min || value > max) {
+    throw new RangeError(`${name} must be an integer between ${min} and ${max}`);
+  }
+  return value + 0;
+}
+
+function calculate(params) {
+  if (params === null || typeof params !== 'object' || Array.isArray(params)) {
+    throw new RangeError('Input must be an object containing donors, giftSen, hostingSen, and refunds');
+  }
+
+  const donors = assertIntInRange(params.donors, 0, 1000, 'donors');
+  const giftSen = assertIntInRange(params.giftSen, 500, 20000, 'giftSen');
+  const hostingSen = assertIntInRange(params.hostingSen, 0, 100000, 'hostingSen');
+  const refunds = assertIntInRange(params.refunds, 0, donors, 'refunds');
+
+  const feePerGift = 100 + Math.floor((3 * giftSen + 50) / 100);
+  const netPerGift = giftSen - feePerGift;
+
+  const grossSen = donors * giftSen;
+  const feesSen = donors * feePerGift;
+  const refundedGrossSen = refunds * giftSen;
+  const shelterSen = (donors - refunds) * netPerGift;
+  const operatorSen = hostingSen + refunds * feePerGift;
+  const balanceSen = shelterSen - operatorSen;
+
+  let breakEvenGifts = 0;
+  if (balanceSen < 0) {
+    const deficitSen = -balanceSen;
+    breakEvenGifts = Math.floor((deficitSen + netPerGift - 1) / netPerGift);
+  }
+
+  return {
+    grossSen,
+    feesSen,
+    refundedGrossSen,
+    shelterSen,
+    operatorSen,
+    balanceSen,
+    breakEvenGifts,
+  };
+}
+
+const evidence = {"rows":[{"method":"blend","count":124,"share":0.3583815028901734,"extraVsExposure":38,"differencePP":10.982658959537572,"cat":0.28795812,"dog":0.30263158},{"method":"exposure","count":86,"share":0.24855491329479767,"extraVsExposure":0,"differencePP":0,"cat":0.20418848,"dog":0.20614035},{"method":"risk","count":144,"share":0.4161849710982659,"extraVsExposure":58,"differencePP":16.76300578034682,"cat":0.28272251,"dog":0.39473684},{"method":"withoutRotation","count":134,"share":0.3872832369942196,"extraVsExposure":48,"differencePP":13.872832369942197,"cat":0.30890052,"dog":0.32894737},{"method":"withoutModel","count":94,"share":0.27167630057803466,"extraVsExposure":8,"differencePP":2.3121387283236996,"cat":0.21989529,"dog":0.22807018}],"trace":{"mode":"fictional","before":{"age":1,"risk":0.07661716887175592,"position":4,"byViews":1},"after":{"age":42,"risk":0.4529556586373564,"position":1,"byViews":1},"milo":5220,"a":{"gross":1000,"fee":130,"net":870,"total":6090},"replays":10,"b":{"gross":1041,"fee":131,"net":910,"total":7000},"credit":{"visits":1,"filtered":0,"started":1,"donors":1,"orders":1,"grossSen":1041,"feeSen":131,"reversedSen":0,"netSen":910},"refund":6090},"interval":[0.05936449,0.15311636],"modelDelta":[0.0867052,0.0372545,0.12884177]}
+/* source:end */
+const el=id=>document.getElementById(id)
+const rm=x=>(x<0?'−':'')+'RM'+(Math.abs(x)/100).toFixed(2)
+const pct=x=>(100*x).toFixed(1)+'%'
+const line=(key,v)=>'<div class="line"><span>'+key+'</span><strong>'+v+'</strong></div>'
+function choose(id,fn){
+  const buttons=Array.from(el(id).querySelectorAll('button'))
+  const select=i=>{buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));fn(i)}
+  buttons.forEach((b,j)=>b.onclick=()=>select(j))
+  select(0)
+}
+const t=evidence.trace
+choose('actions',i=>{
+  const value=[t.a.total,t.b.total,t.refund][i]
+  el('sum').textContent=rm(value)+' of '+rm(t.b.total)
+  el('stage').textContent=['First receipt','Fully funded','Link reopened'][i]
+  el('fill').style.width=pct(value/t.b.total)
+  el('receipts').innerHTML=line('First gift after fee',rm(t.a.gross)+' − '+rm(t.a.fee)+' = '+rm(t.a.net))+
+    (i?line('Friend’s gift after fee',rm(t.b.gross)+' − '+rm(t.b.fee)+' = '+rm(t.b.net)):'')+
+    (i===2?line('Net reversed',rm(-t.b.net)):'')
+  el('explain').textContent=['A friend can finish the '+rm(t.b.net)+' gap with '+rm(t.b.gross)+' including the fee.','A separate session completes the budget. Replaying a confirmation adds nothing.','Refunding the friend removes referral credit. The same link accepts gifts again.'][i]
+})
+const names=['Blended','Low exposure','Risk only','No fifth turn','No prediction']
+const notes=['Every fifth place goes to a less-seen pet. The blend gives up some long-wait selections for a narrower observed gap between cats and dogs.','This comparison ranks by low exposure alone. It uses no prediction.','This selects the most long waits here. The policy reaches a smaller share of long-wait cats than dogs.','Removing the fifth-place rule keeps the same score but takes away the reserved turn for underexposed pets.','The same exposure, budget gap and fifth-place rules run without the model. This isolates the prediction’s contribution in the replay.']
+el('policies').innerHTML=evidence.rows.map((r,i)=>'<button><span>'+names[i]+'</span><span class="track"><i style="width:'+pct(r.share)+'"></i></span><b>'+pct(r.share)+'</b></button>').join('')
+const [gain,low,high]=evidence.modelDelta.map(n=>(n*100).toFixed(1))
+el('gain').textContent=(evidence.rows[0].count-evidence.rows[4].count)+' more long waits with the same exposure, budget gap and fifth-place rules. The gain was '+gain+' percentage points (95% paired interval '+low+' to '+high+').'
+el('ci').textContent=evidence.interval.map(n=>(n*100).toFixed(1)).join(' to ')
+choose('policies',i=>{
+  const r=evidence.rows[i]
+  el('comparison').innerHTML='<div class="kicker">Long waits selected</div><b class="value">'+r.count+' of 346</b><p>'+notes[i]+'</p>'+line('Long-wait cats reached',pct(r.cat))+line('Long-wait dogs reached',pct(r.dog))
+})
+const inputs=['donors','gift','refunds','hosting'].map(el)
+function update(){
+  const [d,g,r,h]=inputs
+  r.max=d.value||'0'
+  const error=inputs.find(n=>!n.validity.valid)
+  el('money').hidden=!!error
+  el('warn').textContent=error?({donors:'Enter 0–1,000 whole donors.',gift:'Enter RM5–200 to the nearest sen.',refunds:'Refunds must be a whole number from zero to the donor count.',hosting:'Enter RM0–1,000 to the nearest sen.'})[error.id]:''
+  if(error)return
+  const hostingSen=Math.round(h.valueAsNumber*100)
+  const m=calculate({donors:d.valueAsNumber,giftSen:Math.round(g.valueAsNumber*100),hostingSen,refunds:r.valueAsNumber})
+  const extra=m.breakEvenGifts
+  const note=extra?(extra>1000-d.valueAsNumber?'This shortfall cannot be covered within 1,000 visitors at this gift size.':extra+' more non-refunded gift'+(extra===1?'':'s')+' would cover the shortfall.'):'This balance compares the shelter proceeds with the operator’s expenses. The shelter keeps the amount above.'
+  el('money').innerHTML='<div class="kicker">Shelter proceeds</div><b class="value">'+rm(m.shelterSen)+'</b>'+
+    line('Gross gifts',rm(m.grossSen))+line('Full refunds',rm(m.refundedGrossSen))+line('Fees on retained gifts',rm(m.feesSen-m.operatorSen+hostingSen))+
+    line('Hosting + lost fees',rm(m.operatorSen))+line('Proceeds less operator costs',rm(m.balanceSen))+'<p class="muted" style="margin-top:12px">'+note+'</p>'
+}
+choose('cases',i=>{
+  const values=[[30,20,0,22.5],[30,20,3,22.5],[1,10,0,22.5]][i]
+  inputs.forEach((input,j)=>input.value=values[j])
+  update()
+})
+inputs.forEach(n=>n.oninput=()=>{
+  el('cases').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'))
+  update()
+})
+</script></body></html>

@@ -6,12 +6,16 @@
 
 ## English Quickstart for AI Fur Good Judges
 
+**[Open the interactive judge guide](submission/judge.html)** in a browser after extracting the archive. The guide works offline. Follow the two simulated gifts, compare five ranking policies and change the refund count or hosting cost. Its fixed examples are separate from the runnable application below. [Video chapters and gallery captions](submission/gallery.md)
+
 - **Simulation boundary:** All shelters, pet profiles, receipts, and MYR amounts are fictional (`Demo only — no real money moves.`). No bank card inputs, paid inference APIs, or raw competition records are included in this repository.
-- **Primary submission artifacts:** [Writeup (`writeup.md`)](submission/writeup.md) · [168s Narrated Browser Capture (`PawRelay.mp4`)](submission/PawRelay.mp4) · [Captions (`PawRelay.srt`)](submission/PawRelay.srt) · [Executed Kaggle Notebook (`pawrelay.ipynb`)](ml/pawrelay.ipynb) · [MIT License & Third-Party Asset Notice](LICENSE) *(Note: `submission/storyboard.mp4` is an earlier silent v0.2 storyboard preview retained for history; `submission/PawRelay.mp4` is the narrated v0.4 dual-session recording).*
+- **Primary submission artifacts:** [Writeup (`writeup.md`)](submission/writeup.md) · [168s Narrated Browser Capture (`PawRelay.mp4`)](submission/PawRelay.mp4) · [Captions (`PawRelay.srt`)](submission/PawRelay.srt) · [Locally executed notebook (`pawrelay.ipynb`)](ml/pawrelay.ipynb) · [MIT License & Third-Party Asset Notice](LICENSE) *(Note: `submission/storyboard.mp4` is an earlier silent v0.2 storyboard preview retained for history; `submission/PawRelay.mp4` is the refreshed v0.4 dual-session recording).*
 - **Run & verify locally (Node.js ≥ 24, built-in `node:sqlite`, zero API keys):**
   ```sh
   pnpm install --frozen-lockfile
-  pnpm build && pnpm test && pnpm check:release
+  pnpm build && pnpm test
+  node ops/judging/build.mjs  # checks the offline guide and writeup against source figures
+  # From a Git checkout only, run pnpm check:release for the full preflight
   python3 ml/tests/verify_report.py
   pnpm start   # Opens http://127.0.0.1:4317/ (keep the same 127.0.0.1 origin)
   ```

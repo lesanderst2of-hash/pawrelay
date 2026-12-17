@@ -20,3 +20,5 @@ FF="$(command -v ffmpeg)" python3 cut.py ../../local-run/take
 ```
 
 Keep model files and raw takes outside any release. The original cut uses the two original WebM names and timings.json. For a new take, inspect chapter transitions and revise the timing in cut.py before delivery. Browser navigation speed varies. The MP4 includes hard subtitles. The SRT is a separate transcript timed by chapter.
+
+The phase 13 recording uses the same 15 voice clips and subtitle timings, with fresh footage of the quote, funded update and reversal. The cut contains timing adjustments specific to that take. The public archive omits raw recordings and voice weights. Check each new take for navigation flashes, legible balances and redacted identifiers before using it. Check the exported MP4 with FFmpeg and run the release preflight to match chapters to subtitles.

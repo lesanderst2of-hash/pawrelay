@@ -30,6 +30,11 @@ for j,(s,nexts) in enumerate(zip(timeline,timeline[1:])):
  # Frame-checked edit decision list for this recording only
  if paths['a']['file']=='page@325778efac7bf684b6ddc066be4f3ddb.webm':
   start,end=[(.06,1.88),(1.89,4.45),(4.5,7.46),(7.5,9.32),(9.94,12.52),(15.12,19.38),(19.4,21.3),(21.38,24.6),(start,end),(start,end),(28.66,31.72),(34.72,37.43),(37.7,40.42),(40.45,42.13),(42.16,44.5)][j]
+ # Phase 13. Times checked against this two-context capture, including the new quote and receipt.
+ if paths['a']['file']=='page@94227b74ca09c9a35789a25f8e6be2c9.webm' and paths['b']['file']=='page@ccba379f9eb9d09413cd61ffaeac310c.webm':
+  start,end=[(.29,1.12),(1.30,4.20),(4.23,6.22),(6.23,8.14),(8.29,10.30),
+             (10.34,12.34),(12.36,14.03),(14.08,15.75),(.07,1.84),(1.86,3.65),
+             (18.63,20.56),(21.07,23.92),(24.32,26.14),(26.33,27.60),(27.78,29.77)][j]
  length=end-start
  duration=[8,12,11,12,11,12,10,11,10,11,12,12,13,11,12][j]
  assert length>.15
@@ -39,6 +44,8 @@ for j,(s,nexts) in enumerate(zip(timeline,timeline[1:])):
  t+=duration
  # Hold preceding frame over one-frame white navigation flashes.
  clean={5:r"select=not(between(t\,1.49\,1.62)),",15:r"select=not(between(t\,1.48\,1.61)),"}.get(n,'') if paths['a']['file'].startswith("page@325778ef") else ''
+ if paths['a']['file'].startswith('page@94227b74'):
+  clean={5:r"select=not(between(t\,1.40\,1.59)),",15:r"select=not(between(t\,1.04\,1.23)),"}.get(n,'')
  run('-ss',start,'-t',length,'-i',src/r['file'],'-i',f'film/{k}.png','-filter_complex',f'[0:v]{clean}setpts={stretch}*(PTS-STARTPTS),fps=25,tpad=stop_mode=clone:stop_duration={duration},pad=1280:920:0:52:color=black[v];[v][1:v]overlay=0:0:format=auto,format=yuv420p[out]','-map','[out]','-t',duration,'-an','-c:v','libx264','-threads',4,'-crf','16','-preset','veryfast',f'film/part{k}.mp4')
  run('-i',f'film/{k}.wav','-af',f'adelay=750,apad,atrim=duration={duration}','-ar',48000,f'film/voice{k}.wav')
 open('film/parts.txt','w').writelines(f"file 'part{i:02}.mp4'\n" for i in range(1,16))

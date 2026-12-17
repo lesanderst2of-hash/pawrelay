@@ -89,6 +89,7 @@ for (const email of authors) {
 const writeup = read('submission/writeup.md')
 const wordCount = writeup.trim().split(/\s+/).length
 assert.ok(wordCount >= 600 && wordCount <= 1500, `Writeup word count ${wordCount} outside [600, 1500]`)
+execFileSync(process.execPath, ['ops/judging/build.mjs'], { cwd: root, stdio: 'inherit' })
 const report = JSON.parse(read('ml/report/final.json'))
 const freeze = JSON.parse(read('ml/report/freeze.json'))
 const model = JSON.parse(read('ml/export/model.json'))
@@ -171,6 +172,34 @@ assert.equal(mp4.faststart, true, 'PawRelay.mp4 must have faststart moov atom')
 const cues = read('submission/PawRelay.srt').trim().split(/\n\n+/)
 assert.equal(cues.length, 15, 'Expected 15 SRT cues')
 assert.ok(cues.at(-1).includes('--> 00:02:48,000'), 'Expected SRT end timestamp 00:02:48,000')
+
+// Every chapter must refer to an actual cue and every cue to its narration.
+const narration = JSON.parse(read('ops/film/lines.json'))
+assert.equal(narration.length, cues.length)
+const chapterTimes = new Set()
+let elapsed = 0
+for (const [i, cue] of cues.entries()) {
+  const [number, range, ...words] = cue.split('\n')
+  assert.equal(number, String(i + 1))
+  const [start, end] = range.split(' --> ').map(stamp => {
+    assert.match(stamp, /^00:[0-5]\d:[0-5]\d,000$/)
+    return Number(stamp.slice(3, 5)) * 60 + Number(stamp.slice(6, 8))
+  })
+  assert.equal(start, elapsed)
+  assert.ok(end > start)
+  chapterTimes.add(range.slice(3, 8))
+  elapsed = end
+  assert.equal(words.join(' '), narration[i][1])
+}
+assert.equal(elapsed, mp4.durationSec)
+const gallery = read('submission/gallery.md')
+const chapters = [...gallery.matchAll(/^(\d{2}:\d{2}) /gm)].map(m => m[1])
+assert.equal(chapters[0], '00:00')
+assert.ok(chapters.length >= 3 && chapters.every((t,i) => chapterTimes.has(t) && (!i || t > chapters[i-1])))
+for (const [,dest] of gallery.matchAll(/\]\(([^)]+)\)/g)) {
+  const file = resolve(root,'submission',dest)
+  assert.ok(file.startsWith(root + '/') && statSync(file).isFile(), 'Missing gallery asset ' + dest)
+}
 
 for (const [rel, expected] of [
   ['submission/cover.png', [1600, 900]],
