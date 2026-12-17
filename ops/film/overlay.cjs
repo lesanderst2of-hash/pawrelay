@@ -2,7 +2,7 @@ const {createCanvas,loadImage}=require('@napi-rs/canvas')
 const fs=require('node:fs')
 const lines=require('./lines.json')
 ;(async()=>{
- const logo=await loadImage('../../web/public/paw.svg')
+ const logo=await loadImage(process.env.PAW_LOGO || '../../web/public/paw.svg')
  for(let i=0;i<lines.length;i++){
  const [title,s]=lines[i],n=String(i+1).padStart(2,'0'),canvas=createCanvas(1280,920),c=canvas.getContext('2d')
  c.fillStyle='#123b30';c.fillRect(0,0,1280,52);c.fillRect(0,812,1280,108)
@@ -22,3 +22,26 @@ const lines=require('./lines.json')
  fs.writeFileSync('film/'+n+'.png',canvas.toBuffer('image/png'))
  }
 })()
+
+// Editorial notes sit below Milo's photo. Keep the live checkout and fee lines in view.
+const stages=[
+ ['WEEKLY FOOD GAP','RM17.80','RM52.20 of RM70.00'],
+ ['FIRST GIFT   /   RM10.00','RM8.70 for food','RM1.30 fee'],
+ ['SECOND GIFT   /   RM10.41','RM9.10 for food','RM1.31 fee'],
+]
+for(const [i,[title,amount,caption]] of stages.entries()){
+ const card=createCanvas(1280,760),ctx=card.getContext('2d')
+ ctx.fillStyle=i===2?'#143e31':'#ffdf97'
+ ctx.beginPath();ctx.roundRect(44,544,582,193,22);ctx.fill()
+ ctx.fillStyle=i===2?'#ffdf97':'#87411b'
+ ctx.font='bold 20px Helvetica Neue';ctx.fillText(title,74,586)
+ ctx.fillStyle=i===2?'#fffdf5':'#143e31'
+ ctx.font='bold 54px Georgia';ctx.fillText(amount,72,653)
+ ctx.font='24px Helvetica Neue';ctx.fillText(caption,74,703)
+ fs.writeFileSync('film/note'+i+'.png',card.toBuffer('image/png'))
+}
+const split=createCanvas(1280,760),pen=split.getContext('2d')
+pen.fillStyle='#123b30';pen.fillRect(636,0,8,760);pen.fillRect(0,628,1280,132)
+pen.fillStyle='#ffdf97';pen.textAlign='center';pen.font='bold 40px Georgia'
+pen.fillText('1 month   ·   Rank 4',320,703);pen.fillText('42 months   ·   Rank 1',960,703)
+fs.writeFileSync('film/ranks.png',split.toBuffer('image/png'))

@@ -1,4 +1,4 @@
-// Offline public-package and submission preflight gate. No external network calls, no disk writes.
+// Offline public-package preflight. Tests use temporary scratch directories and loopback only.
 import { createHash } from 'node:crypto'
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
@@ -243,6 +243,13 @@ for (let i = 0; i < markers.length; i++) {
   assert.equal(cellText, expected, `pawrelay.ipynb section ${i + 1} drifted from ml/train.py`)
 }
 
+execFileSync('python3', ['-B','ops/reproduce/check.py'], {cwd:root,stdio:'inherit'})
+const docker=read('ops/deploy/Dockerfile.example')
+const entry=JSON.parse(docker.split('\n').find(line=>line.startsWith('CMD [')).slice(4))
+assert.ok(entry[2].includes('node ops/deploy/config.mjs') && entry[2].includes('caddy validate'))
+assert.ok(read('ops/deploy/edge.Caddyfile').includes('@approved host {$PAW_PUBLIC_HOST}'))
+assert.ok(read('ops/deploy/.dockerignore.example').startsWith('**\n'))
+assert.ok(read('ops/deploy/pawrelay.service.example').includes('ExecStartPre=/usr/bin/env node /srv/pawrelay/app/ops/deploy/config.mjs'))
 // 6. Controlled HTTPS reverse-proxy (PAW_PUBLIC_ORIGIN) and trial usage mode in-memory smoke check
 function rawCall(port, method, path, headers = {}, body) {
   return new Promise((resolvePromise, reject) => {

@@ -50,3 +50,21 @@ python3 ml/tests/verify_report.py
 - [Dockerfile.example](Dockerfile.example) 与 [.dockerignore.example](.dockerignore.example)：第一阶段使用 `node:24-bookworm-slim` 构建前端静态资源；运行阶段以非特权 `node` 用户在容器内启动 `api/server.ts`（仍固定监听 `127.0.0.1:4317`），并由内置轻量 `caddy` 在容器 `:8080` 端口限制请求体 `≤ 32 KB` 后反向代理至 `127.0.0.1:4317`。该设计**无需改动 `api/server.ts` 任何回环绑定与 `Host` / `Origin` 校验逻辑**即可对接云平台边缘 HTTPS 负载均衡。
 - [fly.toml.example](fly.toml.example) 与 [render.yaml.example](render.yaml.example)：要求单实例。Render 声明 `numInstances: 1`，Fly 的最小实例数和单卷配置不能保证最多一台，须在获授权创建时明确限制为一台并验收实际副本数。两者均挂载 `1 GB` 持久化磁盘到 `/data`（`PAW_DATA=/data`、`PAW_USAGE=trial`）。因应用采用单机 SQLite WAL，**严禁水平扩展为多实例**，以免产生分叉账本。
 - 构建镜像前请先将 `.dockerignore.example` 复制为根目录 `.dockerignore`，禁止把完整工作目录作为未过滤构建上下文，并将 `PAW_PUBLIC_ORIGIN` 替换为真实获批的 `https://` 域名（无末尾斜杠）。
+
+## 5. 第十六阶段的离线演练
+
+在解压的候选包根目录运行。依赖 Node 24、OpenSSL 命令和已有 dist。以下步骤不需要公网、域名或云账号。
+
+```sh
+node ops/deploy/rehearse.mjs
+node ops/deploy/stage.mjs ./pawrelay-runtime
+(cd pawrelay-runtime && shasum -a 256 -c SHA256SUMS)
+```
+
+第一条命令在系统临时目录建立受控运行副本、一次性本机证书和独立 demo 数据库，启动原 Node 服务及回环 HTTPS 代理。客户端显式信任本次证书，无需更改系统信任。验证健康检查、静态文件、伪造来源拒绝、Secure Cookie、两会话、预留时进程重启、重复确认、在线备份及独立恢复后退款。结束后清理临时目录。不会读取当前演示或现场账本，不能计入 14 天观测。代理入口外层模板为 32 KB，上游 JSON 接口仍限 16 KiB。
+
+第二条只接受全新目录。运行副本供单机 VPS 使用，包含 dist、Node 入口、数据库结构、用量工具、环境检查及授权材料。服务账号须对 app 目录及其父级有读取和遍历权限。将完整候选包内的 systemd 与 Caddy 示例留在运行目录之外。运行副本不含训练数据、Notebook、视频、试用记录或开发依赖。保留上一个可运行版本和在线备份，禁止将空数据库覆盖现有持久化卷。
+
+上线仍需授权。部署前以运行账号检查 PAW_DATA 是独立、绝对、可写的真实挂载目录，权限 0700，设置 PAW_USAGE=trial、PORT 和已获批的标准 HTTPS Origin。运行 node ops/deploy/config.mjs 检查配置。示例域名、路径、尾斜杠、IP、非标准端口和局域网覆盖均会拒绝。这个检查不能证明域名归属、真实挂载、DNS 或证书有效性。
+
+容器入口从同一 Origin 生成主机白名单。只有健康探针可用独立探测 Host，其余路径按域名限制。容器启动会先执行配置检查与 caddy validate。容器端口须与内部 4317 不同，卷须能被 node 用户写入。构建上下文只从干净归档准备，复制白名单 .dockerignore.example。模板仍需实际 Docker 构建、Caddy 解析、真实证书、重启与恢复验收。未验收前勿把本机演练作为已上线凭据。

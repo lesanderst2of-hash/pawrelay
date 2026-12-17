@@ -19,6 +19,26 @@ for id,r in paths.items():
  r['length']=int(mm)*60+float(ss)
  r['bias']=r['length']-(r['end']-r['start'])/1000
  print(id,r['length'],r['bias'])
+# Reuse the original two-session footage and cut a cold open at full frame rate.
+def cold_open():
+ pieces=[]
+ for i,(who,offset,stop,seconds) in enumerate([
+    ('a',10.14,10.36,3.2),('a',11.04,12.30,3.0),('b',1.86,3.65,3.8)]):
+  piece=f'film/shot{i}.mp4'
+  pieces.append(piece)
+  run('-ss',offset,'-t',stop-offset,'-i',src/paths[who]['file'],'-i',f'film/note{i}.png',
+      '-filter_complex',f'[0:v]setpts={(seconds-.25)/(stop-offset)}*(PTS-STARTPTS),fps=25,tpad=stop_mode=clone:stop_duration=4[v];[v][1:v]overlay=format=auto,format=yuv420p[out]',
+      '-map','[out]','-frames:v',round(25*seconds),'-an','-c:v','libx264','-crf',12,'-preset','veryfast',piece)
+ with open('film/cold.txt','w') as stream:
+  for piece in pieces: print("file '"+Path(piece).name+"'",file=stream)
+ run('-f','concat','-safe',0,'-i','film/cold.txt','-c','copy','film/cold.mp4')
+ # Show the real before/after panels alongside each other, following the age edit.
+ a=src/paths['a']['file']
+ run('-ss',4.08,'-i',a,'-ss',6.17,'-i',a,'-i','film/ranks.png','-filter_complex',
+     '[0:v]crop=640:760:0:0,setpts=PTS-STARTPTS[l];[1:v]crop=640:760:0:0,setpts=PTS-STARTPTS[r];[l][r]hstack[b];[b][2:v]overlay=format=auto,format=yuv420p[out]',
+     '-map','[out]','-frames:v',1,'film/pair.png')
+phase13=paths['a']['file'].startswith('page@94227b74') and paths['b']['file'].startswith('page@ccba379f')
+if phase13: cold_open()
 for j,(s,nexts) in enumerate(zip(timeline,timeline[1:])):
  n=j+1;k=f'{n:02}';r=paths[s['id']]
  start=max(.05,(s['at']-r['start'])/1000+.06+max(-.08,min(.16,r['bias'])))
@@ -36,7 +56,7 @@ for j,(s,nexts) in enumerate(zip(timeline,timeline[1:])):
              (10.34,12.34),(12.36,14.03),(14.08,15.75),(.07,1.84),(1.86,3.65),
              (18.63,20.56),(21.07,23.92),(24.32,26.14),(26.33,27.60),(27.78,29.77)][j]
  length=end-start
- duration=[8,12,11,12,11,12,10,11,10,11,12,12,13,11,12][j]
+ duration=[10,10,11,12,11,12,10,11,10,11,12,12,13,11,12][j]
  assert length>.15
  stretch=min(4.6,(duration-.36)/length)
  print(n,start,length,stretch,duration,flush=True)
@@ -46,7 +66,18 @@ for j,(s,nexts) in enumerate(zip(timeline,timeline[1:])):
  clean={5:r"select=not(between(t\,1.49\,1.62)),",15:r"select=not(between(t\,1.48\,1.61)),"}.get(n,'') if paths['a']['file'].startswith("page@325778ef") else ''
  if paths['a']['file'].startswith('page@94227b74'):
   clean={5:r"select=not(between(t\,1.40\,1.59)),",15:r"select=not(between(t\,1.04\,1.23)),"}.get(n,'')
- run('-ss',start,'-t',length,'-i',src/r['file'],'-i',f'film/{k}.png','-filter_complex',f'[0:v]{clean}setpts={stretch}*(PTS-STARTPTS),fps=25,tpad=stop_mode=clone:stop_duration={duration},pad=1280:920:0:52:color=black[v];[v][1:v]overlay=0:0:format=auto,format=yuv420p[out]','-map','[out]','-t',duration,'-an','-c:v','libx264','-threads',4,'-crf','16','-preset','veryfast',f'film/part{k}.mp4')
+ inputs=['-ss',start,'-t',length,'-i',src/r['file']]
+ extra=[]
+ effect=f'[0:v]{clean}setpts={stretch}*(PTS-STARTPTS),fps=25,tpad=stop_mode=clone:stop_duration={duration}'
+ if phase13 and n==1:
+  inputs=['-i','film/cold.mp4']
+  effect='[0:v]fps=25'
+ if phase13 and n==3:
+  extra=['-i','film/pair.png']
+  effect+="[live];[live][2:v]overlay=enable='gte(t,6.16)':format=auto"
+ run(*inputs,'-i',f'film/{k}.png',*extra,'-filter_complex',effect+',pad=1280:920:0:52:color=black[v];[v][1:v]overlay=0:0:format=auto,format=yuv420p[out]','-map','[out]','-frames:v',duration*25,'-an','-c:v','libx264','-threads',4,'-crf','16','-preset','veryfast',f'film/part{k}.mp4')
+ with wave.open(f'film/{k}.wav') as w:
+  assert w.getnframes()/w.getframerate()+.75<=duration, 'Narration too long for scene '+k
  run('-i',f'film/{k}.wav','-af',f'adelay=750,apad,atrim=duration={duration}','-ar',48000,f'film/voice{k}.wav')
 open('film/parts.txt','w').writelines(f"file 'part{i:02}.mp4'\n" for i in range(1,16))
 open('film/voices.txt','w').writelines(f"file 'voice{i:02}.wav'\n" for i in range(1,16))

@@ -4,7 +4,7 @@
 
 FROM node:24-bookworm-slim AS build
 WORKDIR /build
-RUN corepack enable
+RUN corepack enable && corepack prepare pnpm@11.25.0 --activate
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.json vite.config.ts ./
 COPY contracts ./contracts
 COPY api ./api
@@ -27,8 +27,9 @@ COPY --from=build /build/dist ./dist
 
 # Bridge container HTTP port ($PORT, default 8080; e.g. 10000 on Render, 8080 on Fly.io)
 # to api/server.ts pinned on 127.0.0.1:4317 without altering loopback or Host/Origin checks.
-RUN mkdir -p /data /etc/caddy && chown -R node:node /data /app && \
-    printf ':{$PORT:8080} {\n  request_body {\n    max_size 32KB\n  }\n  handle /api/v1/health {\n    reverse_proxy 127.0.0.1:4317 {\n      header_up Host 127.0.0.1:4317\n    }\n  }\n  handle {\n    reverse_proxy 127.0.0.1:4317\n  }\n}\n' > /etc/caddy/Caddyfile
+RUN mkdir -p /data /etc/caddy && chown node:node /data && chmod 700 /data
+COPY ops/deploy/config.mjs ./ops/deploy/config.mjs
+COPY ops/deploy/edge.Caddyfile /etc/caddy/Caddyfile
 
 USER node
 ENV NODE_ENV=production \
@@ -39,6 +40,6 @@ ENV NODE_ENV=production \
 
 EXPOSE 8080
 HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
-  CMD node -e "fetch('http://127.0.0.1:4317/api/v1/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+  CMD node -e "fetch('http://127.0.0.1:' + process.env.PORT + '/api/v1/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
 
-CMD ["/bin/bash", "-ec", "PORT=4317 node api/server.ts & srv=$!; caddy run --config /etc/caddy/Caddyfile --adapter caddyfile & pxy=$!; trap 'kill -TERM $pxy $srv 2>/dev/null || true' INT TERM; wait -n $srv $pxy"]
+CMD ["/bin/bash", "-ec", "umask 077; PAW_PUBLIC_HOST=$(node ops/deploy/config.mjs); export PAW_PUBLIC_HOST; test $PORT != 4317; caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile; PORT=4317 node api/server.ts & srv=$!; caddy run --config /etc/caddy/Caddyfile --adapter caddyfile & pxy=$!; trap 'kill -TERM $pxy $srv 2>/dev/null || true' INT TERM; wait -n $srv $pxy"]

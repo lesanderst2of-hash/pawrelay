@@ -112,3 +112,10 @@ python3 ml/tests/verify_report.py
 - [英文稿](submission/writeup.md) · [封面](submission/cover.png) · [录制脚本](submission/storyboard.md) · [165 秒静音分镜预演](submission/storyboard.mp4) · [分享卡样张](submission/relay-card.png)
 - 用 pnpm boards 重建插图分镜至 local-run/frames，需先有模型报告、demo-trace.json、relay-card.png 和 narration.json。可用 PAW_CARD_OUT=local-run/test.png pnpm check:ui 将测试卡保存到现有目录。用 FFmpeg 将每帧图板展示 11 秒即可重制预演。公开用成片须录制真实网页操作。
 - `web/src/` 包含页面、组件、模型适配和推荐逻辑。`api/` 包含本地 HTTP 服务、建表、种子和事务账本。`tests/` 使用 node:test。`ops/cost.ts` 的可选参数依次为月活、每月托管美元数和假设汇率。
+
+## Reproducibility and deployment rehearsal
+
+The film opens with two simulated gifts and compares Fig’s positions side by side. Both views come from the recorded browser sessions. [Chapter list](submission/gallery.md)
+
+- [Notebook checks](ml/README.md#clean-development-rehearsal) include a separate development-only copy and fresh-kernel comparison of four frozen artifacts. Hosted Kaggle execution remains unverified.
+- [Local HTTPS rehearsal](ops/deploy/README.md) uses Node.js 24 and OpenSSL. Run `node ops/deploy/rehearse.mjs` to exercise the runtime through an isolated TLS proxy and restore a temporary SQLite backup. The clean archive self-test now needs Python 3 and OpenSSL as well as Node. Opening the prebuilt demo only needs Node.

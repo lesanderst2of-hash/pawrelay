@@ -141,6 +141,10 @@ try {
     'ops/planner/host.mjs',
     '启动接力规划.command',
     'ml/pawrelay.ipynb',
+    'ops/reproduce/prepare.py',
+    'ops/reproduce/replay.py',
+    'ops/deploy/rehearse.mjs',
+    'ops/deploy/edge.Caddyfile',
     'design/participant-card.en.md',
   ]) {
     assert.ok(existsSync(join(unpacked, required)), `Archive missing required file: ${required}`)
@@ -169,6 +173,8 @@ try {
   execFileSync(process.execPath, ['ops/judging/build.mjs'], { cwd: unpacked, stdio: 'pipe' })
   execFileSync(process.execPath, ['--disable-warning=ExperimentalWarning', 'ops/judging/fig-verify.mjs'], { cwd: unpacked, stdio: 'pipe' })
   execFileSync(process.execPath, ['--disable-warning=ExperimentalWarning', 'ops/planner/verify.mjs'], { cwd: unpacked, stdio: 'pipe' })
+  execFileSync('python3', ['-B','ops/reproduce/check.py'], {cwd:unpacked,stdio:'pipe'})
+  execFileSync(process.execPath, ['ops/deploy/rehearse.mjs'], {cwd:unpacked,stdio:'pipe',timeout:45000})
   // 1) Run all unit & ledger & ML tests with zero node_modules
   const testFiles = readdirSync(join(unpacked, 'tests'))
     .filter((f) => f.endsWith('.test.ts'))

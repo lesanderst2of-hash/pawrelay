@@ -8,9 +8,11 @@ All gifts, projects and receipts are simulated. The walkthrough uses two isolate
 
 ## Chapters
 
-00:00 A week of food for Milo
+00:00 Two gifts close Milo’s RM17.80 gap after fees
 
-00:08 Create Fig and change his age
+00:10 Create a new profile for Fig
+
+00:20 Change only his age and compare the two rankings
 
 00:31 Compare rankings with and without the model
 

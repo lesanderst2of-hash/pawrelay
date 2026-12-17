@@ -1,0 +1,27 @@
+# Container only. The platform terminates TLS. Reject unrelated hosts on application routes.
+:{$PORT:8080} {
+    request_body {
+        max_size 32KB
+    }
+    header {
+        X-Frame-Options "DENY"
+        Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+        -Server
+    }
+    @probe {
+        method GET HEAD
+        path /api/v1/health
+    }
+    @approved host {$PAW_PUBLIC_HOST}
+    route {
+        handle @probe {
+            reverse_proxy 127.0.0.1:4317 {
+                header_up Host 127.0.0.1:4317
+            }
+        }
+        handle @approved {
+            reverse_proxy 127.0.0.1:4317
+        }
+        respond 403
+    }
+}

@@ -19,3 +19,20 @@ Independent full reproduction with the same software and data can use `python ml
 [Feature mapping](feature-map.md) · [Frozen protocol](report/freeze.json) · [Fold metrics](report/development.json) · [Independent evaluation](report/final.json) · [Calibration plot](report/calibration.png).
 
 The exported model stores a sigmoid and either tree nodes or a coefficient vector. Golden inputs are synthetic. Browser scoring is entirely local. No uploaded photo, funding figure or exposure count enters the trained model. Withheld rescuers cannot validate current adoption behavior or donation conversion. Cat and dog metrics, tied score bands and the opportunity cost of the low-view guard are reported alongside the overall results.
+
+## Clean development rehearsal
+
+The executed submission file remains [pawrelay.ipynb](pawrelay.ipynb). Its default run includes the sealed evaluation. For troubleshooting, use the separate rehearsal below. Never tune a model against the holdout.
+
+From the project root, using Python 3.12 and the reference environment above, run these commands with an authorized local CSV.
+
+```sh
+python -B ops/reproduce/check.py
+python -B ops/reproduce/prepare.py PawRelay-dev-check.ipynb
+python -B ops/reproduce/replay.py --csv "$PAW_CSV"
+python -B ops/reproduce/replay.py --rehearsal --csv "$PAW_CSV"
+```
+
+The first command needs only the standard library. The second creates a new file and refuses to overwrite an existing one. The other commands each start a new local Python kernel using IPC on a Unix-like system. They clear stored outputs and run all seven code cells in a temporary directory. The regular replay forces PAW_FINAL=0. The rehearsal version calls the development path directly. Both compare SHA-256 for the frozen recipe, development report, exported model and 20 reference predictions. The chart is checked for presence only. Temporary outputs are discarded. The JSON receipt contains no rows or private machine paths.
+
+For a Kaggle rehearsal after publication and assistance rules are cleared, use the empty-output **PawRelay-dev-check.ipynb** in a new private CPU session with internet off. Attach only the authorized competition input. Run all cells once. Look for the four-artifact match in the last code cell and confirm there is no final.json in pawrelay-dev-check/report. This development copy is for diagnosis only. Keep it separate from the original executed submission notebook. If the source or outputs differ, record the printed package versions and the differing filenames. Check the mounted input, Python and native libraries before drawing conclusions. Do not overwrite the sealed files or silently accept a changed model. Local checks cannot establish the hosted kernel result.

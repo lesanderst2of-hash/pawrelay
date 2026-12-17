@@ -1,14 +1,14 @@
 1
-00:00:00,000 --> 00:00:08,000
-What if two friends could cover a week of food for a shelter pet? Here’s how PawRelay works.
+00:00:00,000 --> 00:00:10,000
+Milo’s food budget is RM17.80 short. Can two friends close the gap after fees?
 
 2
-00:00:08,000 --> 00:00:20,000
-First, we create a sample profile for Fig, a medium golden male cat, one month old.
+00:00:10,000 --> 00:00:20,000
+They can. But who gets seen first? Let’s add Fig, a one-month-old male cat.
 
 3
 00:00:20,000 --> 00:00:31,000
-Change only Fig’s age to 42 months. His model rank moves from fourth to first.
+Change only Fig’s age to 42 months. His long-wait estimate rises, moving him from fourth to first.
 
 4
 00:00:31,000 --> 00:00:43,000
