@@ -6,13 +6,15 @@ PawRelay answers with a shareable link. Historical adoption delays help decide w
 
 ## Try a new case
 
-In a fresh Demo studio session, create Fig, a one-month-old male cat with a golden coat and medium adult size. Change only his age to 42 months. His blended rank moves from fourth to first while his views-only rank stays first. In the offline guide, select High score to compare a fresh estimate with outcomes in its historical score band. Discover filters by species and brings matching coats forward. Both preferences are optional.
+In Demo studio, create Fig, a one-month-old male cat with a golden coat and medium adult size. Change only his age to 42 months. His blended rank rises from fourth to first. His views-only rank stays first. The offline guide compares estimates with historical outcomes.
 
 At fictional Harbor Paws, six simulated receipts contribute RM52.20 toward Milo’s RM70 target. A visitor offers RM10. We assume RM1 plus 3% per transaction, rounded to the nearest sen. The new order contributes RM8.70. A second visitor sees a shortfall of RM9.10 and a gross quote of RM10.41. That order covers RM9.10 after fees. The project closes at exactly RM70. If another payment is pending, the friend can cover only the unreserved amount. Once funded, the invitation becomes an update. Reversing the last order reopens the same link.
 
 What if each person can give at most RM10? The planner minimizes gift count, then fees, using checkout options. RM10, RM5 and RM6.44 cover the gap. If one person can stretch to RM10.41, two gifts cover the same RM17.80 with RM1.03 less in fees. The planner excludes pending amounts and checks the link before copying. These are simulated choices. We have no evidence that people will give more.
 
-An optional pet photo stays on the device until shared. The card omits the changing balance. Its link shows the latest budget and care notes. A future live service would require verified beneficiaries, processor onboarding, reconciliation and documented use of funds. A licensed payment partner would route proceeds to the eligible shelter or rescuer. No real funds have moved.
+Photos stay on the device until shared. The link shows current figures. In a future service a payment provider would pay verified shelters directly. PawRelay would never hold donations. No money has moved.
+
+Our offline shelter exercise asks staff to reconcile two fictional receipts, spot offsetting fee errors and estimate staff time. A pooled fund cannot promise that Milo alone benefits. Pause the appeal if the purpose changes. No shelter has validated this proposal.
 
 ## Who should get more visibility?
 
@@ -32,7 +34,7 @@ Risk alone found more long waits, 144 (41.6%). It covered 28.3% of long-wait cat
 
 ## Can a relay be trusted?
 
-An opaque link identifies the shared project. The server computes amounts in integer sen, reserves the net contribution for ten minutes and rejects stale prices. Duplicate confirmations cannot increase the balance. Competing final payments cannot both reserve the same funds. A refund adds a reversal and removes the original net contribution.
+An opaque link identifies the shared project. The server uses integer sen, reserves net amounts for ten minutes and rejects stale prices. Replays cannot double credit a gift. Competing payments cannot reserve the same funds. Refunds reverse the net contribution.
 
 The separate local planner offers a link or a short invitation with a no-gift option. Organizers can leave one thank-you on a funded relay. Friends can return for care notes without signing up.
 
@@ -46,7 +48,7 @@ We propose randomizing organizers to a plain link or a two-pet card with the sam
 
 We assume one gift per donor, no paid inference API, and the fee above. At 1% giving RM15, modeled net proceeds are RM135.50. At 3% giving RM20, RM600 gross yields RM552. At 5% giving RM25, the estimate is RM1,162.50. At US$5 hosting and RM4.50 per dollar, the middle scenario leaves RM529.50 after operator costs. Hosting costs RM0.75 per gift at 30 donors and RM2.25 at ten. Two retained RM20 gifts exceed hosting if none are refunded. With 30 initial gifts and unrecovered fees on every refund, at least four must remain to cover hosting and lost fees combined.
 
-With three full refunds and no recovery of their processing fees, the shelter would receive RM496.80 from 27 retained gifts. The operator would pay RM27.30, including RM4.80 in lost fees and RM22.50 for hosting. Shelter proceeds minus operating expenses would total RM469.50. Vary these assumptions in the offline guide. Labor, currency charges and traffic overages are excluded. Neither a conversion rate nor a hosting bill has been observed.
+With three refunds the shelter keeps RM496.80. Operator costs reach RM27.30 including RM4.80 in lost fees and RM22.50 hosting. The difference is RM469.50 before labor, currency charges and overages. Conversion and hosting costs remain assumptions.
 
 ## What we measured locally
 

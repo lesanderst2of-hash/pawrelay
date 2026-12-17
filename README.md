@@ -25,6 +25,12 @@
   1. **Fresh input & ranking (`/demo`):** Click **New pet**, create `Fig` (`cat`, `1` month, `male`, `medium`, `golden`, net goal `RM70`), then **Edit pet** to `42` months. Local LightGBM (`pr-lightgbm-db08cdcae5`) updates the 100-day wait estimate from `7.66%` to `45.30%`, moving blended rank `#4 → #1` while views-only stays `#1`.
   2. **Two-session relay, replay & refund (`/p/milo`):** Simulate `RM10.00` (`RM1.30` fee, `RM8.70` net → `RM60.90`), verify **Test payment tools → Replay confirmation** is idempotent, click **Pass the relay**, open the `/r/…` link in a second browser or incognito profile to cover the remaining `RM9.10` (`RM10.41` gross → `Fully funded`), inspect filtered referral attribution on `/evidence`, and test **Refund** under **Test ledger & refunds**.
 
+## Shelter feasibility exercise
+
+[One-page brief](submission/PawRelay-shelter-brief.pdf) · [Run the offline exercise](submission/partner.html)
+
+Open the HTML file directly. Select pooled funding and check why a single-pet appeal must pause. Choose **Same total, wrong fees** to find two errors a total-only check misses. Select **Refund B** and adjust staff capacity. All choices are fictional. The exercise neither connects to a payment processor nor records an institution’s responses.
+
 ## Inspect the community replay
 
 Open [Community](submission/judge.html#impact) after extracting the complete archive. Select **Reach goal**, **Return after 24h**, **Reverse last gift**, then **Give again**. Three distinct sessions still count as three. One returns under a simulated clock. After the reversal, the original contributor covers the gap. The final two retained gifts belong to one contributor. The replay uses a separate synthetic ledger from the video.
@@ -127,3 +133,9 @@ The film opens with two simulated gifts and compares Fig’s positions side by s
 
 - [Notebook checks](ml/README.md#clean-development-rehearsal) include a separate development-only copy and fresh-kernel comparison of four frozen artifacts. Hosted Kaggle execution remains unverified.
 - [Local HTTPS rehearsal](ops/deploy/README.md) uses Node.js 24 and OpenSSL. Run `node ops/deploy/rehearse.mjs` to exercise the runtime through an isolated TLS proxy and restore a temporary SQLite backup. The clean archive self-test now needs Python 3 and OpenSSL as well as Node. Opening the prebuilt demo only needs Node.
+
+## Local checks for the shelter exercise and competition materials
+
+From a Git checkout, run `node ops/judging/partner/build.mjs` and `node ops/judging/entry/check.mjs` for the offline checks. With the project browser dependencies installed, run `node ops/judging/partner/check.mjs` to exercise the worksheet. After editing it, regenerate the embedded inputs with `node ops/judging/partner/build.mjs --write`, then print the one-page PDF with `node ops/judging/partner/check.mjs --print`. Inspect the entire PDF and both browser layouts before recording the reviewed pair with `node ops/judging/partner/build.mjs --record-reviewed`.
+
+Use `node ops/judging/entry/prepare.mjs` for a local review folder under local-run. It runs the archive checks, separates the public Notebook candidate from the gallery and YouTube material, and generates checksums. It never publishes or submits anything. Public URLs are optional for draft preparation. To exercise the stricter mode, put only the four canonical public page URLs in local-run/entry-links.json using the generated template and run `node ops/judging/entry/prepare.mjs --require-links`. It checks format and length locally. Always verify actual access separately. Never include secrets, relay codes or private datasets.

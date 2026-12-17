@@ -42,7 +42,7 @@ const tracked = execFileSync('git', ['ls-files', '-z'], { cwd: root, encoding: '
 
 // Internal coordination, private study notes and unsent drafts stay local.
 const excluded = new Set([
-  'review/phase17.md', 'review/rules.md',
+  'review/phase17.md', 'review/phase19.md', 'review/rules.md',
   'submission/storyboard.mp4', 'review/dispatch.md', 'review/organizer-inquiry.en.md',
   'HANDOFF.md', 'PROGRESS.md', 'ISSUES.md', 'TASK_BOARD.md', 'PROJECT_CONTEXT.md',
   'design/usability.md', 'review/phase4.md', 'review/phase8.md', 'review/phase9.md',
@@ -149,6 +149,8 @@ with ZipFile(sys.argv[1]) as archive:
     'dist/index.html',
     'submission/PawRelay.mp4',
     'submission/judge.html',
+    'submission/partner.html','submission/PawRelay-shelter-brief.pdf',
+    'ops/judging/entry/prepare.mjs','ops/judging/partner/check.mjs',
     'submission/gallery.md',
     'submission/PawRelay.srt',
     'submission/writeup.md',
@@ -198,6 +200,8 @@ with ZipFile(sys.argv[1]) as archive:
   }
   assertCleanTree(unpacked)
 
+  for(const tool of ['partner/build','entry/check'])
+    execFileSync(process.execPath,['ops/judging/'+tool+'.mjs'],{cwd:unpacked,stdio:'pipe'})
   execFileSync(process.execPath, ['ops/judging/build.mjs'], { cwd: unpacked, stdio: 'pipe' })
   execFileSync(process.execPath, ['--disable-warning=ExperimentalWarning', 'ops/judging/fig-verify.mjs'], { cwd: unpacked, stdio: 'pipe' })
   execFileSync(process.execPath, ['--disable-warning=ExperimentalWarning', 'ops/planner/verify.mjs'], { cwd: unpacked, stdio: 'pipe' })

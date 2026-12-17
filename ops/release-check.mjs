@@ -93,6 +93,8 @@ execFileSync(process.execPath, ['ops/judging/build.mjs'], { cwd: root, stdio: 'i
 execFileSync(process.execPath, ['--disable-warning=ExperimentalWarning', 'ops/judging/fig-verify.mjs'], { cwd: root, stdio: 'inherit' })
 execFileSync(process.execPath, ['--disable-warning=ExperimentalWarning', 'ops/planner/verify.mjs'], { cwd: root, stdio: 'inherit' })
 execFileSync(process.execPath, ['ops/planner/replay.mjs'], {cwd:root,stdio:'inherit'})
+for(const tool of ['partner/build','entry/check'])
+  execFileSync(process.execPath,['ops/judging/'+tool+'.mjs'],{cwd:root,stdio:'inherit'})
 const report = JSON.parse(read('ml/report/final.json'))
 const freeze = JSON.parse(read('ml/report/freeze.json'))
 const model = JSON.parse(read('ml/export/model.json'))
