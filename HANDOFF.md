@@ -220,3 +220,18 @@
 复验使用 Node 24，pnpm build、pnpm test、pnpm check:ui、pnpm test:browser、pnpm check:release、pnpm pack:public，另跑 python3 ml/tests/verify_report.py 及带 pandas 的 Python 执行 ml/tests/discovery.py。日志位于 local-run/gpt-phase10。Node 42 项、双引擎 30 项、DOM 5 组通过。启动 ./启动PawRelay.command，日常演示用 127.0.0.1:4317，仅限本机。
 
 下一段先读七份记录、核对 git log/status/diff。仅回填 review/phase4.md、design/usability.md 和四份接力文档的去标识汇总。发现真实问题再由主控划定新的修复文件。真机用独立 device-check 库，先核验软键盘、原生分享、权限和移动读屏。委托真人试用前确认安排，按设计手册使用独立 trial 库，首批 5 人核对 T1–T4 是否至少 4 人独立完成，未验项保持待验。禁止并写同一文件、外传源码或敏感数据、解封模型、真实收付、伪造体验或未经授权邀请、联网发布、付费和提交。
+
+## 第十一阶段 · 本机现场测试台
+基线 b96916b，已核对七份文档和 Git。主控划定新增范围为 开始现场测试.command、ops/field/（本机助手、测试与扫码）、ops/pack-public.mjs 的私有排除、design/usability.md、review/phase4.md 及四份接力记录。目标为真机与试用零手输命令、匿名批次和证据隔离。测试仅回环、临时库及合成数据。禁止自行打开局域网、代为邀请、发布和提交，不修改模型或伪造结论。
+追加本机成本举证范围为 ops/bench.mjs、ops/benchmark.json、submission/writeup.md，均限定匿名合成负载，严禁接触真实站点或用户库。记录本机请求、实测存储和推理，不替代 A08 或 A09。
+将 ops/release-check.mjs 纳入范围，仅补基准数据与冻结模型哈希、英文稿数字核对。
+
+### 第十一阶段检查点 · 本地验收完成，等待现场证据
+
+- 反重力通过 MCP 分三路。claude-opus-5-5-high 只读审查首批与撤回规则，conversation_id 为 502a87a8-75f4-4adf-ad89-042529296e1e。gemini-4-neon-high 只读审查现场四项，e3e5c54e-1575-4340-aff9-540377c20239。gemini-4-neon-high 在独立临时目录实现 qr.js，047f69d0-5fd0-418d-a462-d180323a3d5f。主控核对新增源文件与验证图，复读源码，cmp 引入文件相同并独立解码 PNG。其余本机集成、批次、合成测试、基准与验收由主控完成。
+- 变更清单为 开始现场测试.command、ops/field 下的 host.mjs、study.mjs、panel.js、panel.css、index.html、qr.js 和 check.mjs，另有 ops/bench.mjs、ops/benchmark.json、ops/release-check.mjs、ops/pack-public.mjs、submission/writeup.md、design/usability.md、review/phase4.md、HANDOFF.md、PROGRESS.md、TASK_BOARD.md、ISSUES.md。未改 ml、api、web 或日常演示库。
+- 现场操作按 design/usability.md 开头，双击启动，关闭时先保存再退出。启动器验证仅监听 127.0.0.1:4320，未启动局域网。4321 在手机确认后临时开放，在双窗口模式仅绑定回环。日常 4317 与试用相互独立。新测试台使用逐场内存库，不能再用旧 trial-summary.ts 汇总本批。local-run/field 留本机，device.json 每系统一条，first-five.json 按首批冻结。演练不占名额。现场目录实测为空。
+- 实际验收为 Node 42/42、DOM 5 组、Chromium 与 WebKit 各 15/15、双引擎测试台合成正反例、真实 Chrome 有界面演练启动和关闭均通过。合成基准 1,000 会话、2,060 请求、0 错误，细节见 review/phase4.md。模型复核 0 失败，保留折间选择不稳、猫狗覆盖差异与校准分箱偏差三项警告。打包门禁、独立解压七组测试、HTTP、SHA-256 及私有排除均通过。没有真人或真机结论。
+- 复跑用 Node 24，项目根目录按顺序执行 pnpm build、pnpm test、pnpm check:ui、pnpm test:browser、node ops/field/check.mjs、pnpm check:release、pnpm pack:public。浏览器目录 PLAYWRIGHT_BROWSERS_PATH 指向 ../../work/v3/browsers 的绝对路径。另跑 python3 ml/tests/verify_report.py 和带 pandas 的 Python 执行 ml/tests/discovery.py。基准用 node ops/bench.mjs，禁止覆盖既有观测。保留日志在 local-run/phase11。复跑时关闭测试台，首批进行中不要重新构建。
+- 下一段先核对七份共享记录和 git log/status/diff。只许更新 review/phase4.md、design/usability.md 与四份接力记录中的匿名汇总。若实测发现问题由主控先划定修复范围并保留旧批次。手机四项分别记实，HTTP 原生分享最多为环境受限，实际接收端需另经授权在安全连接上验证。首批为 5 位独立成年人，至少 2 位平时不接触救助或众筹，至少 4 位无提示完成 T1–T4 且账本匹配，T5 仅诊断。有撤回、技术中断、冲突或背景不足则复核，不补位、不混合版本。
+- 仍待本人安排真人、核实资格与外部助手条款。Kaggle 干净运行、授权 HTTPS 部署及 14 天观测、视频和仓库公开与正式提交未执行。禁止多个智能体同改文件、解冻模型、发送邀请、写入虚构实测、外传私有记录、真实收付款、付费或擅自发布提交。收尾必须更新本文件并提交 [gpt] 检查点。

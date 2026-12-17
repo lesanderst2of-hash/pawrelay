@@ -46,7 +46,8 @@ const excluded = new Set([
   'HANDOFF.md', 'PROGRESS.md', 'ISSUES.md', 'TASK_BOARD.md', 'PROJECT_CONTEXT.md',
   'design/usability.md', 'review/phase4.md', 'review/phase8.md', 'review/phase9.md',
 ])
-const includedTracked = tracked.filter((rel) => !excluded.has(rel))
+excluded.add('开始现场测试.command')
+const includedTracked = tracked.filter((rel) => !excluded.has(rel) && !rel.startsWith('ops/field/'))
 
 function walkDist(dir, prefix = 'dist') {
   assert.ok(lstatSync(dir).isDirectory(), 'Expected a real dist directory')

@@ -36,6 +36,10 @@ Referral credit requires a matching, valid visit before the reservation. Self-op
 
 We assume one gift per donor, no paid inference API, and the fee above. At 1% giving RM15, modeled net proceeds are RM135.50. At 3% giving RM20, RM600 gross yields RM552. At 5% giving RM25, the estimate is RM1,162.50. A US$5 hosting assumption at RM4.50 per dollar would reduce the middle scenario to RM529.50. Labor, refunds, currency costs and traffic overages are excluded. These projections have no measured conversion rate or verified hosting bill behind them. The application records local usage separately.
 
+## What we measured locally
+
+On an Apple Silicon Mac running Node 24, we opened 1,000 synthetic sessions in groups of four. Each loaded a demo and one pet. The script assigned 30 sessions a simulated RM10 checkout. All 2,060 local API requests succeeded, with a median of 10.1 ms and a 95th percentile of 48.6 ms. The database occupied 47.45 MiB after a checkpoint, including the seeded history for each session. The compact model is 32,430 bytes. In a separate warm Node benchmark, scoring eight profiles took 0.045 ms at the 95th percentile. The fixed workload cannot estimate donor demand or hosted performance. It excludes page assets, network transit beyond loopback, TLS and browser rendering. Reproduce with `node ops/bench.mjs` after building and compare with `ops/benchmark.json`.
+
 ## Reproduction and assistance
 
 The accompanying notebook documents filtering, validation, calibration, error bands, ranking ablations and export. The prototype uses fictional profiles and synthetic transactions. Generative AI assisted engineering, analysis, copy and visual design. Antigravity assisted implementation and independent review. The narrated demo uses local Kokoro speech synthesis and two scripted Chromium sessions with edited timing. The hero illustration is generated, while the example portraits have a separate source register. No individual competition record is included in the application.

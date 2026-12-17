@@ -1,4 +1,5 @@
 // Offline public-package and submission preflight gate. No external network calls, no disk writes.
+import { createHash } from 'node:crypto'
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
 import { once } from 'node:events'
@@ -92,6 +93,19 @@ const report = JSON.parse(read('ml/report/final.json'))
 const freeze = JSON.parse(read('ml/report/freeze.json'))
 const model = JSON.parse(read('ml/export/model.json'))
 assert.equal(model.version, freeze.version)
+const bench = JSON.parse(read('ops/benchmark.json'))
+assert.equal(bench.modelSHA256, createHash('sha256').update(bytes('ml/export/model.json')).digest('hex'))
+assert.equal(bench.compactModelBytes, Buffer.byteLength(JSON.stringify(model)))
+assert.equal(bench.errors, 0)
+assert.equal(bench.requests, 2 * (bench.simulatedSessions + bench.simulatedPayments))
+const us = n => n.toLocaleString('en-US')
+for (const figure of [
+  us(bench.simulatedSessions) + ' synthetic sessions',
+  bench.simulatedPayments + ' sessions a simulated RM' + bench.grossEachSen / 100,
+  us(bench.requests) + ' local API requests', bench.medianMs.toFixed(1) + ' ms',
+  bench.p95Ms.toFixed(1) + ' ms', (bench.sqliteAfterCheckpointBytes / 1048576).toFixed(2) + ' MiB',
+  us(bench.compactModelBytes) + ' bytes', bench.inferenceP95BatchMs.toFixed(3) + ' ms',
+]) assert.ok(writeup.includes(figure), 'Benchmark mismatch in writeup: ' + figure)
 assert.equal(report.freeze.version, freeze.version)
 assert.deepEqual(JSON.parse(execFileSync(process.execPath, ['ops/demo-trace.ts'], { cwd: root, encoding: 'utf8' })),
   JSON.parse(read('submission/demo-trace.json')), 'Demo ledger trace drifted')

@@ -1,0 +1,29 @@
+{
+  "scope": "Local synthetic API benchmark. No people, real payments, hosted measurements or trial records.",
+  "environment": [
+    "darwin",
+    "arm64",
+    "v24.24.0"
+  ],
+  "modelSHA256": "8d0f2e846ec276bb2742eeee58e14c0eff1e0cff1265e33007cf739f5a7fa7f5",
+  "simulatedSessions": 1000,
+  "simulatedPayments": 30,
+  "grossEachSen": 1000,
+  "parallel": 4,
+  "requests": 2060,
+  "errors": 0,
+  "wallMs": 10084,
+  "clientAndServerCpuMs": 8279,
+  "medianMs": 10.0992,
+  "p95Ms": 48.6014,
+  "jsonResponseBytes": 3674560,
+  "sqliteWithWalAndShmBytes": 54575432,
+  "sqliteAfterCheckpointBytes": 49754112,
+  "staticFilesBytes": 1493108,
+  "compactModelBytes": 32430,
+  "inputsPerBatch": 8,
+  "warmBatches": 1000,
+  "inferenceMedianBatchMs": 0.0266,
+  "inferenceP95BatchMs": 0.0452,
+  "limitations": "Loopback on a Mac. HTTP latency includes local client and server. No asset downloads, TLS, rendering, campaign traffic or cloud billing. SQLite includes seeded demo history. Gift count is fixed by the script."
+}
