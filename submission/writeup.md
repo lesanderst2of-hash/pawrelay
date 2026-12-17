@@ -6,7 +6,7 @@ PawRelay turns that question into a shareable link. It also tackles a decision t
 
 ## Try a new case
 
-In a fresh Demo studio session, create Fig, a one-month-old male cat with a golden coat and medium adult size. Change only his age to 42 months. His blended rank moves from fourth to first while his views-only rank stays first. Try a different pet next. Discover filters by species and brings matching coats forward. Both preferences are optional.
+In a fresh Demo studio session, create Fig, a one-month-old male cat with a golden coat and medium adult size. Change only his age to 42 months. His blended rank moves from fourth to first while his views-only rank stays first. In the offline guide, select High score to compare a fresh estimate with outcomes in its historical score band. Discover filters by species and brings matching coats forward. Both preferences are optional.
 
 At fictional Harbor Paws, six simulated receipts contribute RM52.20 toward Milo’s RM70 target. A visitor offers RM10. We assume RM1 plus 3% per transaction, rounded to the nearest sen. The new order contributes RM8.70. A second visitor sees a shortfall of RM9.10 and a gross quote of RM10.41. That order covers RM9.10 after fees. The project closes at exactly RM70. If another payment is pending, the friend can cover only the unreserved amount. Once funded, the invitation becomes an update. Reversing the last order reopens the same link.
 

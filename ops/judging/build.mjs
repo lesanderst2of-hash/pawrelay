@@ -1,6 +1,7 @@
 // Keep the inspection page usable directly from a file URL, even without a JS module server.
 import assert from 'node:assert/strict'
 import {readFileSync,writeFileSync} from 'node:fs'
+import {figBundle} from './fig-bundle.mjs'
 import {analyze} from './sensitivity.mjs'
 import {calculate} from './scenario.mjs'
 import {scenarios} from '../../contracts/scenarios.ts'
@@ -59,7 +60,9 @@ const library=read('ops/judging/scenario.mjs').replace('export function calculat
 const embedded='/* source:start */\n'+library+'\nconst evidence = '+JSON.stringify(data)+'\n/* source:end */'
 const pattern=/\/\* source:start \*\/[\s\S]*?\/\* source:end \*\//
 assert.match(page,pattern)
-const built=page.replace(pattern,()=>embedded)
+const figPattern=/\/\* fig:start \*\/[\s\S]*?\/\* fig:end \*\//
+assert.match(page,figPattern)
+const built=page.replace(pattern,()=>embedded).replace(figPattern,()=> '/* fig:start */\n'+figBundle()+'\n/* fig:end */')
 if(process.argv.includes('--write'))writeFileSync(path(guide),built)
 else assert.equal(page===built,true,'Rebuild offline guide with node ops/judging/build.mjs --write')
 const writeup=read('submission/writeup.md')

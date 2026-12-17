@@ -136,6 +136,8 @@ try {
     'submission/PawRelay.srt',
     'submission/writeup.md',
     'submission/screens/planner-1180.png',
+    'submission/screens/fig-1080.png',
+    'ops/judging/fig-verify.mjs',
     'ops/planner/host.mjs',
     '启动接力规划.command',
     'ml/pawrelay.ipynb',
@@ -165,6 +167,7 @@ try {
   assertCleanTree(unpacked)
 
   execFileSync(process.execPath, ['ops/judging/build.mjs'], { cwd: unpacked, stdio: 'pipe' })
+  execFileSync(process.execPath, ['--disable-warning=ExperimentalWarning', 'ops/judging/fig-verify.mjs'], { cwd: unpacked, stdio: 'pipe' })
   execFileSync(process.execPath, ['--disable-warning=ExperimentalWarning', 'ops/planner/verify.mjs'], { cwd: unpacked, stdio: 'pipe' })
   // 1) Run all unit & ledger & ML tests with zero node_modules
   const testFiles = readdirSync(join(unpacked, 'tests'))

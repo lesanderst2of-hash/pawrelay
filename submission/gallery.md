@@ -38,7 +38,8 @@ All gifts, projects and receipts are simulated. The walkthrough uses two isolate
 4. [Shelter planner](screens/planner-1180.png) — With a suggested RM10 limit, three gifts cover RM17.80. Compare a limit of RM10.41 to see how two gifts could deliver the same amount with RM1.03 less in fees. This separate interactive example is available in the archive.
 5. [Friend checkout](screens/relay-360.png) — A simulated RM10.41 payment includes an RM1.31 fee. The remaining RM9.10 would finish Milo’s weekly goal.
 6. [Card](relay-card.png) — The balance stays off the image. Opening the link shows the current amount.
-7. [Validation](screens/evidence-768.png) — Compare model performance with the baseline and inspect calibration failures.
+7. [Try the model](screens/fig-1080.png) — Change Fig’s profile in the offline guide. The highlighted band shows where the model overestimated long waits. Of 66 held-out listings with scores from 50% to under 60%, 25 were still waiting after 100 days.
+8. [Validation](screens/evidence-768.png) — Compare model performance with the baseline and inspect calibration failures.
 
 ## Files
 

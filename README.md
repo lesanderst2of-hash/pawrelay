@@ -6,7 +6,7 @@
 
 ## English Quickstart for AI Fur Good Judges
 
-**[Open the interactive judge guide](submission/judge.html)** in a browser after extracting the archive. The guide works offline. Follow the two simulated gifts, compare five ranking policies and change the refund count or hosting cost. Its fixed examples are separate from the runnable application below. [Video chapters and gallery captions](submission/gallery.md)
+**[Open the interactive judge guide](submission/judge.html)** in a browser after extracting the archive. Select **Try the model**. Switch from **1 month** to **42 months**. Fig moves from fourth to first, while a views-only queue keeps him first. Try **High score** to see a band where the model overestimated delays, or change the coat color to check that the score stays the same. No server, account or installation is needed. The guide also replays two simulated gifts and compares five policies and monthly costs. [Video chapters and gallery captions](submission/gallery.md)
 
 - **Simulation boundary:** All shelters, pet profiles, receipts, and MYR amounts are fictional (`Demo only — no real money moves.`). No bank card inputs, paid inference APIs, or raw competition records are included in this repository.
 - **Primary submission artifacts:** [Writeup (`writeup.md`)](submission/writeup.md) · [168s Narrated Browser Capture (`PawRelay.mp4`)](submission/PawRelay.mp4) · [Captions (`PawRelay.srt`)](submission/PawRelay.srt) · [Locally executed notebook (`pawrelay.ipynb`)](ml/pawrelay.ipynb) · [MIT License & Third-Party Asset Notice](LICENSE) *(Note: `submission/storyboard.mp4` is an earlier silent v0.2 storyboard preview retained for history; `submission/PawRelay.mp4` is the refreshed v0.4 dual-session recording).*
@@ -15,6 +15,8 @@
   pnpm install --frozen-lockfile
   pnpm build && pnpm test
   node ops/judging/build.mjs  # checks the offline guide and writeup against source figures
+  node ops/judging/fig-verify.mjs  # compares the embedded code with the app and Python reference
+  # Regenerate after source changes with node ops/judging/build.mjs --write
   # From a Git checkout only, run pnpm check:release for the full preflight
   python3 ml/tests/verify_report.py
   pnpm start   # Opens http://127.0.0.1:4317/ (keep the same 127.0.0.1 origin)
@@ -34,6 +36,8 @@ From the extracted archive with Node.js 24, run `node ops/planner/host.mjs` and 
 The planner supports a net gap through RM10,000 and limits of RM5–200. It minimizes the number of gifts, then fees, then favors the larger minimum gift. The available choices are RM5, RM10 and an exact final quote. It suggests a higher limit only if a rise of at most 25% could reduce the count. Run `node ops/planner/verify.mjs` to check the arithmetic and ledger. With development dependencies and Chromium and WebKit installed, run `node ops/planner/check.mjs` for browser tests.
 
 ---
+
+打开[离线评审指南](submission/judge.html)，点击 **Try the model**。修改年龄、物种、性别、体型、毛色和浏览次数，查看展示位次及历史误差。评审页使用原模型、固定的虚构队列和历史汇总，不读写试用记录。离线版用于评审预览，线上系统仍待单独部署。
 
 双击 **启动接力规划.command** 打开独立的[组织者规划器](http://127.0.0.1:4322/planner/)。选 Milo，点 **Compare at RM10.41** 比较三笔与两笔。只在这个窗口打开项目和演示工作台，使用独立内存账本。按 Control+C 清空，不计入现场试用。
 

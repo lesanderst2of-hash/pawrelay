@@ -1,14 +1,18 @@
 import assert from 'node:assert/strict'
 import {existsSync,mkdirSync} from 'node:fs'
 import {chromium,webkit} from '@playwright/test'
-import {fileURLToPath} from 'node:url'
-const guide=new URL('../../submission/judge.html',import.meta.url)
-const out=fileURLToPath(new URL('../../local-run/phase13/',import.meta.url))
+import golden from '../../ml/export/golden.json' with { type:'json' }
+import {fileURLToPath,pathToFileURL} from 'node:url'
+const guide=process.argv[2]?pathToFileURL(process.argv[2]):new URL('../../submission/judge.html',import.meta.url)
+const out=fileURLToPath(new URL('../../local-run/phase15/',import.meta.url))
 mkdirSync(out,{recursive:true})
 for(const engine of [chromium,webkit]){
   const browser=await engine.launch()
   try {
-    const page=await browser.newPage()
+    // WebKit offline emulation blocks even an empty local file. Deny network routes
+    // in both engines, and also enable Chromium's offline emulation.
+    const page=await browser.newPage({offline:engine===chromium})
+    await page.route(/^https?:/i,route=>route.abort())
     const errors=[]
     page.on('pageerror',e=>errors.push(e.message))
     page.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
@@ -27,6 +31,61 @@ for(const engine of [chromium,webkit]){
     for(const width of [1280,360]){
       await page.setViewportSize({width,height:820})
       await page.reload()
+      assert.ok(await page.locator('#fig select,#fig input,#fig button').evaluateAll(xs=>
+        xs.every(x=>x.getBoundingClientRect().height>=44)))
+      await contains('#fig-score','7.66%')
+      await contains('#fig-rank','#4 of 9')
+      await contains('#fig-viewsOnly','#1')
+      await contains('#fig-queue [aria-current]','Fig')
+      await contains('#fig-history','169 held-out')
+      await click('42 months')
+      await contains('#fig-score','45.30%')
+      await contains('#fig-rank','#1 of 9')
+      await contains('#fig-movement','Olive, Pepper, Nori')
+      await contains('#fig-viewsOnly','#1')
+      await page.selectOption('#fig-primaryColor','black')
+      await contains('#fig-score','45.30%')
+      await contains('#fig-rank','#1 of 9')
+      await page.fill('#fig-views','999')
+      await contains('#fig-viewsOnly','#9')
+      await contains('#fig-score','45.30%')
+      await click('High score')
+      await contains('#fig-score','51.21%')
+      await contains('#fig-history','51.9%')
+      await contains('#fig-history','37.9% (25 of 66)')
+      await fits()
+      await page.locator('#fig').screenshot({path:out+engine.name()+'-fig-'+width+'.png'})
+      await page.locator('#fig-result summary').click()
+      await contains('#fig-formula','ranking points')
+      await fits()
+      await page.locator('#fig-result summary').click()
+      for(const [id,values,ok] of [['ageMonths',['','-1','1.5','361'],'42'],['views',['','-1','1.5','1000'],'0']]){
+        for(const value of values){
+          await page.fill('#fig-'+id,value)
+          assert.ok(await page.locator('#fig-result').isHidden())
+          await contains('#fig-error','Enter')
+        }
+        await page.fill('#fig-'+id,ok)
+        assert.ok(await page.locator('#fig-result').isVisible())
+      }
+      await page.fill('#fig-ageMonths','256')
+      await contains('#fig-band','Outside observed')
+      assert.ok(!(await page.locator('#fig-history').innerText()).includes('held-out'))
+      await page.fill('#fig-ageMonths','255')
+      await contains('#fig-band','Historical scores')
+      await page.selectOption('#fig-size','unknown')
+      await contains('#fig-band','Outside observed')
+      const results=await page.evaluate(samples=>samples.map(({pet})=>{
+        for(const [id,value] of Object.entries(pet))document.querySelector('#fig-'+id).value=value
+        document.querySelector('#fig-ageMonths').dispatchEvent(new Event('input',{bubbles:true}))
+        return [document.querySelector('#fig-score').textContent,document.querySelector('#fig-band').textContent]
+      }),golden)
+      for(const [i,{pet,riskP}] of golden.entries()){
+        assert.equal(results[i][0],(100*riskP).toFixed(2)+'%')
+        assert.equal(results[i][1].startsWith('Outside'),pet.ageMonths>255||pet.sex==='unknown'||pet.size==='unknown')
+      }
+      await click('1 month')
+      await contains('#fig-score','7.66%')
       await contains('#sum','RM60.90')
       await contains('#money','RM529.50')
       await contains('#comparison','124 of 346')
@@ -58,7 +117,23 @@ for(const engine of [chromium,webkit]){
       await page.fill('#refunds','1000');await contains('#money','cannot be covered')
       await fits()
     }
+    for(const width of [320,390,768,1024,1440]){
+      await page.setViewportSize({width,height:900})
+      await page.reload()
+      await page.getByRole('link',{name:'Try the model',exact:true}).click()
+      await contains('#fig-rank','#4 of 9')
+      await click('42 months')
+      await contains('#fig-rank','#1 of 9')
+      await click('High score')
+      await contains('#fig-history','25 of 66')
+      await page.selectOption('#fig-species','dog')
+      await page.selectOption('#fig-size','extra_large')
+      await page.fill('#fig-views','21')
+      await contains('#fig-viewsOnly','#9')
+      await fits()
+      assert.ok(await page.locator('#fig-queue li').evaluateAll(items=>items.every(x=>x.scrollWidth<=x.clientWidth)))
+    }
     assert.deepEqual(errors,[])
-    console.log('PASS offline '+engine.name()+' desktop and mobile · links, assets, receipts, policies, refunds, limits, no network')
+    console.log('PASS offline '+engine.name()+' desktop and mobile · 20 reference profiles, score bands, unsupported inputs, links, assets, receipts, policies, refunds, limits, no network')
   } finally {await browser.close()}
 }
