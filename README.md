@@ -23,7 +23,19 @@
   1. **Fresh input & ranking (`/demo`):** Click **New pet**, create `Fig` (`cat`, `1` month, `male`, `medium`, `golden`, net goal `RM70`), then **Edit pet** to `42` months. Local LightGBM (`pr-lightgbm-db08cdcae5`) updates the 100-day wait estimate from `7.66%` to `45.30%`, moving blended rank `#4 → #1` while views-only stays `#1`.
   2. **Two-session relay, replay & refund (`/p/milo`):** Simulate `RM10.00` (`RM1.30` fee, `RM8.70` net → `RM60.90`), verify **Test payment tools → Replay confirmation** is idempotent, click **Pass the relay**, open the `/r/…` link in a second browser or incognito profile to cover the remaining `RM9.10` (`RM10.41` gross → `Fully funded`), inspect filtered referral attribution on `/evidence`, and test **Refund** under **Test ledger & refunds**.
 
+## Shelter planner
+
+From the extracted archive with Node.js 24, run `node ops/planner/host.mjs` and open [Plan a food relay](http://127.0.0.1:4322/planner/). No install, sign-in or network service is needed. [See the planner](submission/screens/planner-1180.png).
+
+1. Start with Milo. Compare the RM10 and RM10.41 limits. The latter removes one transaction and RM1.03 in assumed fees. A limit is a planning suggestion. Checkout always shows the live quote.
+2. Select **Open project and checkout**. Simulate RM10. Return to the planner, refresh and prepare a link. Open it in a separate browser profile on the same computer to finish with RM10.41. Refresh again, then try a refund from the original project tab.
+3. Open **Demo studio** from the planner to add another fictional pet. The list follows the default Discover ranking. The model never sets an amount. Pending funds are excluded. Stop the server with Control+C to clear this separate in-memory ledger.
+
+The planner supports a net gap through RM10,000 and limits of RM5–200. It minimizes the number of gifts, then fees, then favors the larger minimum gift. The available choices are RM5, RM10 and an exact final quote. It suggests a higher limit only if a rise of at most 25% could reduce the count. Run `node ops/planner/verify.mjs` to check the arithmetic and ledger. With development dependencies and Chromium and WebKit installed, run `node ops/planner/check.mjs` for browser tests.
+
 ---
+
+双击 **启动接力规划.command** 打开独立的[组织者规划器](http://127.0.0.1:4322/planner/)。选 Milo，点 **Compare at RM10.41** 比较三笔与两笔。只在这个窗口打开项目和演示工作台，使用独立内存账本。按 Control+C 清空，不计入现场试用。
 
 在这台 Mac 上从 Finder 双击 **启动PawRelay.command**。服务就绪后会打开 [首页](http://127.0.0.1:4317/)。保留首次启动的终端窗口。重复双击会打开已有实例。双击 **停止PawRelay.command** 或在该窗口按 Control+C 可停止。停止服务会保留进度。
 

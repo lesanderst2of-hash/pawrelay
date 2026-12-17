@@ -90,6 +90,7 @@ const writeup = read('submission/writeup.md')
 const wordCount = writeup.trim().split(/\s+/).length
 assert.ok(wordCount >= 600 && wordCount <= 1500, `Writeup word count ${wordCount} outside [600, 1500]`)
 execFileSync(process.execPath, ['ops/judging/build.mjs'], { cwd: root, stdio: 'inherit' })
+execFileSync(process.execPath, ['--disable-warning=ExperimentalWarning', 'ops/planner/verify.mjs'], { cwd: root, stdio: 'inherit' })
 const report = JSON.parse(read('ml/report/final.json'))
 const freeze = JSON.parse(read('ml/report/freeze.json'))
 const model = JSON.parse(read('ml/export/model.json'))
@@ -208,6 +209,7 @@ for (const [rel, expected] of [
   ['submission/screens/discover-390.png', [390]],
   ['submission/screens/evidence-768.png', [768]],
   ['submission/screens/studio-1440.png', [1440]],
+  ['submission/screens/planner-1180.png', [1180]],
 ]) {
   const png = bytes(rel)
   assert.equal(png.readUInt32BE(16), expected[0], `PNG width mismatch for ${rel}`)

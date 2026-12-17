@@ -35,9 +35,10 @@ All gifts, projects and receipts are simulated. The walkthrough uses two isolate
 1. [Cover](cover.png) — A shelter food budget that two friends can finish together.
 2. [Ranking](screens/studio-1440.png) — Edit Fig in Demo studio and compare the blended policy with a views-only list. The reserved fifth turn gives an underexposed pet a place.
 3. [Discovery](screens/discover-390.png) — Explore fictional profiles on a phone-sized screen. The visitor picks the project.
-4. [Friend checkout](screens/relay-360.png) — A simulated RM10.41 payment includes an RM1.31 fee. The remaining RM9.10 would finish Milo’s weekly goal.
-5. [Card](relay-card.png) — The balance stays off the image. Opening the link shows the current amount.
-6. [Validation](screens/evidence-768.png) — Compare model performance with the baseline and inspect calibration failures.
+4. [Shelter planner](screens/planner-1180.png) — With a suggested RM10 limit, three gifts cover RM17.80. Compare a limit of RM10.41 to see how two gifts could deliver the same amount with RM1.03 less in fees. This separate interactive example is available in the archive.
+5. [Friend checkout](screens/relay-360.png) — A simulated RM10.41 payment includes an RM1.31 fee. The remaining RM9.10 would finish Milo’s weekly goal.
+6. [Card](relay-card.png) — The balance stays off the image. Opening the link shows the current amount.
+7. [Validation](screens/evidence-768.png) — Compare model performance with the baseline and inspect calibration failures.
 
 ## Files
 

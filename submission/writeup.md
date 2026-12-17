@@ -10,6 +10,8 @@ In a fresh Demo studio session, create Fig, a one-month-old male cat with a gold
 
 At fictional Harbor Paws, six simulated receipts contribute RM52.20 toward Milo’s RM70 target. A visitor offers RM10. We assume RM1 plus 3% per transaction, rounded to the nearest sen. The new order contributes RM8.70. A second visitor sees a shortfall of RM9.10 and a gross quote of RM10.41. That order covers RM9.10 after fees. The project closes at exactly RM70. If another payment is pending, the friend can cover only the unreserved amount. Once funded, the invitation becomes an update. Reversing the last order reopens the same link.
 
+What if each person can give at most RM10? The shelter planner finds the fewest gifts using the checkout buttons, then minimizes fees. RM10, RM5 and RM6.44 cover the gap. If one person can stretch to RM10.41, two gifts cover the same RM17.80 with RM1.03 less in fees. The planner excludes pending amounts and checks the link before copying. These are simulated choices. We have no evidence that people will give more.
+
 An optional pet photo stays on the device until shared. The card omits the changing balance. Its link shows the latest budget and care notes. A future live service would require verified beneficiaries, processor onboarding, reconciliation and documented use of funds. A licensed payment partner would route proceeds to the eligible shelter or rescuer. No real funds have moved.
 
 ## Who should get more visibility?

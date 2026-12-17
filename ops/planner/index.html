@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan a food relay · PawRelay</title>
+<link rel="icon" href="/paw.svg"><link rel="stylesheet" href="/planner/style.css">
+</head>
+<body>
+<div class="ribbon">Demo only — no real money moves.</div>
+<header><a class="brand" href="/"><img alt="" width="33" src="/paw.svg">PawRelay</a>
+<nav aria-label="Main"><a href="/" target="_blank" rel="noopener">Discover</a><a href="/demo" target="_blank" rel="noopener">Demo studio ↗</a></nav></header>
+<main>
+<div class="intro"><div><div class="label">For shelter organizers</div><h1>Plan a food relay</h1></div>
+<button id="refresh" class="outline">↻ &nbsp;Refresh balance</button></div>
+<p id="error" role="alert"></p><p id="loading">Opening a fresh simulation…</p>
+<div id="workspace" hidden>
+<div class="grid">
+<div class="left">
+<section class="pet">
+<div id="portrait"><img id="photo" alt=""><span id="animal"></span></div>
+<div class="body">
+<label for="project">Weekly food budget</label>
+<select id="project"></select>
+<p class="muted" id="profile"></p>
+<div class="line"><b id="goal"></b><span id="paid"></span></div>
+<progress aria-label="Simulated funds received" id="meter"></progress>
+<div class="line"><span>Available to cover</span><b id="gap"></b></div>
+<p id="held" class="note"></p>
+<a id="detail" href="/" target="_blank" rel="noopener">Open project and checkout ↗</a>
+</div>
+</section>
+<details><summary>Why this order?</summary><p id="why"></p>
+<p>The list follows Discover’s visibility policy, with funded projects last. The historical 100-day wait estimate only informs placement. It never sets a gift amount or measures urgency.</p>
+<a href="/demo" target="_blank" rel="noopener">Try a new profile in Demo studio ↗</a></details>
+</div>
+<section class="plan body">
+<div id="controls">
+<div class="label">Suggested budget per person</div>
+<div class="choices" role="group" aria-label="Suggested budget per person"><button data-cap="500">RM5</button><button data-cap="1000">RM10</button><button data-cap="1500">RM15</button><button data-cap="2000">RM20</button></div>
+<label class="custom">Custom limit (RM)<input id="cap" required type="number" min="5" max="200" value="10" step=".01" inputmode="decimal"></label>
+</div>
+<div id="outcome" aria-live="polite">
+<h2 id="headline"></h2><p id="summary"></p>
+</div>
+<div id="breakdown" hidden>
+<table><caption class="label">Suggested sequence</caption><thead><tr><th scope="col">Turn</th><th scope="col">Gift</th><th scope="col">Fee</th><th scope="col">For food</th></tr></thead><tbody></tbody><tfoot></tfoot></table>
+<p class="muted" id="strategy"></p>
+<div id="alternative" hidden><p id="trade"></p><button class="link" id="compare"></button></div>
+</div>
+<div id="actions" hidden>
+<button class="primary" id="prepare">Prepare a relay link &nbsp; →</button>
+<p class="muted">Planning only. This limit does not restrict checkout. No gift is reserved or sent.</p>
+</div>
+<div id="invite" hidden>
+<label for="url">Local relay link</label>
+<input id="url" aria-label="Local relay link" readonly>
+<div class="pair"><button id="copy" class="primary">Copy link</button><button id="dismiss" class="outline">Close</button></div>
+<p role="status" id="notice"></p>
+<small>Open the link in a separate browser profile on this computer. Check the latest quote before each turn. No external messages are sent.</small>
+</div>
+<p id="sync" role="status"></p>
+</section>
+</div>
+<footer><span>Isolated demo · Closing the server clears this ledger.</span><a href="/evidence" target="_blank" rel="noopener">Inspect referral activity ↗</a></footer>
+</div>
+</main><script type="module" src="/planner/app.mjs"></script>
+</body></html>

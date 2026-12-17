@@ -39,7 +39,13 @@ summary{cursor:pointer;font-weight:650}details p{margin-top:12px}footer{display:
 <div><div class="kicker">01 &nbsp; / &nbsp; Simulated ledger</div><h2>Where does RM10 go?</h2>
 <p>Six earlier test receipts put Milo at RM52.20. Select a step to inspect the recorded balance. Fees are RM1 plus 3% per gift, rounded to the nearest sen.</p>
 <div class="group" id="actions"><button>First gift</button><button>Friend finishes</button><button>Refund friend</button></div>
-<small>This replays a fixed test. It never writes to the app.</small></div>
+<small>This replays a fixed test. It never writes to the app.</small>
+<details id="planner" class="box tinted" style="margin-top:18px"><summary style="cursor:pointer"><strong>What if nobody can give over RM10?</strong></summary>
+<p style="margin-top:12px">Both plans put RM17.80 toward food. One extra gift means another fixed fee.</p>
+<p id="three">RM10.00 + RM5.00 + RM6.44<br>RM21.44 total · RM3.64 in fees</p>
+<p id="two">RM10.00 + RM10.41<br>RM20.41 total · RM2.61 in fees</p>
+<p>The second plan costs RM1.03 less, but only works if someone can afford the extra 41 sen. Both plans use simulated payments.</p>
+<a href="screens/planner-1180.png">Preview the shelter planner</a> · <a href="../README.md">Run it locally</a></details></div>
 <div class="box" aria-live="polite"><div class="kicker" id="stage"></div><b class="value" id="sum"></b><div class="meter"><i id="fill"></i></div><div id="receipts"></div><p id="explain" style="margin-top:14px"></p></div>
 </section>
 <section id="ranking">
