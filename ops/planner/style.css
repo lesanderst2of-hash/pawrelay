@@ -86,3 +86,8 @@ tbody th{white-space:normal;overflow-wrap:anywhere;max-width:64px}
 #words{padding:0 0 14px}
 #words label{display:block;margin-top:10px}
 #message{width:100%;padding:10px;resize:vertical;color:inherit;background:white;border-radius:12px;border:1px solid var(--line);font:inherit;font-size:14px;margin:7px 0;overflow-wrap:anywhere}
+#modes{grid-template-columns:1fr 1fr;margin:0 0 20px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.two input{display:block;width:100%;margin-top:6px;font-size:18px}
+#turns div{display:flex;flex-direction:column;gap:3px;padding:13px 16px;background:var(--mint);border-radius:15px;margin-bottom:8px}
+#turns span{font-size:14px;color:var(--sub)}

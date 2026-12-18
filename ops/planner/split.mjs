@@ -27,3 +27,25 @@ export function plan(gap, cap) {
     totalGross: best.gross, totalFee: best.gross - gap,
   }
 }
+
+// One payment per willing participant. Checkout offers two fixed amounts and
+// the exact remaining amount. Never suggest an amount above either limit.
+export function team(gap,a,b){
+  if(!Number.isSafeInteger(gap)||gap<0||gap>1_000_000||
+    [a,b].some(x=>!Number.isSafeInteger(x)||x<500||x>20000))
+    throw RangeError('Check the gap and both budgets')
+  if(!gap)return {a:0,b:0,first:null}
+  const finish=fill(gap)
+  if(finish<=a)return {a:finish,b:0,first:'A'}
+  if(finish<=b)return {a:0,b:finish,first:'B'}
+  const options=[]
+  for(const first of ['A','B']){
+    for(const gift of [1000,500]){
+      if(net(gift)>=gap)continue
+      const tail=fill(gap-net(gift))
+      const offer=first==='A'?{a:gift,b:tail,first}:{a:tail,b:gift,first}
+      if(offer.a<=a&&offer.b<=b)options.push(offer)
+    }
+  }
+  return options.sort((x,y)=>x.a+x.b-y.a-y.b||Math.abs(x.a-x.b)-Math.abs(y.a-y.b))[0]??null
+}

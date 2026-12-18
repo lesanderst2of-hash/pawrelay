@@ -33,6 +33,18 @@
 <a href="/demo" target="_blank" rel="noopener">Try a new profile in Demo studio ↗</a></details>
 </div>
 <section class="plan body">
+<div id="modes" class="choices" role="group" aria-label="Planning method">
+<button id="common" aria-pressed="true">Same limit</button>
+<button id="different" aria-pressed="false">Two budgets</button>
+</div>
+<div id="budgets" hidden>
+<div class="label">Maximum per person · RM</div>
+<div class="two">
+<label>Friend A<input id="limitA" type="number" required min="5" max="200" step=".01" inputmode="decimal" value="10.41"></label>
+<label>Friend B<input id="limitB" type="number" required min="5" max="200" step=".01" inputmode="decimal" value="10"></label>
+</div>
+<small>One optional turn each. Limits stay on this device and are never included in the invitation.</small>
+</div>
 <div id="controls">
 <div class="label">Suggested budget per person</div>
 <div class="choices" role="group" aria-label="Suggested budget per person"><button data-cap="500">RM5</button><button data-cap="1000">RM10</button><button data-cap="1500">RM15</button><button data-cap="2000">RM20</button></div>
@@ -41,6 +53,7 @@
 <div id="outcome" aria-live="polite">
 <h2 id="headline"></h2><p id="summary"></p>
 </div>
+<div id="turns" hidden></div>
 <div id="breakdown" hidden>
 <table><caption class="label">Suggested sequence</caption><thead><tr><th scope="col">Turn</th><th scope="col">Gift</th><th scope="col">Fee</th><th scope="col">For food</th></tr></thead><tbody></tbody><tfoot></tfoot></table>
 <p class="muted" id="strategy"></p>

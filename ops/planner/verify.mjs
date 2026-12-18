@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict'
+import './team-check.mjs'
+import './pilot-check.mjs'
 import {plan} from './split.mjs'
 import {oracle} from './oracle.mjs'
 import {net,fee,fill} from '../../contracts/money.ts'

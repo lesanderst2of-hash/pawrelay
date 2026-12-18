@@ -2,7 +2,7 @@ import {api,rm} from '/web/src/api.ts'
 import {rank,unavailable} from '/web/src/ranking.ts'
 import {infer} from '/web/src/validation.ts'
 import {fee,net} from '/contracts/money.ts'
-import {plan} from './split.mjs'
+import {plan,team} from './split.mjs'
 
 const $=id=>document.getElementById(id)
 const text=(id,value)=>{$(id).textContent=value}
@@ -44,13 +44,27 @@ function row(label,gross,count=1){
   }
   return tr
 }
+let paired=false
+const limits=[$('limitA'),$('limitB')]
+function switchMode(enabled){
+  paired=enabled
+  $('common').setAttribute('aria-pressed',String(!paired))
+  $('different').setAttribute('aria-pressed',String(paired))
+  renderPlan()
+}
+$('common').onclick=()=>switchMode(false)
+$('different').onclick=()=>switchMode(true)
+for(const field of limits)field.oninput=()=>renderPlan()
 function renderPlan(){
   clearInvite()
   show('actions',false)
   show('breakdown',false)
   const p=current, cap=readCap()
   for(const b of buttons)b.setAttribute('aria-pressed',String(Number(b.dataset.cap)===cap))
-  show('controls',!!p.availableNetSen)
+  show('modes',!!p.availableNetSen)
+  show('controls',!!p.availableNetSen&&!paired)
+  show('budgets',!!p.availableNetSen&&paired)
+  show('turns',false)
   const gap=p.availableNetSen
   function message(title,body){text('headline',title);text('summary',body)}
   if(!gap){
@@ -58,8 +72,41 @@ function renderPlan(){
     else message('The rest is reserved','Wait for the pending payment to settle or expire. No invitation can be prepared right now.')
     return
   }
-  if(!cap){message('Check the limit','Enter RM5 to RM200 with up to two decimal places.');return}
+  if(!paired&&!cap){message('Check the limit','Enter RM5 to RM200 with up to two decimal places.');return}
   if(gap>1000000){message('Outside this planner’s range','The largest supported net gap is RM10,000.');return}
+  if(paired){
+    if(limits.some(x=>!x.validity.valid)){
+      message('Check both budgets','Enter RM5 to RM200 for each person, with up to two decimal places.')
+      return
+    }
+    const [a,b]=limits.map(x=>Math.round(x.valueAsNumber*100))
+    const result=team(gap,a,b)
+    if(!result){
+      message('Two turns fall short','Neither order covers this gap with the available checkout buttons. Keep both limits. A friend can also follow updates without giving.')
+      return
+    }
+    const {a:x,b:y,first}=result
+    const steps=first==='A'?[['A',x],['B',y]]:[['B',y],['A',x]]
+    if(!steps[1][1])steps.pop()
+    message('Friend '+first+(steps.length===2?' goes first':' can finish'),
+      rm(x+y)+' total puts '+rm(gap)+' toward food after '+rm(x+y-gap)+' in fees.'+
+      (p.reservedNetSen?' Reserved funds are still pending.':''))
+    $('turns').replaceChildren(...steps.map(([who,gross],i)=>{
+      const item=document.createElement('div')
+      const title=document.createElement('b'),detail=document.createElement('span')
+      title.textContent=(i===steps.length-1?'Finish':'First')+' · Friend '+who+' · '+rm(gross)
+      detail.textContent=rm(net(gross))+' for food · '+rm(fee(gross))+' fee'
+      item.append(title,detail)
+      return item
+    }))
+    const hint=document.createElement('p')
+    hint.className='muted'
+    hint.textContent='Use the exact balance for the last turn. Refresh after each gift. Nobody has made a commitment.'
+    $('turns').append(hint)
+    show('turns',true)
+    show('actions',true)
+    return
+  }
   const {gifts,totalGross,totalFee}=plan(gap,cap)
   const n=gifts.length
   message(n===1?'One gift would do it':n+' gifts would do it',
@@ -105,6 +152,7 @@ function renderPlan(){
   show('actions',true)
 }
 function renderProject(p,ranked){
+  if(current?.id!==p.id)for(const field of limits)field.value=field.defaultValue
   current=p
   selected=p.id
   choice.value=p.id

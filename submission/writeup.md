@@ -10,7 +10,7 @@ In Demo studio, create Fig, a one-month-old male cat with a golden coat and medi
 
 At fictional Harbor Paws, six receipts contribute RM52.20 toward Milo’s RM70 target. Fees are RM1 plus 3% per transaction, rounded to the nearest sen. The first RM10 adds RM8.70. The friend’s RM10.41 adds exactly RM9.10. Pending funds reduce the quote. Once funded, the invitation becomes an update. Reversing the last order reopens the same link.
 
-If nobody can exceed RM10, the separate planner suggests RM10, RM5 and RM6.44. If one friend can stretch to RM10.41, two gifts deliver the same net amount for RM1.03 less in fees. The planner minimizes gift count, then fees, within checkout options. It rechecks the balance before copying.
+With an RM10 cap, three gifts cover the gap. Two friends with limits of RM10.41 and RM10 pay RM1.03 less in fees if the second goes first. The separate planner tests both orders. Across 105,421 synthetic cases where neither could finish alone, flexible order worked in 42,970 versus 32,645 for fixed order. These are feasible combinations, not conversions.
 
 Photos stay on the device until shared. A future payment provider would pay verified shelters directly. PawRelay would never hold donations. No money has moved.
 

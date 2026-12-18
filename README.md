@@ -51,6 +51,8 @@ Under [Monthly costs](submission/judge.html#cost), change the number of refunds.
 
 ## Shelter planner
 
+Select **Two budgets**. Friend B can give RM10 first so A can finish with RM10.41. Lower A’s limit to RM10 and the two-turn plan disappears. The link never contains either limit. [Mobile view](submission/screens/team.png) · [Comparison and pilot protocol](ops/planner/pilot.md)
+
 From the extracted archive with Node.js 24, run `node ops/planner/host.mjs` and open [Plan a food relay](http://127.0.0.1:4322/planner/). No install, sign-in or network service is needed. [See the planner](submission/screens/planner-1180.png).
 
 To try a relay, open Milo’s project in another tab of the same profile and simulate RM10. Refresh the planner balance. Prepare a link and choose **Copy link** or **Include a short invitation**. Use another browser profile on the same computer to simulate the remaining RM10.41. Refresh the organizer tab and scroll to [Follow the relay](submission/screens/follow-1040.png). Leave a single demo thank-you and reopen the original link. Refund the final gift from the organizer’s project page and refresh both views. The original link reopens for RM9.10 net. The note makes no claim of a transfer. The planner uses its own in-memory ledger and clears when stopped. Its features are separate from the frozen field app and VPS runtime.

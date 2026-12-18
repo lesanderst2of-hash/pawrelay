@@ -10,7 +10,7 @@ async function fits(p){
   assert.ok(await p.evaluate(()=>[document.documentElement,...document.querySelectorAll('section,table,.body')]
     .every(el=>el.scrollWidth<=el.clientWidth+1)))
 }
-const out='local-run/phase18/'
+const out='local-run/phase22/'
 mkdirSync(out,{recursive:true})
 for(const engine of [chromium,webkit]){
   const browser=await engine.launch()
@@ -60,6 +60,31 @@ for(const engine of [chromium,webkit]){
     await p.setViewportSize({width:360,height:780})
     await fits(p)
     await shot(360)
+    await q('different').click()
+    await expect(q('headline')).toHaveText('Friend B goes first')
+    await expect(q('turns')).toContainText('Finish · Friend A · RM10.41')
+    await expect(q('summary')).toContainText('RM2.61')
+    for(const width of [320,360,1180]){
+      await p.setViewportSize({width,height:820})
+      await fits(p)
+      await p.locator('section.plan').screenshot({path:out+engine.name()+'-team-'+width+'.png'})
+    }
+    await p.setViewportSize({width:360,height:780})
+    await q('limitA').fill('10')
+    await expect(q('headline')).toHaveText('Two turns fall short')
+    await expect(q('actions')).toBeHidden()
+    await q('limitB').fill('10.41')
+    await expect(q('headline')).toHaveText('Friend A goes first')
+    await q('limitB').fill('20')
+    await expect(q('headline')).toHaveText('Friend B can finish')
+    await q('prepare').click()
+    await expect(q('invite')).toBeVisible()
+    assert.doesNotMatch(await q('message').inputValue(),/RM|Friend B|20\.00/)
+    await q('limitB').fill('4.99')
+    await expect(q('invite')).toBeHidden()
+    await expect(q('turns')).toBeHidden()
+    await expect(q('headline')).toHaveText('Check both budgets')
+    await q('common').click()
     await q('compare').click()
     await expect(q('cap')).toHaveValue('10.41')
     await expect(q('summary')).toContainText('RM20.41')
