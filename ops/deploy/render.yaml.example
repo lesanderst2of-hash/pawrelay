@@ -1,3 +1,4 @@
+# 1 GB is illustrative for live data only. Budget backup storage separately and monitor free space.
 # Controlled Render single-instance Docker blueprint template for PawRelay.
 # DO NOT connect or deploy without explicit participant authorization.
 

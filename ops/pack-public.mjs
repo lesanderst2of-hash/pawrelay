@@ -42,7 +42,7 @@ const tracked = execFileSync('git', ['ls-files', '-z'], { cwd: root, encoding: '
 
 // Internal coordination, private study notes and unsent drafts stay local.
 const excluded = new Set([
-  'review/phase17.md', 'review/phase19.md', 'review/phase20.md', 'review/rules.md',
+  'review/phase17.md', 'review/phase19.md', 'review/phase20.md', 'review/phase21.md', 'review/rules.md',
   'submission/storyboard.mp4', 'review/dispatch.md', 'review/organizer-inquiry.en.md',
   'HANDOFF.md', 'PROGRESS.md', 'ISSUES.md', 'TASK_BOARD.md', 'PROJECT_CONTEXT.md',
   'design/usability.md', 'review/phase4.md', 'review/phase8.md', 'review/phase9.md',
@@ -164,7 +164,8 @@ with ZipFile(sys.argv[1]) as archive:
     '启动接力规划.command',
     'ml/pawrelay.ipynb',
     'ops/reproduce/prepare.py',
-    'ops/reproduce/replay.py',
+    'ops/reproduce/replay.py','ops/reproduce/verify_download.py','ops/reproduce/README.md',
+    'ops/deploy/storage.json','ops/deploy/snapshot.mjs',
     'ops/deploy/check-caddy.mjs', 'ops/deploy/check-docker.mjs', 'ops/deploy/docker-benchmark.json',
     'ops/deploy/rehearse.mjs',
     'ops/deploy/edge.Caddyfile',
@@ -207,6 +208,7 @@ with ZipFile(sys.argv[1]) as archive:
   execFileSync(process.execPath, ['--disable-warning=ExperimentalWarning', 'ops/planner/verify.mjs'], { cwd: unpacked, stdio: 'pipe' })
   execFileSync(process.execPath, ['ops/planner/replay.mjs'], {cwd:unpacked,stdio:'pipe'})
   execFileSync('python3', ['-B','ops/reproduce/check.py'], {cwd:unpacked,stdio:'pipe'})
+  execFileSync(process.execPath, ['ops/deploy/snapshot-check.mjs'], {cwd:unpacked,stdio:'pipe'})
   execFileSync(process.execPath, ['ops/deploy/rehearse.mjs'], {cwd:unpacked,stdio:'pipe',timeout:45000})
   // 1) Run all unit & ledger & ML tests with zero node_modules
   const testFiles = readdirSync(join(unpacked, 'tests'))

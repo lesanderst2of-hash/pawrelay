@@ -22,7 +22,7 @@ We used the Adoption Prediction table supplied for AI Fur Good. Of 14,993 labele
 
 We split by rescuer and froze 646 unseen rescuers with 1,734 listings. The remaining 9,831 listings from 3,659 rescuers were used for development. There was no rescuer overlap. Within five outer folds we fitted sigmoid calibration on four inner group folds. LightGBM beat logistic regression on average precision in four outer folds. Two fold differences were smaller than 0.001. Pooled average precision rose from 0.407 to 0.419 and Brier loss fell from 0.183 to 0.181. We froze the selected model, calibration and ranking policy before the independent evaluation.
 
-On the held-out rescuers, ROC-AUC was 0.688, average precision was 0.372 versus 0.242 for the constant baseline, and Brier loss was 0.170 versus 0.184. Performance varied by species. AUC was 0.729 for cats and 0.660 for dogs. The mean predicted rate for dogs exceeded the observed rate by 3.8 percentage points. The top calibration bin averaged 51.9% predicted versus 37.9% observed across 66 listings. A separate top-decile analysis found 106 faster outcomes in 183 listings. Missing profile fields and ages beyond the observed range add uncertainty. An adoption delay is a noisy historical signal, with no claim about health, intrinsic value or willingness to donate.
+On the held-out rescuers, ROC-AUC was 0.688, average precision was 0.372 versus 0.242 for the constant baseline, and Brier loss was 0.170 versus 0.184. Performance varied by species. AUC was 0.729 for cats and 0.660 for dogs. The mean predicted rate for dogs exceeded the observed rate by 3.8 percentage points. The top calibration bin averaged 51.9% predicted versus 37.9% observed across 66 listings. Missing fields and out-of-range ages add uncertainty. An adoption delay is a noisy historical signal, with no claim about health, intrinsic value or willingness to donate.
 
 ## A choice the judges can inspect
 
@@ -58,7 +58,7 @@ Suppose all 30 gifts would arrive anyway. Replacing ten RM20 gifts with twenty R
 
 On Apple Silicon with Node 24, we opened 1,000 synthetic sessions in groups of four. Each loaded a demo and one pet. The script assigned 30 sessions a simulated RM10 checkout. All 2,060 local API requests succeeded, with a median of 10.1 ms and a 95th percentile of 48.6 ms. SQLite occupied 47.45 MiB after a checkpoint, including the seeded history for each session. The compact model is 32,430 bytes. In a separate warm Node benchmark, scoring eight profiles took 0.045 ms at the 95th percentile. Local Docker through Caddy (one CPU, 256 MiB) completed all 2,060 synthetic requests at 111.99 ms p95. A repeat completed all requests at 49.00 ms p95. Peak memory including cache reached 186.3 MiB across the two runs. These API tests exclude static assets.
 
-Caching versioned assets cut median response bytes on reopening a relay by 72.0% in Chromium and 71.8% in WebKit (five runs per setting, local HTTP via Caddy). Balances stayed live. These tests establish neither donor demand nor cloud costs.
+Caching versioned assets cut median response bytes on reopening a relay by 72.0% in Chromium and 71.8% in WebKit (five runs per setting, local HTTP via Caddy). Balances stayed live. In a separate 3,000-session synthetic ledger (138.91 MiB), an online backup restored all 90 referrals. Copying the database without its pending log lost one despite passing integrity checks. Neither donor demand nor cloud costs were measured.
 
 ## Reproduction and assistance
 

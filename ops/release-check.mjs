@@ -248,6 +248,7 @@ for (let i = 0; i < markers.length; i++) {
 }
 
 execFileSync('python3', ['-B','ops/reproduce/check.py'], {cwd:root,stdio:'inherit'})
+execFileSync(process.execPath,['ops/deploy/snapshot-check.mjs'],{cwd:root,stdio:'inherit'})
 const run=JSON.parse(read('ops/deploy/docker-benchmark.json'))
 assert.equal(run.http200,2*(run.syntheticSessions+run.simulatedGifts))
 assert.equal(run.syntheticSessions,1000)

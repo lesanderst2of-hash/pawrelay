@@ -1,0 +1,45 @@
+{
+  "scope": "synthetic-ledger-only",
+  "runtime": [
+    "darwin",
+    "arm64",
+    "v24.24.0",
+    "3.54.1"
+  ],
+  "digest": "e16e24ccfb75fb753ead1cc90ac011686b02f95bc13af4d1e42cef9f767d1aeb",
+  "checkpoints": [
+    {
+      "sessions": 1000,
+      "rooms": 970,
+      "relays": 30,
+      "restoredAndReversed": 30,
+      "staleRelays": 29,
+      "dbBytes": 48459776,
+      "backupBytes": 48459776,
+      "walSampleMax": 5001712,
+      "shmBytes": 32768
+    },
+    {
+      "sessions": 2000,
+      "rooms": 1940,
+      "relays": 60,
+      "restoredAndReversed": 60,
+      "staleRelays": 59,
+      "dbBytes": 96960512,
+      "backupBytes": 96960512,
+      "walSampleMax": 5001712,
+      "shmBytes": 32768
+    },
+    {
+      "sessions": 3000,
+      "rooms": 2910,
+      "relays": 90,
+      "restoredAndReversed": 90,
+      "staleRelays": 89,
+      "dbBytes": 145653760,
+      "backupBytes": 145653760,
+      "walSampleMax": 5001712,
+      "shmBytes": 32768
+    }
+  ]
+}

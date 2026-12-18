@@ -68,7 +68,12 @@ def run(csv, rehearsal=False):
                    JUPYTER_CONFIG_DIR=str(location/'jupyter'),PYTHONNOUSERSITE='1',PYTHONDONTWRITEBYTECODE='1',
                    PAW_CSV=str(csv),PAW_FREEZE=str(ML/'report/freeze.json'),PAW_OUT=str(out),PAW_FINAL='0')
         if rehearsal:
-            for key in ('PAW_FREEZE','PAW_OUT','PAW_FINAL'):
+            # No PAW overrides, no copying the input, and no change to the host filesystem layout.
+            # Simulate the notebook's relative-path fallback inside the temporary working folder.
+            require(not Path('/kaggle/input').exists(), 'Use the local rehearsal only outside Kaggle')
+            (location/'train').mkdir()
+            (location/'train/train.csv').symlink_to(csv.resolve())
+            for key in ('PAW_CSV','PAW_FREEZE','PAW_OUT','PAW_FINAL'):
                 env.pop(key)
         # Pin the kernel to this interpreter rather than a user-installed Python.
         km = AsyncKernelManager(kernel_name='python3', transport='ipc', ip=str(location/'kernel'))
@@ -80,7 +85,13 @@ def run(csv, rehearsal=False):
         count = validate(doc)
         require(count==7, 'Incomplete replay')
         hashes = compare(out)
-        return dict(scope='local-development', rehearsal=rehearsal, executedCells=count, sourceNotebookSHA256=sha(path),
+        if rehearsal:
+            from verify_download import verify
+            executed=location/'rehearsal.ipynb'
+            nbformat.write(doc,executed)
+            receipt=verify(executed,out)
+            require(receipt['status']=='exact','Development download check failed')
+        return dict(downloadChecked=rehearsal,hostedExecutionVerified=False,scope='local-development', rehearsal=rehearsal, executedCells=count, sourceNotebookSHA256=sha(path),
                     holdoutEvaluated=False, artifactSHA256=hashes)
 
 

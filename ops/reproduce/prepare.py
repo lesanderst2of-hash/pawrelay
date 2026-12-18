@@ -1,5 +1,6 @@
 """Produce a clean development-only rehearsal of the submission notebook."""
 from pathlib import Path
+import hashlib
 import json
 import sys
 
@@ -22,7 +23,7 @@ def build():
 
 Use a fresh Python session and attach only the authorized AI Fur Good Adoption Prediction input. Run all cells with internet disabled. This copy checks the source hash, trains on development folds and compares four generated artifacts with the frozen local reference. The held-out outcomes are never evaluated here.
 
-Use the executed submission notebook for the sealed evaluation. If versions or results differ, save the mismatch and inspect the environment. Do not tune against the holdout. No external calls, uploads or installs are required.
+Use the executed submission notebook for the sealed evaluation. A version-only difference requires manual review. For any changed results, stop and inspect the environment. Do not tune against the holdout. No external calls, uploads or installs are required.
 """
     # Keep training functions identical. Make the only invocation explicitly development-only.
     run = ''.join(cells[5]['source'])
@@ -42,11 +43,21 @@ if 'holdout' in report or (out/'report/final.json').exists():
     cells[5]['source'] = run[:start]+guard.replace('SOURCE_DIGEST',repr(freeze['sourceSHA256']))+run[end:]
     nb['cells'][9]['source'] = '## 5   Freeze and local inference\n\nThe original functions are unchanged. The rehearsal calls the development branch only.'
     digests = {rel:sha(ML/rel) for rel in ARTIFACTS}
-    cells[6]['source'] = ''.join(cells[6]['source'])+'\nreference = '+repr(digests)+"""
+    development=json.loads((ML/'report/development.json').read_text())
+    environment=development.pop('environment')
+    core=hashlib.sha256(json.dumps(development,sort_keys=True,allow_nan=False).encode()).hexdigest()
+    cells[6]['source'] = ''.join(cells[6]['source'])+'\nreference = '+repr(digests)+'\nreference_core = '+repr(core)+'\nreference_env = '+repr(environment)+"""
 drift = [name for name, value in reference.items() if hashlib.sha256((out/name).read_bytes()).hexdigest() != value]
-if drift:
+if not drift:
+    print('PASS · 4 development artifacts match. Holdout evaluation disabled.')
+elif drift == ['report/development.json']:
+    actual = json.loads((out/'report/development.json').read_text())
+    versions = actual.pop('environment')
+    if set(versions) != set(reference_env) or versions == reference_env or hashlib.sha256(json.dumps(actual,sort_keys=True,allow_nan=False).encode()).hexdigest() != reference_core:
+        raise RuntimeError('Development report differs beyond package versions. Stop and inspect.')
+    print('REVIEW · environment differs. Three artifacts match exactly. Development values match. Holdout evaluation disabled.')
+else:
     raise RuntimeError('Reference mismatch. Check versions and artifact differences in ' + ', '.join(drift))
-print('PASS · 4 development artifacts match. Holdout evaluation disabled.')
 """
     return nb
 

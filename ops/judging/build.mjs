@@ -10,6 +10,7 @@ import {calculate} from './scenario.mjs'
 import {scenarios} from '../../contracts/scenarios.ts'
 import {film} from './film.mjs'
 import './counter-check.mjs'
+import '../deploy/storage-check.mjs'
 import './film-check.mjs'
 import {fee} from '../../contracts/money.ts'
 const path = rel => new URL('../../'+rel,import.meta.url)
@@ -66,14 +67,15 @@ for(let i=0;i<2;i++){
   assert.ok(bandwidth[i+2].steps[2]<bandwidth[i].steps[2])
   assert.ok(bandwidth[i+2].total<bandwidth[i].total)
 }
-const data={frames:scriptRelay(),bandwidth,rows,trace,interval:replay.combinedShareDelta.exposure.slice(1),modelDelta}
+const data={storage:json('ops/deploy/storage.json').checkpoints,frames:scriptRelay(),bandwidth,rows,trace,interval:replay.combinedShareDelta.exposure.slice(1),modelDelta}
 const guide='submission/judge.html'
 const page=read(guide)
 const library=read('ops/judging/scenario.mjs').replace('export function calculate','function calculate')
 const budget=read('ops/judging/budget.mjs').replace('export function breakEven','function breakEven')
 const counter=read('ops/judging/counter.mjs').replace('export function compare','function compare')
 const transcript=film(read('submission/PawRelay.srt'),json('ops/film/lines.json'),read('submission/gallery.md'))
-const embedded='/* source:start */\n'+budget+'\n'+library+'\nconst compare=(()=>{\n'+counter+'\nreturn compare})()\nconst evidence = '+JSON.stringify(data)+'\n/* source:end */'
+const capacity=read('ops/deploy/headroom.mjs').replace('export function capacity','function capacity')
+const embedded='/* source:start */\n'+budget+'\n'+library+'\nconst compare=(()=>{\n'+counter+'\nreturn compare})()\nconst capacity=(()=>{\n'+capacity+'\nreturn capacity})()\nconst evidence = '+JSON.stringify(data)+'\n/* source:end */'
 const pattern=/\/\* source:start \*\/[\s\S]*?\/\* source:end \*\//
 assert.match(page,pattern)
 const figPattern=/\/\* fig:start \*\/[\s\S]*?\/\* fig:end \*\//

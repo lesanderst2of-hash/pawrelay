@@ -7,6 +7,7 @@ import tempfile
 
 from notebook_guard import validate
 from prepare import build
+from download_check import tests as download_tests
 from replay import ML, check_input, compare, require
 
 
@@ -61,6 +62,7 @@ def main():
         (stage/'report/final.json').write_text('{}')
         rejects(lambda:compare(stage))
         rejects(lambda:check_input(stage/'report/final.json'))
+    download_tests()
     print('PASS Notebook execution sequence, code parity, 20 fixtures, chart and 13 rejection tests')
 
 

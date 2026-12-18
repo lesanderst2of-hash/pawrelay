@@ -50,6 +50,14 @@ summary{cursor:pointer;font-weight:650}details p{margin-top:12px}footer{display:
 #transcript li{break-inside:avoid;padding:6px 0}#transcript a{font-weight:650}
 #transcript p{margin:4px 0 6px}#transcript summary{padding:10px 0}
 @media(max-width:760px){#transcript ol{columns:1}#additional .box{position:static}#additional .group{gap:6px}#additional button{padding:9px 12px}}
+#routes summary{padding:10px 0}.routes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:12px 0}
+.routes div{border-top:2px solid #c3854c;padding-top:15px}.routes p{font-size:15px}
+#capacity{scroll-margin-top:20px}#capacity .group{margin-bottom:14px;gap:8px}
+#capacity .track{background:#fdfcf6;height:12px;margin:10px 0}
+#capacity .track i{background:#216443}
+#capacity [data-tight=true] i{background:#a7411e}
+#disk-reading{font-weight:700;margin:10px 0}#disk-summary{margin-top:12px}
+@media(max-width:760px){.routes{grid-template-columns:1fr}#capacity .group button{padding:9px}}
 </style></head>
 <body><header><div class="brand"><img src="../web/public/paw.svg" width="31" height="31" alt="">PawRelay</div><nav aria-label="Guide"><a href="#relay">Receipts</a><a href="#fig">Try the model</a><a href="#ranking">Ranking</a><a href="#impact">Community</a><a href="#cost">Monthly costs</a><a href="#additional">Added value</a></nav></header>
 <main>
@@ -64,6 +72,12 @@ summary{cursor:pointer;font-weight:650}details p{margin-top:12px}footer{display:
 <small>Each time opens the local video. If your player starts at the beginning, seek to the printed time.</small>
 <!-- transcript:start --><ol><li><a href="PawRelay.mp4#t=0">00:00 · Two gifts, one week</a><p>Milo’s food budget is RM17.80 short. Can two friends close the gap after fees?</p></li><li><a href="PawRelay.mp4#t=10">00:10 · A new profile</a><p>They can. But who gets seen first? Let’s add Fig, a one-month-old male cat.</p></li><li><a href="PawRelay.mp4#t=20">00:20 · One field changes</a><p>Change only Fig’s age to 42 months. His long-wait estimate rises, moving him from fourth to first.</p></li><li><a href="PawRelay.mp4#t=31">00:31 · Who gets seen?</a><p>By views alone, Fig stays first. In the blended ranking, every fifth spot favors a less-seen pet.</p></li><li><a href="PawRelay.mp4#t=43">00:43 · A familiar face</a><p>Now on Discover, we choose a coat option to browse matching pets and meet Milo.</p></li><li><a href="PawRelay.mp4#t=54">00:54 · Follow the money</a><p>From a simulated RM10 gift, RM1.30 goes to fees. Milo’s food budget gets RM8.70.</p></li><li><a href="PawRelay.mp4#t=66">01:06 · One receipt</a><p>Replay the same confirmation. Nothing counts twice, and the balance stays at RM60.90.</p></li><li><a href="PawRelay.mp4#t=76">01:16 · The invitation</a><p>Add a pet photo to make a relay card. The picture stays on this device until you share it.</p></li><li><a href="PawRelay.mp4#t=87">01:27 · A second browser</a><p>The link opens in a second browser session. The friend sees the latest gap of RM9.10.</p></li><li><a href="PawRelay.mp4#t=97">01:37 · A precise finish</a><p>A simulated RM10.41 covers the fee and brings Milo’s net balance to exactly RM70.</p></li><li><a href="PawRelay.mp4#t=108">01:48 · Referral credit</a><p>We count unique sessions that opened a link before checkout. Self-visits and previews earn no referral credit.</p></li><li><a href="PawRelay.mp4#t=120">02:00 · A reversible gift</a><p>Refund the second gift. Its referral credit disappears and the same link reopens with RM9.10 left.</p></li><li><a href="PawRelay.mp4#t=132">02:12 · Model validation</a><p>On unseen rescuers, average precision rose from 0.242 to 0.372. The highest risk group was overestimated.</p></li><li><a href="PawRelay.mp4#t=145">02:25 · What could reach a shelter?</a><p>If 30 of 1,000 monthly users each give RM20, the projected net is RM552 before hosting.</p></li><li><a href="PawRelay.mp4#t=156">02:36 · Try a new case</a><p>A future payment partner would pay verified shelters directly. No money moved here. Try a new pet yourself.</p></li></ol><!-- transcript:end -->
 </details>
+<details id="routes"><summary>Explore the budget, community and photo features</summary>
+<div class="routes">
+<div><h3>Budget deployment</h3><p>What fits on a small disk? Compare a single database with a full backup rotation.</p><a href="#capacity">Check storage</a> · <a href="#additional">Test the margin</a></div>
+<div><h3>Community engagement</h3><p>Follow the invitation from first open to return. Reverse the last gift and watch the credit change.</p><a href="#impact">Replay the referral</a></div>
+<div><h3>Personal photo card</h3><p>Make a shareable keepsake on the device. This feature is free. Willingness to pay is untested.</p><a href="PawRelay.mp4#t=76">Watch at 01:16</a> · <a href="relay-card.png">See the card</a></div>
+</div></details>
 <noscript>Enable JavaScript to explore the examples offline.</noscript>
 <section id="relay" class="grid">
 <div><div class="kicker">01 &nbsp; / &nbsp; Simulated ledger</div><h2>Where does RM10 go?</h2>
@@ -152,6 +166,20 @@ summary{cursor:pointer;font-weight:650}details p{margin-top:12px}footer{display:
 <div id="transfer"></div>
 <p class="muted">Medians of encoded response bodies on local HTTP via Caddy, in decimal kilobytes. Excludes headers, TLS, uploads and external network costs. The same three-step journey can involve two visitors. This test does not estimate monthly traffic.</p>
 <a href="../ops/deploy/transfer.json">Inspect all 20 runs</a> · <a href="../ops/deploy/README.md">Reproduce locally</a></details>
+</section>
+<section class="grid" id="capacity">
+<div><div class="kicker">Storage · local stress test</div><h2>Will the last gift survive?</h2>
+<p>We simulated three batches of 1,000 sessions. In each batch, 30 friends finished a relay. We deliberately left the last confirmation in the database write-ahead log.</p>
+<p>Copying the database file alone passed SQLite’s integrity check every time, yet each copy lost one referral. Online backups kept all three sets of records. We replayed confirmations and reversed gifts twice in isolated restores. Each reversal counted once.</p>
+<div id="restores"></div>
+<small>Counts are cumulative. Synthetic sessions include seeded demo history. No donor activity was measured.</small></div>
+<div class="box tinted">
+<h3>Try a 1 GiB data volume</h3>
+<p>Choose how many full backups to keep on this disk while creating the next one.</p>
+<div class="group" id="copies" role="group" aria-label="Retained backups"><button>7 copies</button><button>1 copy</button><button>14 copies</button></div>
+<div id="disk" aria-live="polite" aria-atomic="true"></div>
+<small>Assumes equal full copies plus sampled log and shared memory. No reserve for growth or other files. Keep backups on separate storage.</small>
+<p id="disk-summary"><a href="../ops/deploy/storage.json">Measurements</a> · <a href="../ops/deploy/README.md">Repeat the test</a></p></div>
 </section>
 <section id="additional">
 <div class="kicker">06 &nbsp; / &nbsp; Incremental impact · hypothetical</div>
@@ -348,7 +376,44 @@ function compare({
 }
 
 return compare})()
-const evidence = {"frames":[{"visits":0,"starters":0,"converters":0,"paidOrders":0,"returners":0,"grossSen":0,"feeSen":0,"reversedSen":0,"netSen":0,"lostSen":0},{"visits":3,"starters":2,"converters":1,"paidOrders":1,"returners":0,"grossSen":1000,"feeSen":130,"reversedSen":0,"netSen":870,"lostSen":0},{"visits":3,"starters":2,"converters":2,"paidOrders":2,"returners":0,"grossSen":2041,"feeSen":261,"reversedSen":0,"netSen":1780,"lostSen":0},{"visits":3,"starters":2,"converters":2,"paidOrders":2,"returners":1,"grossSen":2041,"feeSen":261,"reversedSen":0,"netSen":1780,"lostSen":0},{"visits":3,"starters":2,"converters":1,"paidOrders":1,"returners":1,"grossSen":2041,"feeSen":261,"reversedSen":910,"netSen":870,"lostSen":131},{"visits":3,"starters":2,"converters":1,"paidOrders":2,"returners":1,"grossSen":3082,"feeSen":392,"reversedSen":910,"netSen":1780,"lostSen":131}],"bandwidth":[{"engine":"chromium","versioned":false,"steps":[273573,271784,271175],"total":816532},{"engine":"webkit","versioned":false,"steps":[272115,270293,269676],"total":812087},{"engine":"chromium","versioned":true,"steps":[273573,271784,75948],"total":621307},{"engine":"webkit","versioned":true,"steps":[272116,270294,75951],"total":618363}],"rows":[{"method":"blend","count":124,"share":0.3583815028901734,"extraVsExposure":38,"differencePP":10.982658959537572,"cat":0.28795812,"dog":0.30263158,"gap":[-0.01467346,-0.11487021,0.08875005]},{"method":"exposure","count":86,"share":0.24855491329479767,"extraVsExposure":0,"differencePP":0,"cat":0.20418848,"dog":0.20614035,"gap":[-0.00195187,-0.08812477,0.08284694]},{"method":"risk","count":144,"share":0.4161849710982659,"extraVsExposure":58,"differencePP":16.76300578034682,"cat":0.28272251,"dog":0.39473684,"gap":[-0.11201433,-0.22571431,0.0018702]},{"method":"withoutRotation","count":134,"share":0.3872832369942196,"extraVsExposure":48,"differencePP":13.872832369942197,"cat":0.30890052,"dog":0.32894737,"gap":[-0.02004684,-0.11759411,0.07444647]},{"method":"withoutModel","count":94,"share":0.27167630057803466,"extraVsExposure":8,"differencePP":2.3121387283236996,"cat":0.21989529,"dog":0.22807018,"gap":[-0.00817489,-0.09413521,0.07738413]}],"trace":{"mode":"fictional","before":{"age":1,"risk":0.07661716887175592,"position":4,"byViews":1},"after":{"age":42,"risk":0.4529556586373564,"position":1,"byViews":1},"milo":5220,"a":{"gross":1000,"fee":130,"net":870,"total":6090},"replays":10,"b":{"gross":1041,"fee":131,"net":910,"total":7000},"credit":{"visits":1,"filtered":0,"started":1,"donors":1,"orders":1,"grossSen":1041,"feeSen":131,"reversedSen":0,"netSen":910},"refund":6090},"interval":[0.05936449,0.15311636],"modelDelta":[0.0867052,0.0372545,0.12884177]}
+const capacity=(()=>{
+const MAX_BYTES = 1_000_000_000_000;
+const MAX_COPIES = 30;
+
+function validateInt(name, value, min, max) {
+  if (typeof value !== 'number' || !Number.isInteger(value) || value < min || value > max) {
+    throw new RangeError(`${name} must be an integer between ${min} and ${max}`);
+  }
+  return value === 0 ? 0 : value;
+}
+
+function capacity(input) {
+  if (input === null || typeof input !== 'object' || Array.isArray(input)) {
+    throw new RangeError('input must be a non-null object');
+  }
+
+  const disk = validateInt('disk', input.disk, 1, MAX_BYTES);
+  const reserve = validateInt('reserve', input.reserve, 0, MAX_BYTES);
+  const db = validateInt('db', input.db, 0, MAX_BYTES);
+  const wal = validateInt('wal', input.wal, 0, MAX_BYTES);
+  const backup = validateInt('backup', input.backup, 0, MAX_BYTES);
+  const copies = validateInt('copies', input.copies, 0, MAX_COPIES);
+  const growth = validateInt('growth', input.growth, 0, MAX_BYTES);
+
+  const peak = db + wal + (copies + 1) * backup;
+  const spare = disk - reserve - peak;
+  const months =
+    spare < 0
+      ? 0
+      : growth === 0
+        ? null
+        : Math.floor(spare / ((copies + 2) * growth));
+
+  return { peak, spare, months };
+}
+
+return capacity})()
+const evidence = {"storage":[{"sessions":1000,"rooms":970,"relays":30,"restoredAndReversed":30,"staleRelays":29,"dbBytes":48459776,"backupBytes":48459776,"walSampleMax":5001712,"shmBytes":32768},{"sessions":2000,"rooms":1940,"relays":60,"restoredAndReversed":60,"staleRelays":59,"dbBytes":96960512,"backupBytes":96960512,"walSampleMax":5001712,"shmBytes":32768},{"sessions":3000,"rooms":2910,"relays":90,"restoredAndReversed":90,"staleRelays":89,"dbBytes":145653760,"backupBytes":145653760,"walSampleMax":5001712,"shmBytes":32768}],"frames":[{"visits":0,"starters":0,"converters":0,"paidOrders":0,"returners":0,"grossSen":0,"feeSen":0,"reversedSen":0,"netSen":0,"lostSen":0},{"visits":3,"starters":2,"converters":1,"paidOrders":1,"returners":0,"grossSen":1000,"feeSen":130,"reversedSen":0,"netSen":870,"lostSen":0},{"visits":3,"starters":2,"converters":2,"paidOrders":2,"returners":0,"grossSen":2041,"feeSen":261,"reversedSen":0,"netSen":1780,"lostSen":0},{"visits":3,"starters":2,"converters":2,"paidOrders":2,"returners":1,"grossSen":2041,"feeSen":261,"reversedSen":0,"netSen":1780,"lostSen":0},{"visits":3,"starters":2,"converters":1,"paidOrders":1,"returners":1,"grossSen":2041,"feeSen":261,"reversedSen":910,"netSen":870,"lostSen":131},{"visits":3,"starters":2,"converters":1,"paidOrders":2,"returners":1,"grossSen":3082,"feeSen":392,"reversedSen":910,"netSen":1780,"lostSen":131}],"bandwidth":[{"engine":"chromium","versioned":false,"steps":[273573,271784,271175],"total":816532},{"engine":"webkit","versioned":false,"steps":[272115,270293,269676],"total":812087},{"engine":"chromium","versioned":true,"steps":[273573,271784,75948],"total":621307},{"engine":"webkit","versioned":true,"steps":[272116,270294,75951],"total":618363}],"rows":[{"method":"blend","count":124,"share":0.3583815028901734,"extraVsExposure":38,"differencePP":10.982658959537572,"cat":0.28795812,"dog":0.30263158,"gap":[-0.01467346,-0.11487021,0.08875005]},{"method":"exposure","count":86,"share":0.24855491329479767,"extraVsExposure":0,"differencePP":0,"cat":0.20418848,"dog":0.20614035,"gap":[-0.00195187,-0.08812477,0.08284694]},{"method":"risk","count":144,"share":0.4161849710982659,"extraVsExposure":58,"differencePP":16.76300578034682,"cat":0.28272251,"dog":0.39473684,"gap":[-0.11201433,-0.22571431,0.0018702]},{"method":"withoutRotation","count":134,"share":0.3872832369942196,"extraVsExposure":48,"differencePP":13.872832369942197,"cat":0.30890052,"dog":0.32894737,"gap":[-0.02004684,-0.11759411,0.07444647]},{"method":"withoutModel","count":94,"share":0.27167630057803466,"extraVsExposure":8,"differencePP":2.3121387283236996,"cat":0.21989529,"dog":0.22807018,"gap":[-0.00817489,-0.09413521,0.07738413]}],"trace":{"mode":"fictional","before":{"age":1,"risk":0.07661716887175592,"position":4,"byViews":1},"after":{"age":42,"risk":0.4529556586373564,"position":1,"byViews":1},"milo":5220,"a":{"gross":1000,"fee":130,"net":870,"total":6090},"replays":10,"b":{"gross":1041,"fee":131,"net":910,"total":7000},"credit":{"visits":1,"filtered":0,"started":1,"donors":1,"orders":1,"grossSen":1041,"feeSen":131,"reversedSen":0,"netSen":910},"refund":6090},"interval":[0.05936449,0.15311636],"modelDelta":[0.0867052,0.0372545,0.12884177]}
 /* source:end */
 const el=id=>document.getElementById(id)
 const rm=x=>(x<0?'−':'')+'RM'+(Math.abs(x)/100).toFixed(2)
@@ -405,6 +470,21 @@ el('transfer').innerHTML=['Chromium','WebKit'].map((browser,i)=>{
   return line(browser+' · reopen',kb(before.steps[2])+' → '+kb(after.steps[2]))+
     line(browser+' · full journey',kb(before.total)+' → '+kb(after.total))
 }).join('')
+const storage=evidence.storage
+const mib=n=>(n/2**20).toFixed(2)+' MiB'
+el('restores').innerHTML=line('At checkpoint','File only / Backup')+
+  storage.map(s=>line(s.sessions.toLocaleString('en-US')+' sessions',s.staleRelays+' / '+s.restoredAndReversed)).join('')
+choose('copies',i=>{
+  const copies=[7,1,14][i],s=storage.at(-1)
+  const plan=capacity({copies,disk:2**30,reserve:0,db:s.dbBytes,backup:s.backupBytes,
+    wal:s.walSampleMax+s.shmBytes,growth:0})
+  const tight=plan.spare<0
+  el('disk').innerHTML='<div class="kicker">Estimated space at rotation</div><b class="value">'+mib(plan.peak)+'</b>'+
+    '<div class="track" data-tight="'+tight+'"><i style="width:'+Math.min(100,100*plan.peak/2**30)+'%"></i></div>'+
+    '<p id="disk-reading">'+mib(Math.abs(plan.spare))+(tight?' over capacity':' free before reserve')+'</p>'+
+    line('Live database',mib(s.dbBytes))+line('Full copies including new',String(copies+1))+
+    line('Last backup',mib(s.backupBytes))
+})
 const added=['split','extra','refunds','minutes','hourly','fixed'].map(id=>el('added-'+id))
 function showAdded(){
   const result=el('added-result')

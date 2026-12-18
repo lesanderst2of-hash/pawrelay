@@ -4,7 +4,7 @@ import {chromium,webkit} from '@playwright/test'
 import golden from '../../ml/export/golden.json' with { type:'json' }
 import {fileURLToPath,pathToFileURL} from 'node:url'
 const guide=process.argv[2]?pathToFileURL(process.argv[2]):new URL('../../submission/judge.html',import.meta.url)
-const out=fileURLToPath(new URL('../../local-run/phase20/',import.meta.url))
+const out=fileURLToPath(new URL('../../local-run/phase21/',import.meta.url))
 mkdirSync(out,{recursive:true})
 for(const engine of [chromium,webkit]){
   const browser=await engine.launch()
@@ -145,6 +145,18 @@ for(const engine of [chromium,webkit]){
     for(const width of [320,390,768,1024,1440]){
       await page.setViewportSize({width,height:900})
       await page.reload()
+      await page.locator('#routes summary').click()
+      await fits()
+      await page.getByRole('link',{name:'Check storage',exact:true}).click()
+      await contains('#restores','89 / 90')
+      await contains('#disk-reading','over capacity')
+      await fits()
+      if([390,1024].includes(width))await page.locator('#capacity').screenshot({path:out+engine.name()+'-capacity-'+width+'.png'})
+      await click('1 copy')
+      await contains('#disk-reading','free before reserve')
+      await click('14 copies')
+      await contains('#disk-reading','over capacity')
+      await fits()
       await page.getByRole('link',{name:'Added value',exact:true}).click()
       const panel='#added-result'
       await contains(panel,'+RM9.85')
@@ -192,6 +204,6 @@ for(const engine of [chromium,webkit]){
       assert.ok(await page.locator('#fig-queue li').evaluateAll(items=>items.every(x=>x.scrollWidth<=x.clientWidth)))
     }
     assert.deepEqual(errors,[])
-    console.log('PASS offline '+engine.name()+' desktop and mobile · 20 reference profiles, score bands, unsupported inputs, links, assets, receipts, transcript, incrementality, coverage intervals, community replay, cache, break-even, policies, refunds, limits, no network')
+    console.log('PASS offline '+engine.name()+' desktop and mobile · 20 reference profiles, score bands, unsupported inputs, links, assets, receipts, recovery, capacity, transcript, incrementality, coverage intervals, community replay, cache, break-even, policies, refunds, limits, no network')
   } finally {await browser.close()}
 }

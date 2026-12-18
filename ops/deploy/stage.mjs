@@ -13,7 +13,7 @@ export function stage(target){
   assert.ok(assets.length>0&&assets.every(x=>/^(?:index-[\w-]+\.(?:js|css)|(?:dm-sans|fraunces)-[\w-]+\.woff2)$/.test(x)))
   const names=[
     'package.json','LICENSE','api/schema.sql','api/seed.ts','api/server.ts','api/store.ts','api/usage.ts',
-    'contracts/milo.json','contracts/money.ts','contracts/v1.ts','ops/usage.ts','ops/deploy/config.mjs','ops/photo-sources.tsv','ops/素材来源.md',
+    'contracts/milo.json','contracts/money.ts','contracts/v1.ts','ops/usage.ts','ops/deploy/config.mjs','ops/deploy/snapshot.mjs','ops/photo-sources.tsv','ops/素材来源.md',
     ...licenses.map(name=>'ops/licenses/'+name+'.txt'),
     'dist/index.html','dist/calibration.png','dist/paw.svg','dist/welcome.jpg',
     ...seeds.map(p=>'dist/pets/'+p.id+'.jpg'), ...assets.map(name=>'dist/assets/'+name),

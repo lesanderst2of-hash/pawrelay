@@ -1,3 +1,4 @@
+# 1 GB is illustrative for live data only. Budget backup storage separately and monitor free space.
 # Controlled Fly.io single-instance template for PawRelay.
 # DO NOT run `fly deploy` without explicit participant authorization.
 # Verify one machine externally. min_machines_running is not a maximum.
