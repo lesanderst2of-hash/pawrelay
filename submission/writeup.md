@@ -1,20 +1,20 @@
 # PawRelay | A week of food, one relay at a time
 
-Milo’s shelter needs another RM17.80 to cover his food for the week. One visitor can spare RM10. What should a friend give to finish the week, once both fees are counted?
+Milo’s weekly food budget is RM17.80 short. A visitor can spare RM10. What should a friend give to finish the week after fees?
 
-PawRelay answers with a shareable link. Historical adoption delays help decide which pets appear first. Visitors choose whom to support.
+PawRelay quotes RM10.41 on a live balance link. Supporters choose a pet and see exactly what their gift would cover. A model helps surface pets likely to wait longer for adoption. All payments are simulated.
 
 ## Try a new case
 
 In Demo studio, create Fig, a one-month-old male cat with a golden coat and medium adult size. Change only his age to 42 months. His blended rank rises from fourth to first. His views-only rank stays first. The offline guide compares estimates with historical outcomes.
 
-At fictional Harbor Paws, six simulated receipts contribute RM52.20 toward Milo’s RM70 target. A visitor offers RM10. We assume RM1 plus 3% per transaction, rounded to the nearest sen. The new order contributes RM8.70. A second visitor sees a shortfall of RM9.10 and a gross quote of RM10.41. That order covers RM9.10 after fees. The project closes at exactly RM70. If another payment is pending, the friend can cover only the unreserved amount. Once funded, the invitation becomes an update. Reversing the last order reopens the same link.
+At fictional Harbor Paws, six receipts contribute RM52.20 toward Milo’s RM70 target. Fees are RM1 plus 3% per transaction, rounded to the nearest sen. The first RM10 adds RM8.70. The friend’s RM10.41 adds exactly RM9.10. Pending funds reduce the quote. Once funded, the invitation becomes an update. Reversing the last order reopens the same link.
 
-What if each person can give at most RM10? The planner minimizes gift count, then fees, using checkout options. RM10, RM5 and RM6.44 cover the gap. If one person can stretch to RM10.41, two gifts cover the same RM17.80 with RM1.03 less in fees. The planner excludes pending amounts and checks the link before copying. These are simulated choices. We have no evidence that people will give more.
+If nobody can exceed RM10, the separate planner suggests RM10, RM5 and RM6.44. If one friend can stretch to RM10.41, two gifts deliver the same net amount for RM1.03 less in fees. The planner minimizes gift count, then fees, within checkout options. It rechecks the balance before copying.
 
-Photos stay on the device until shared. The link shows current figures. In a future service a payment provider would pay verified shelters directly. PawRelay would never hold donations. No money has moved.
+Photos stay on the device until shared. A future payment provider would pay verified shelters directly. PawRelay would never hold donations. No money has moved.
 
-Our offline shelter exercise asks staff to reconcile two fictional receipts, spot offsetting fee errors and estimate staff time. A pooled fund cannot promise that Milo alone benefits. Pause the appeal if the purpose changes. No shelter has validated this proposal.
+Our offline shelter exercise tests matching receipts, spotting offsetting fee errors and estimating workload. A pooled fund cannot promise Milo alone benefits. Pause if the purpose changes. No shelter has validated this proposal.
 
 ## Who should get more visibility?
 
@@ -30,7 +30,7 @@ Within a match group, the candidate score weights calibrated long-wait probabili
 
 We replayed 346 slots among 1,734 held-out profiles, using real adoption labels with synthetic view counts and budget gaps. The long-wait counts were 124 (35.8%) for PawRelay versus 86 (24.9%) for low exposure alone. With the same exposure, gap and fifth-place rules but no prediction, the count fell to 94. The model added 30 long waits in this replay (8.7 percentage points, paired 95% interval 3.7 to 12.9). The 11.0-point difference versus exposure alone had a 95% interval of 5.9 to 15.3 points. Both intervals use 1,000 rescuer resamples conditional on the allocation.
 
-Risk alone found more long waits, 144 (41.6%). It covered 28.3% of long-wait cats and 39.5% of long-wait dogs. The blended policy covered 28.8% and 30.3% respectively. Without the fifth-place rule, the count reached 134 (38.7%). We keep that turn for underexposed pets and disclose its measured opportunity cost. The development replay also flagged a 6.2 percentage point shortfall for cats relative to dogs under the blended policy. We will track exposure by species in a pilot. Historical replay cannot demonstrate incremental donations.
+Risk alone found more long waits, 144 (41.6%). It covered 28.3% of long-wait cats and 39.5% of long-wait dogs. The blended policy covered 28.8% and 30.3% respectively. Without the fifth-place rule, the count reached 134 (38.7%). We keep that turn for underexposed pets and disclose its measured opportunity cost. The development replay also flagged a 6.2 percentage point shortfall for cats relative to dogs under the blended policy. The held-out cat-minus-dog coverage gap was −1.5 points (95% interval −11.5 to +8.9). Equal reach remains unproven. Historical replay cannot demonstrate incremental donations.
 
 ## Can a relay be trusted?
 
@@ -42,19 +42,23 @@ For each pet, the planner counts distinct browser sessions that opened a link, s
 
 ## How we would test the relay
 
-We propose randomizing organizers to a plain link or a two-pet card with the same link and quote. Compare seven-day simulated referral net after refunds per assigned organizer, including zeros. Monitor failed checkouts and species exposure. Keep the plain link without clear evidence of improvement.
+Randomize organizers to an ordinary appeal or the relay with the same budget and invitation opportunity. Compare seven-day simulated net across both routes per assigned organizer, including zeros, refunds and extra work. Track displaced support, failed checkouts and species exposure. Retain the ordinary route if gains are unclear. Test the photo card separately.
 
 ## Monthly scenarios per 1,000 active visitors
 
-We assume one gift per donor, no paid inference API, and the fee above. At 1% giving RM15, modeled net proceeds are RM135.50. At 3% giving RM20, RM600 gross yields RM552. At 5% giving RM25, the estimate is RM1,162.50. At US$5 hosting and RM4.50 per dollar, the middle scenario leaves RM529.50 after operator costs. Hosting costs RM0.75 per gift at 30 donors and RM2.25 at ten. Two retained RM20 gifts exceed hosting if none are refunded. With 30 initial gifts and unrecovered fees on every refund, at least four must remain to cover hosting and lost fees combined.
+Assume one gift per donor. Browser inference adds no API charge. At 1% giving RM15, modeled net proceeds are RM135.50. At 3% giving RM20, RM600 gross yields RM552. At 5% giving RM25, the estimate is RM1,162.50. At US$5 monthly hosting (Lightsail Linux with public IPv4) and RM4.50 per dollar, the middle scenario leaves RM529.50 after hosting. Hosting costs RM0.75 per gift at 30 donors and RM2.25 at ten. Two retained RM20 gifts exceed hosting if none are refunded. With 30 initial gifts and unrecovered fees on every refund, at least four must remain to cover hosting and lost fees combined.
 
-With three refunds the shelter keeps RM496.80. Operator costs reach RM27.30 including RM4.80 in lost fees and RM22.50 hosting. The difference is RM469.50 before labor, currency charges and overages. Conversion and hosting costs remain assumptions.
+With three refunds the shelter keeps RM496.80. Operator costs reach RM27.30 including RM4.80 in lost fees and RM22.50 hosting. The difference is RM469.50 before labor, currency charges and overages. Conversion and costs are assumptions.
+
+## Would the relay add funds?
+
+Suppose all 30 gifts would arrive anyway. Replacing ten RM20 gifts with twenty RM10 gifts costs RM10 extra. Allow RM33.75 for a US$7 server and 10 GB-months of snapshots at US$0.05, plus RM20 for 80 staff-minutes at RM15 per hour. Four additional RM20 gifts leave RM9.85 more than the ordinary route after costs. Refund one and we lose RM10.15 instead. The offline guide lets reviewers change these assumptions. Operators still need their own budget.
 
 ## What we measured locally
 
-On an Apple Silicon Mac running Node 24, we opened 1,000 synthetic sessions in groups of four. Each loaded a demo and one pet. The script assigned 30 sessions a simulated RM10 checkout. All 2,060 local API requests succeeded, with a median of 10.1 ms and a 95th percentile of 48.6 ms. The database occupied 47.45 MiB after a checkpoint, including the seeded history for each session. The compact model is 32,430 bytes. In a separate warm Node benchmark, scoring eight profiles took 0.045 ms at the 95th percentile. A separate local Docker run through Caddy (one CPU, 256 MiB) completed all 2,060 synthetic requests at 111.99 ms p95. A repeat completed all requests at 49.00 ms p95. Peak memory including cache reached 186.3 MiB across the two runs. These API tests exclude static assets.
+On Apple Silicon with Node 24, we opened 1,000 synthetic sessions in groups of four. Each loaded a demo and one pet. The script assigned 30 sessions a simulated RM10 checkout. All 2,060 local API requests succeeded, with a median of 10.1 ms and a 95th percentile of 48.6 ms. SQLite occupied 47.45 MiB after a checkpoint, including the seeded history for each session. The compact model is 32,430 bytes. In a separate warm Node benchmark, scoring eight profiles took 0.045 ms at the 95th percentile. Local Docker through Caddy (one CPU, 256 MiB) completed all 2,060 synthetic requests at 111.99 ms p95. A repeat completed all requests at 49.00 ms p95. Peak memory including cache reached 186.3 MiB across the two runs. These API tests exclude static assets.
 
-Separately, caching versioned assets cut median response bytes on reopening a relay by 72.0% in Chromium and 71.8% in WebKit (five runs per setting, local HTTP via Caddy). Balances stayed live. These tests establish neither donor demand nor cloud costs.
+Caching versioned assets cut median response bytes on reopening a relay by 72.0% in Chromium and 71.8% in WebKit (five runs per setting, local HTTP via Caddy). Balances stayed live. These tests establish neither donor demand nor cloud costs.
 
 ## Reproduction and assistance
 

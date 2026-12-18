@@ -4,7 +4,7 @@ import {chromium,webkit} from '@playwright/test'
 import golden from '../../ml/export/golden.json' with { type:'json' }
 import {fileURLToPath,pathToFileURL} from 'node:url'
 const guide=process.argv[2]?pathToFileURL(process.argv[2]):new URL('../../submission/judge.html',import.meta.url)
-const out=fileURLToPath(new URL('../../local-run/phase18/',import.meta.url))
+const out=fileURLToPath(new URL('../../local-run/phase20/',import.meta.url))
 mkdirSync(out,{recursive:true})
 for(const engine of [chromium,webkit]){
   const browser=await engine.launch()
@@ -106,6 +106,14 @@ for(const engine of [chromium,webkit]){
       await fits()
       await page.locator('#traffic summary').click()
       await contains('#comparison','124 of 346')
+      await contains('#comparison','-11.5 to 8.9')
+      await contains('#comparison','Equal coverage is unproven.')
+      await page.locator('#transcript summary').click()
+      assert.equal(await page.locator('#transcript li').count(),15)
+      assert.equal(await page.locator('#transcript a').nth(12).getAttribute('href'),'PawRelay.mp4#t=132')
+      await contains('#transcript','0.242 to 0.372')
+      await fits()
+      await page.locator('#transcript summary').click()
       await contains('#gain','30 more long waits')
       await fits()
       await page.screenshot({path:out+engine.name()+'-guide-'+width+'.png',fullPage:true})
@@ -137,6 +145,39 @@ for(const engine of [chromium,webkit]){
     for(const width of [320,390,768,1024,1440]){
       await page.setViewportSize({width,height:900})
       await page.reload()
+      await page.getByRole('link',{name:'Added value',exact:true}).click()
+      const panel='#added-result'
+      await contains(panel,'+RM9.85')
+      await contains(panel,'RM615.60')
+      await contains(panel,'at least 4 new')
+      await fits()
+      if([390,1024].includes(width))await page.locator('#additional').screenshot({path:out+engine.name()+'-additional-'+width+'.png'})
+      await click('None new')
+      await contains(panel,'−RM63.75')
+      await click('One reversed')
+      await contains(panel,'−RM10.15')
+      await contains(panel,'at least 5 new')
+      await page.fill('#added-extra','5')
+      await contains(panel,'+RM8.25')
+      for(const [field,bad,good] of [['split','31','10'],['refunds','6','1'],['minutes','1.5','80'],
+        ['hourly','0.001','15'],['fixed','','33.75'],['extra','971','5']]){
+        await page.fill('#added-'+field,bad)
+        assert.ok(await page.locator(panel).isHidden())
+        assert.ok(await page.locator('#added-error').isVisible())
+        await page.fill('#added-'+field,good)
+        await contains(panel,'+RM8.25')
+      }
+      await click('Four new gifts')
+      await page.fill('#added-fixed','43.60')
+      await contains(panel,'At break-even')
+      await page.fill('#added-extra','970')
+      await page.fill('#added-refunds','970')
+      await page.fill('#added-minutes','6000')
+      await page.fill('#added-hourly','500')
+      await contains(panel,'exceeds the 970')
+      await fits()
+      await page.setViewportSize({width,height:900})
+      await page.reload()
       await page.getByRole('link',{name:'Try the model',exact:true}).click()
       await contains('#fig-rank','#4 of 9')
       await click('42 months')
@@ -151,6 +192,6 @@ for(const engine of [chromium,webkit]){
       assert.ok(await page.locator('#fig-queue li').evaluateAll(items=>items.every(x=>x.scrollWidth<=x.clientWidth)))
     }
     assert.deepEqual(errors,[])
-    console.log('PASS offline '+engine.name()+' desktop and mobile · 20 reference profiles, score bands, unsupported inputs, links, assets, receipts, community replay, cache, break-even, policies, refunds, limits, no network')
+    console.log('PASS offline '+engine.name()+' desktop and mobile · 20 reference profiles, score bands, unsupported inputs, links, assets, receipts, transcript, incrementality, coverage intervals, community replay, cache, break-even, policies, refunds, limits, no network')
   } finally {await browser.close()}
 }

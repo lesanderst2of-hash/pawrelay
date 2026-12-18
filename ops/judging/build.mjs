@@ -8,6 +8,9 @@ import {analyze} from './sensitivity.mjs'
 import {breakEven} from './budget.mjs'
 import {calculate} from './scenario.mjs'
 import {scenarios} from '../../contracts/scenarios.ts'
+import {film} from './film.mjs'
+import './counter-check.mjs'
+import './film-check.mjs'
 import {fee} from '../../contracts/money.ts'
 const path = rel => new URL('../../'+rel,import.meta.url)
 const read = rel => readFileSync(path(rel),'utf8')
@@ -22,7 +25,7 @@ for(const [key,name] of Object.entries(keys)){
 }
 const rows=analyze(counts).map(row=>{
   const m=replay.methods[keys[row.method]]
-  return {...row,cat:m.catCoverage[0],dog:m.dogCoverage[0]}
+  return {...row,cat:m.catCoverage[0],dog:m.dogCoverage[0],gap:m.speciesDifference}
 })
 assert.deepEqual(rows.map(r=>r.count),[124,86,144,134,94])
 const defaultCase={donors:30,giftSen:2000,hostingSen:2250,refunds:0}
@@ -68,12 +71,16 @@ const guide='submission/judge.html'
 const page=read(guide)
 const library=read('ops/judging/scenario.mjs').replace('export function calculate','function calculate')
 const budget=read('ops/judging/budget.mjs').replace('export function breakEven','function breakEven')
-const embedded='/* source:start */\n'+budget+'\n'+library+'\nconst evidence = '+JSON.stringify(data)+'\n/* source:end */'
+const counter=read('ops/judging/counter.mjs').replace('export function compare','function compare')
+const transcript=film(read('submission/PawRelay.srt'),json('ops/film/lines.json'),read('submission/gallery.md'))
+const embedded='/* source:start */\n'+budget+'\n'+library+'\nconst compare=(()=>{\n'+counter+'\nreturn compare})()\nconst evidence = '+JSON.stringify(data)+'\n/* source:end */'
 const pattern=/\/\* source:start \*\/[\s\S]*?\/\* source:end \*\//
 assert.match(page,pattern)
 const figPattern=/\/\* fig:start \*\/[\s\S]*?\/\* fig:end \*\//
 assert.match(page,figPattern)
-const built=page.replace(pattern,()=>embedded).replace(figPattern,()=> '/* fig:start */\n'+figBundle()+'\n/* fig:end */')
+const transcriptPattern=/<!-- transcript:start -->[\s\S]*?<!-- transcript:end -->/
+assert.match(page,transcriptPattern)
+const built=page.replace(transcriptPattern,()=> '<!-- transcript:start -->'+transcript+'<!-- transcript:end -->').replace(pattern,()=>embedded).replace(figPattern,()=> '/* fig:start */\n'+figBundle()+'\n/* fig:end */')
 if(process.argv.includes('--write'))writeFileSync(path(guide),built)
 else assert.equal(page===built,true,'Rebuild offline guide with node ops/judging/build.mjs --write')
 const writeup=read('submission/writeup.md')
@@ -81,6 +88,7 @@ const money=x=>'RM'+(x/100).toFixed(2)
 const pp=x=>(100*x).toFixed(1)
 for(const item of [
   ...['Chromium','WebKit'].map((name,i)=>pp(1-bandwidth[i+2].steps[2]/bandwidth[i].steps[2])+'% in '+name),
+  '−'+pp(-rows[0].gap[1])+' to +'+pp(rows[0].gap[2]),'RM33.75','RM9.85','RM10.15',
   'Two retained RM20 gifts','at least four must remain',
   money(stressed.shelterSen),money(stressed.balanceSen),money(stressed.operatorSen),
   ...rows.slice(0,4).map(r=>r.count+' ('+pp(r.share)+'%)'),

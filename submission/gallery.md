@@ -2,7 +2,7 @@
 
 ## Video description
 
-Milo needs RM17.80 more for a week of food. Watch two browser sessions finish the same budget, then see what happens when the second gift is reversed. Create a new pet, change its age and compare the recommendation with a views-only ranking.
+Can RM10 and RM10.41 cover a shelter’s RM17.80 shortfall after fees? Watch two simulated gifts finish Milo’s food budget. Then change one field in a new profile and see how the model changes which pet gets seen. The same invitation reopens after a refund.
 
 All gifts, projects and receipts are simulated. The walkthrough uses two isolated Chromium sessions, scripted interactions, edited timing and synthesized English narration. Model validation uses historical adoption labels. The donation scenarios are assumptions.
 

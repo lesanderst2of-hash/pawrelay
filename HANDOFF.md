@@ -337,3 +337,16 @@
 - 私人核对目录 local-run/Kaggle-review-9p6cTH，先读 00-先读我.md。22 份材料校验通过，禁止整体上传。1425 词英文稿、9 张图库图片、168 秒视频及英文字幕、正式 Notebook、源码与合作走查已分类。四个链接均待补。未经验证不得声称匿名可访问、Kaggle 托管执行成功、已获机构认可或已参赛。
 - Node 24，沿用 ./启动PawRelay.command、./开始现场测试.command 和 ./启动接力规划.command。勿占用已有 4317，规划器独立 4322。直接打开 submission/partner.html 或 submission/judge.html。复验 node ops/judging/partner/build.mjs、node ops/judging/partner/check.mjs、node ops/judging/entry/check.mjs、node ops/release-check.mjs、node ops/pack-public.mjs。node ops/judging/entry/prepare.mjs 会重跑打包并新建私人目录，授权取得链接后按说明填写 local-run/entry-links.json 加 --require-links 再生成。缺项必须拒绝，格式通过后仍须单独验收公开访问。
 - 下轮先读七份根记录、核对 Git、仅检查现场已确认匿名汇总。现场仍空，A09 待验。首批 5 人中至少 2 人不熟悉公益，至少 4 人独立完成 T1–T4 且账本一致，T5 单列。结果只许写 design/usability.md、review/phase4.md 及四份根进度记录。无记录可在 ops/judging、ops/planner、ops/deploy、ops/reproduce 及对应评审材料中继续独立验证，需保留指纹、双引擎回归、数字一致性和归档解压验收。禁止并写同一文件、替真人评分、改冻结模型或试用流程、传私有数据、代签、擅自付费、收付款、联系机构、部署到公网、上传或提交。待本人核实资格、AI 与素材授权，授权后再做 Kaggle 干净运行、匿名线上验收和 14 天成本观测。每段更新交接并提交 [gpt] 检查点。
+
+## 第二十阶段 · 评委复审
+
+基线 7c0a883。复查七份共享记录、Git 与现场目录，仍未见已确认记录。两次取回官方九项页面，与上轮逐字节相同。上版包已备份在 local-run/phase20。限评委指南、材料与校验工具。试用、模型和运行服务保持不变。
+
+### 第二十阶段收尾与验收 · 2026-12-18
+
+- [内部模拟评审](review/phase20.md) 逐项复查初筛、技术核验、五项评分与分类奖。假设资格及线上交付通过时按整级为 67.5/100。未将此分当成平台评分或名次预测。现场复核无已确认条目。四个公开链接缺失时严格模式按预期拒绝。未上线、提交、联系机构、收付款或操作用户账户。
+- Opus 只读摘要盲评 claude-opus-5-5-high 会话 8fdb9449-a150-4414-a12b-4ff30fbdb28f。隔离派工 gemini-4-neon-high 的 counter.mjs 中断后实际存在，未能恢复返回清单或会话 ID。按未验收代码逐行核对，cmp 隔离原件，独立 16,896 组现金流与线性搜索通过。早期 audit 隔离区为空，未认作交付。主控实现 film 和反例检查。独立逐字稿渲染任务 gemini-4-neon-high 会话 f45f33f1-f64c-4b2e-92ae-b744e52c3b5e 返回成功，核对仅 transcript.mjs，逐行复核、cmp、时间和转义测试通过。独立算术复核 gemini-4-neon-low 会话 31911110-8a94-42e4-931c-87e106817999 确认盈亏平衡需新增 4 笔，退回 1 笔时需 5 笔含退款。同一任务续用已知会话。外援只收脱敏摘要与通用任务。
+- 变更清单为 ops/judging 下 build、check、counter、counter-check、film、film-check、transcript、entry/prepare，ops/pack-public.mjs，submission 下 judge.html、economics.md、gallery.md、writeup.md，README.md、review/phase20.md 及 HANDOFF、TASK_BOARD、PROGRESS、ISSUES。已增加增量对照、五种覆盖差区间和时间索引。原应用、试用版本、冻结模型和 168 秒影片未修改。
+- Node 24.24.0。隔离构建与 dist 相同，指纹 bcad423176b8a952。42 项应用、5 组 DOM、34 项浏览器、合成现场、双引擎评委页、规划器和机构练习、Notebook 一致性及反例通过。ML 报告 0 失败 3 已知警告。两次打包逐字节相同，222 项、17.82 MiB、SHA-256 bdf1415271ab11566416baa3732eedbfc8c0e769d2a1530b1a65c2ea695c1c1f。解压核对内容、启动权限、CRC、隐私排除、回环双引擎、Caddy、TLS 恢复及回放通过。本轮未重新启动 Docker 虚拟机，容器性能数据来自第十七阶段。
+- 先读 local-run/Kaggle-review-Mu2Ikd/00-先读我.md。23 份私人材料 SHA-256 校验通过，严禁整目录上传。候选包在 local-run/release，上版和本轮测试日志在 local-run/phase20。直接打开 submission/judge.html，选择 Added value 或 Read the film。沿用 ./启动PawRelay.command、./开始现场测试.command、./启动接力规划.command，避开在用的 4317，规划器独立 4322。复验 pnpm test、pnpm check:ui、pnpm test:browser、node ops/judging/build.mjs、node ops/judging/check.mjs、node ops/judging/partner/check.mjs、node ops/planner/check.mjs、node ops/field/check.mjs、python3 ml/tests/verify_report.py、node ops/release-check.mjs、node ops/pack-public.mjs。浏览器缓存用 ../../work/v3/browsers。node ops/judging/entry/prepare.mjs 新建私人目录。获得真实公开链接后按目录说明使用 --require-links 并独立核实匿名访问。
+- 下一阶段开工先读七份共享文档、核 Git、仅取现场已确认匿名汇总。首批 5 人中至少 2 人不熟悉公益，至少 4 人独立完成 T1–T4 且账本一致，T5 分列。回填仅限 design/usability.md、review/phase4.md 和四份进度记录。无记录时仅在 ops/judging、ops/planner、ops/deploy、ops/reproduce 和对应评审材料内独立验收。保留指纹、双引擎、数值核对、解压和隐私检查。禁止并写、虚构真人或成效、改冻结模型与在用试用、传私有代码数据、代签、擅自付费、对外联络、收付款、联网发布或提交。本人资格、历史 AI 边界、授权、Kaggle 线上运行、真机和 14 天成本待办。每段更新交接，提交 [gpt] 检查点。

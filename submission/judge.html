@@ -39,8 +39,19 @@ summary{cursor:pointer;font-weight:650}details p{margin-top:12px}footer{display:
 @media(max-width:760px){.fig-jump{display:inline-block;margin-top:12px;font-weight:650}#fig-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}#fig-fields>*{grid-column:1/-1}#fig-fields label{grid-column:auto;display:block;margin:5px 0}#fig-fields select,#fig-fields input{display:block;width:100%;margin-top:4px;font-size:16px}#fig-fields .group{margin:0 0 8px}}
 @media(max-width:380px){#fig .group{gap:5px}#fig button{padding:8px;font-size:12px}#fig select{padding-left:6px}#fig-queue li{font-size:11px;padding:8px 3px}.fig-metrics small{font-size:13px}}
 @media print{section,.hero{break-inside:avoid}body{font-size:12px}nav{display:none}}
+#additional input{min-height:44px}
+#additional .box{position:sticky;top:12px}
+#added-error{color:#963418}#added-error:empty{display:none}
+#added-result[data-loss=true]{background:#fff0da;border-color:#e9c795}
+#added-result[data-loss=true] .value{color:#913519}
+#added-result p{margin:14px 0 0}
+#added-result .value{overflow-wrap:anywhere}
+#transcript{margin:20px 0 0}#transcript ol{columns:2;column-gap:40px;list-style:none;padding:0}
+#transcript li{break-inside:avoid;padding:6px 0}#transcript a{font-weight:650}
+#transcript p{margin:4px 0 6px}#transcript summary{padding:10px 0}
+@media(max-width:760px){#transcript ol{columns:1}#additional .box{position:static}#additional .group{gap:6px}#additional button{padding:9px 12px}}
 </style></head>
-<body><header><div class="brand"><img src="../web/public/paw.svg" width="31" height="31" alt="">PawRelay</div><nav aria-label="Guide"><a href="#relay">Receipts</a><a href="#fig">Try the model</a><a href="#ranking">Ranking</a><a href="#impact">Community</a><a href="#cost">Monthly costs</a></nav></header>
+<body><header><div class="brand"><img src="../web/public/paw.svg" width="31" height="31" alt="">PawRelay</div><nav aria-label="Guide"><a href="#relay">Receipts</a><a href="#fig">Try the model</a><a href="#ranking">Ranking</a><a href="#impact">Community</a><a href="#cost">Monthly costs</a><a href="#additional">Added value</a></nav></header>
 <main>
 <div class="hero"><div class="copy">
 <div class="kicker">AI Fur Good &nbsp; / &nbsp; Interactive guide</div>
@@ -49,6 +60,10 @@ summary{cursor:pointer;font-weight:650}details p{margin-top:12px}footer{display:
 <div class="group"><a class="cta" href="PawRelay.mp4">▶ Watch the demo &nbsp; 2:48</a><a href="#fig">Try a new profile ↓</a><a href="writeup.md">Read the writeup</a></div>
 <small>Fictional pets and receipts. No real payments.</small>
 </div><div class="photo"><img src="../web/public/pets/milo.jpg" alt="Milo, a golden tabby cat"><span>Milo &nbsp; · &nbsp; RM70 weekly goal</span></div></div>
+<details id="transcript"><summary>Read the film or jump to a scene · 15 timestamps</summary>
+<small>Each time opens the local video. If your player starts at the beginning, seek to the printed time.</small>
+<!-- transcript:start --><ol><li><a href="PawRelay.mp4#t=0">00:00 · Two gifts, one week</a><p>Milo’s food budget is RM17.80 short. Can two friends close the gap after fees?</p></li><li><a href="PawRelay.mp4#t=10">00:10 · A new profile</a><p>They can. But who gets seen first? Let’s add Fig, a one-month-old male cat.</p></li><li><a href="PawRelay.mp4#t=20">00:20 · One field changes</a><p>Change only Fig’s age to 42 months. His long-wait estimate rises, moving him from fourth to first.</p></li><li><a href="PawRelay.mp4#t=31">00:31 · Who gets seen?</a><p>By views alone, Fig stays first. In the blended ranking, every fifth spot favors a less-seen pet.</p></li><li><a href="PawRelay.mp4#t=43">00:43 · A familiar face</a><p>Now on Discover, we choose a coat option to browse matching pets and meet Milo.</p></li><li><a href="PawRelay.mp4#t=54">00:54 · Follow the money</a><p>From a simulated RM10 gift, RM1.30 goes to fees. Milo’s food budget gets RM8.70.</p></li><li><a href="PawRelay.mp4#t=66">01:06 · One receipt</a><p>Replay the same confirmation. Nothing counts twice, and the balance stays at RM60.90.</p></li><li><a href="PawRelay.mp4#t=76">01:16 · The invitation</a><p>Add a pet photo to make a relay card. The picture stays on this device until you share it.</p></li><li><a href="PawRelay.mp4#t=87">01:27 · A second browser</a><p>The link opens in a second browser session. The friend sees the latest gap of RM9.10.</p></li><li><a href="PawRelay.mp4#t=97">01:37 · A precise finish</a><p>A simulated RM10.41 covers the fee and brings Milo’s net balance to exactly RM70.</p></li><li><a href="PawRelay.mp4#t=108">01:48 · Referral credit</a><p>We count unique sessions that opened a link before checkout. Self-visits and previews earn no referral credit.</p></li><li><a href="PawRelay.mp4#t=120">02:00 · A reversible gift</a><p>Refund the second gift. Its referral credit disappears and the same link reopens with RM9.10 left.</p></li><li><a href="PawRelay.mp4#t=132">02:12 · Model validation</a><p>On unseen rescuers, average precision rose from 0.242 to 0.372. The highest risk group was overestimated.</p></li><li><a href="PawRelay.mp4#t=145">02:25 · What could reach a shelter?</a><p>If 30 of 1,000 monthly users each give RM20, the projected net is RM552 before hosting.</p></li><li><a href="PawRelay.mp4#t=156">02:36 · Try a new case</a><p>A future payment partner would pay verified shelters directly. No money moved here. Try a new pet yourself.</p></li></ol><!-- transcript:end -->
+</details>
 <noscript>Enable JavaScript to explore the examples offline.</noscript>
 <section id="relay" class="grid">
 <div><div class="kicker">01 &nbsp; / &nbsp; Simulated ledger</div><h2>Where does RM10 go?</h2>
@@ -138,13 +153,32 @@ summary{cursor:pointer;font-weight:650}details p{margin-top:12px}footer{display:
 <p class="muted">Medians of encoded response bodies on local HTTP via Caddy, in decimal kilobytes. Excludes headers, TLS, uploads and external network costs. The same three-step journey can involve two visitors. This test does not estimate monthly traffic.</p>
 <a href="../ops/deploy/transfer.json">Inspect all 20 runs</a> · <a href="../ops/deploy/README.md">Reproduce locally</a></details>
 </section>
+<section id="additional">
+<div class="kicker">06 &nbsp; / &nbsp; Incremental impact · hypothetical</div>
+<h2>Would the shelter be better off?</h2>
+<p>Suppose 30 gifts of RM20 would arrive anyway. That’s RM552 after fees. Splitting one RM20 gift into two RM10 payments costs another RM1. The relay needs to bring in enough new support to justify that loss and the extra work.</p>
+<div class="grid"><div>
+<div class="group" id="added-presets" role="group" aria-label="Incremental scenarios"><button>Four new gifts</button><button>None new</button><button>One reversed</button></div>
+<label>Existing gifts split in two<input type="number" id="added-split" min="0" max="30" required></label>
+<label>New RM20 gifts before refunds<input type="number" id="added-extra" min="0" max="970" required></label>
+<label>Refunded new gifts<input type="number" id="added-refunds" min="0" max="4" required></label>
+<label>Extra staff minutes per month<input type="number" id="added-minutes" min="0" max="6000" required></label>
+<label>Staff cost per hour (RM)<input type="number" id="added-hourly" min="0" max="500" step=".01" required></label>
+<label>Extra infrastructure (RM)<input type="number" id="added-fixed" min="0" max="1000" step=".01" required></label>
+<p id="added-error" role="alert"></p>
+<small>Separate monthly comparison. Only new gifts can be refunded here. Fees on refunds are lost. No observed demand, wage or cloud bill.</small></div>
+<div class="box tinted" id="added-result" aria-live="polite" aria-atomic="true"></div></div>
+<details style="margin-top:20px"><summary>Check the assumptions and the decision rule</summary>
+<p>Both routes pay RM1 plus 3% per transaction. Existing overhead is unchanged. We value four cases at 20 extra staff minutes each and RM15 per hour. We charge the full new infrastructure cost here. The default uses a US$7 server plus ten GB-months of snapshots at US$0.05 each, at an assumed RM4.50 per dollar. See the <a href="economics.md">price sources and worked example</a>.</p>
+<p>Compare both channels together. A positive difference means additional spending power after counting all modeled costs. The operator still needs separate support for its bills. Keep the current route if the gain cannot be established.</p></details>
+</section>
 <section id="shelter" class="grid">
-<div><div class="kicker">06 &nbsp; / &nbsp; Shelter review</div>
+<div><div class="kicker">07 &nbsp; / &nbsp; Shelter review</div>
 <h2>Would the books balance?</h2>
 <p>Two fee errors can cancel each other out. Try to catch both before closing a fictional food budget.</p>
 <div class="group"><a class="cta" href="partner.html">Check the receipts</a><a href="PawRelay-shelter-brief.pdf">One-page brief</a></div></div>
 <div class="box tinted"><h3>What the shelter would decide</h3><p>Can it account for one pet or only a shared fund? Who absorbs a refund fee? Can the team review exceptions and post an update within its available time?</p><small>Proposed 20-minute exercise. No partner endorsement or real transactions.</small></div></section>
-<footer><a href="PawRelay.srt">Transcript</a><a href="../ml/pawrelay.ipynb">Notebook</a><a href="../ml/report/final.json">Model results</a><a href="demo-trace.json">Test receipts</a><a href="../ops/benchmark.json">Local benchmark</a><a href="../README.md">Run locally</a></footer>
+<footer><a href="PawRelay.srt">Subtitle file</a><a href="../ml/pawrelay.ipynb">Notebook</a><a href="../ml/report/final.json">Model results</a><a href="demo-trace.json">Test receipts</a><a href="../ops/benchmark.json">Local benchmark</a><a href="../README.md">Run locally</a></footer>
 </main>
 <script>
 'use strict';
@@ -244,7 +278,77 @@ function calculate(params) {
   };
 }
 
-const evidence = {"frames":[{"visits":0,"starters":0,"converters":0,"paidOrders":0,"returners":0,"grossSen":0,"feeSen":0,"reversedSen":0,"netSen":0,"lostSen":0},{"visits":3,"starters":2,"converters":1,"paidOrders":1,"returners":0,"grossSen":1000,"feeSen":130,"reversedSen":0,"netSen":870,"lostSen":0},{"visits":3,"starters":2,"converters":2,"paidOrders":2,"returners":0,"grossSen":2041,"feeSen":261,"reversedSen":0,"netSen":1780,"lostSen":0},{"visits":3,"starters":2,"converters":2,"paidOrders":2,"returners":1,"grossSen":2041,"feeSen":261,"reversedSen":0,"netSen":1780,"lostSen":0},{"visits":3,"starters":2,"converters":1,"paidOrders":1,"returners":1,"grossSen":2041,"feeSen":261,"reversedSen":910,"netSen":870,"lostSen":131},{"visits":3,"starters":2,"converters":1,"paidOrders":2,"returners":1,"grossSen":3082,"feeSen":392,"reversedSen":910,"netSen":1780,"lostSen":131}],"bandwidth":[{"engine":"chromium","versioned":false,"steps":[273573,271784,271175],"total":816532},{"engine":"webkit","versioned":false,"steps":[272115,270293,269676],"total":812087},{"engine":"chromium","versioned":true,"steps":[273573,271784,75948],"total":621307},{"engine":"webkit","versioned":true,"steps":[272116,270294,75951],"total":618363}],"rows":[{"method":"blend","count":124,"share":0.3583815028901734,"extraVsExposure":38,"differencePP":10.982658959537572,"cat":0.28795812,"dog":0.30263158},{"method":"exposure","count":86,"share":0.24855491329479767,"extraVsExposure":0,"differencePP":0,"cat":0.20418848,"dog":0.20614035},{"method":"risk","count":144,"share":0.4161849710982659,"extraVsExposure":58,"differencePP":16.76300578034682,"cat":0.28272251,"dog":0.39473684},{"method":"withoutRotation","count":134,"share":0.3872832369942196,"extraVsExposure":48,"differencePP":13.872832369942197,"cat":0.30890052,"dog":0.32894737},{"method":"withoutModel","count":94,"share":0.27167630057803466,"extraVsExposure":8,"differencePP":2.3121387283236996,"cat":0.21989529,"dog":0.22807018}],"trace":{"mode":"fictional","before":{"age":1,"risk":0.07661716887175592,"position":4,"byViews":1},"after":{"age":42,"risk":0.4529556586373564,"position":1,"byViews":1},"milo":5220,"a":{"gross":1000,"fee":130,"net":870,"total":6090},"replays":10,"b":{"gross":1041,"fee":131,"net":910,"total":7000},"credit":{"visits":1,"filtered":0,"started":1,"donors":1,"orders":1,"grossSen":1041,"feeSen":131,"reversedSen":0,"netSen":910},"refund":6090},"interval":[0.05936449,0.15311636],"modelDelta":[0.0867052,0.0372545,0.12884177]}
+const compare=(()=>{
+const MAX_INPUT = 1000000;
+
+function assertUnit(value, name) {
+  if (!Number.isSafeInteger(value) || value < 0 || value > MAX_INPUT) {
+    throw new RangeError(`${name} must be a safe integer between 0 and ${MAX_INPUT}`);
+  }
+  return value + 0;
+}
+
+function compare({
+  base,
+  extra,
+  split,
+  refunds,
+  gross,
+  fee,
+  splitFee,
+  fixed,
+  minutes,
+  hourly,
+}) {
+  const b = assertUnit(base, 'base');
+  const e = assertUnit(extra, 'extra');
+  const s = assertUnit(split, 'split');
+  const r = assertUnit(refunds, 'refunds');
+  const g = assertUnit(gross, 'gross');
+  const f = assertUnit(fee, 'fee');
+  const sf = assertUnit(splitFee, 'splitFee');
+  const fx = assertUnit(fixed, 'fixed');
+  const m = assertUnit(minutes, 'minutes');
+  const h = assertUnit(hourly, 'hourly');
+
+  if (s > b) {
+    throw new RangeError('split must be <= base');
+  }
+  if (r > e) {
+    throw new RangeError('refunds must be <= extra');
+  }
+  if (f > sf || sf >= g) {
+    throw new RangeError('must satisfy fee <= splitFee < gross');
+  }
+
+  const unitNet = g - f;
+  const splitPenalty = s * (sf - f);
+  const baseline = b * unitNet;
+  const shelter = baseline - splitPenalty + (e - r) * unitNet;
+
+  const laborProduct = m * h;
+  const laborRem = laborProduct % 60;
+  const labor = (laborProduct - laborRem) / 60 + (laborRem >= 30 ? 1 : 0);
+
+  const expense = fx + labor + r * f;
+  const delta = shelter - baseline - expense;
+
+  const burden = splitPenalty + expense;
+  const burdenRem = burden % unitNet;
+  const required = r + (burden - burdenRem) / unitNet + (burdenRem > 0 ? 1 : 0);
+
+  return {
+    baseline,
+    shelter,
+    labor,
+    expense,
+    delta,
+    required,
+  };
+}
+
+return compare})()
+const evidence = {"frames":[{"visits":0,"starters":0,"converters":0,"paidOrders":0,"returners":0,"grossSen":0,"feeSen":0,"reversedSen":0,"netSen":0,"lostSen":0},{"visits":3,"starters":2,"converters":1,"paidOrders":1,"returners":0,"grossSen":1000,"feeSen":130,"reversedSen":0,"netSen":870,"lostSen":0},{"visits":3,"starters":2,"converters":2,"paidOrders":2,"returners":0,"grossSen":2041,"feeSen":261,"reversedSen":0,"netSen":1780,"lostSen":0},{"visits":3,"starters":2,"converters":2,"paidOrders":2,"returners":1,"grossSen":2041,"feeSen":261,"reversedSen":0,"netSen":1780,"lostSen":0},{"visits":3,"starters":2,"converters":1,"paidOrders":1,"returners":1,"grossSen":2041,"feeSen":261,"reversedSen":910,"netSen":870,"lostSen":131},{"visits":3,"starters":2,"converters":1,"paidOrders":2,"returners":1,"grossSen":3082,"feeSen":392,"reversedSen":910,"netSen":1780,"lostSen":131}],"bandwidth":[{"engine":"chromium","versioned":false,"steps":[273573,271784,271175],"total":816532},{"engine":"webkit","versioned":false,"steps":[272115,270293,269676],"total":812087},{"engine":"chromium","versioned":true,"steps":[273573,271784,75948],"total":621307},{"engine":"webkit","versioned":true,"steps":[272116,270294,75951],"total":618363}],"rows":[{"method":"blend","count":124,"share":0.3583815028901734,"extraVsExposure":38,"differencePP":10.982658959537572,"cat":0.28795812,"dog":0.30263158,"gap":[-0.01467346,-0.11487021,0.08875005]},{"method":"exposure","count":86,"share":0.24855491329479767,"extraVsExposure":0,"differencePP":0,"cat":0.20418848,"dog":0.20614035,"gap":[-0.00195187,-0.08812477,0.08284694]},{"method":"risk","count":144,"share":0.4161849710982659,"extraVsExposure":58,"differencePP":16.76300578034682,"cat":0.28272251,"dog":0.39473684,"gap":[-0.11201433,-0.22571431,0.0018702]},{"method":"withoutRotation","count":134,"share":0.3872832369942196,"extraVsExposure":48,"differencePP":13.872832369942197,"cat":0.30890052,"dog":0.32894737,"gap":[-0.02004684,-0.11759411,0.07444647]},{"method":"withoutModel","count":94,"share":0.27167630057803466,"extraVsExposure":8,"differencePP":2.3121387283236996,"cat":0.21989529,"dog":0.22807018,"gap":[-0.00817489,-0.09413521,0.07738413]}],"trace":{"mode":"fictional","before":{"age":1,"risk":0.07661716887175592,"position":4,"byViews":1},"after":{"age":42,"risk":0.4529556586373564,"position":1,"byViews":1},"milo":5220,"a":{"gross":1000,"fee":130,"net":870,"total":6090},"replays":10,"b":{"gross":1041,"fee":131,"net":910,"total":7000},"credit":{"visits":1,"filtered":0,"started":1,"donors":1,"orders":1,"grossSen":1041,"feeSen":131,"reversedSen":0,"netSen":910},"refund":6090},"interval":[0.05936449,0.15311636],"modelDelta":[0.0867052,0.0372545,0.12884177]}
 /* source:end */
 const el=id=>document.getElementById(id)
 const rm=x=>(x<0?'−':'')+'RM'+(Math.abs(x)/100).toFixed(2)
@@ -275,7 +379,9 @@ el('gain').textContent=(evidence.rows[0].count-evidence.rows[4].count)+' more lo
 el('ci').textContent=evidence.interval.map(n=>(n*100).toFixed(1)).join(' to ')
 choose('policies',i=>{
   const r=evidence.rows[i]
-  el('comparison').innerHTML='<div class="kicker">Long waits selected</div><b class="value">'+r.count+' of 346</b><p>'+notes[i]+'</p>'+line('Long-wait cats reached',pct(r.cat))+line('Long-wait dogs reached',pct(r.dog))
+  const [gap,lo,hi]=r.gap.map(v=>(100*v).toFixed(1))
+  el('comparison').innerHTML='<div class="kicker">Long waits selected</div><b class="value">'+r.count+' of 346</b><p>'+notes[i]+'</p>'+line('Long-wait cats reached',pct(r.cat))+line('Long-wait dogs reached',pct(r.dog))+
+    '<p class="muted" style="margin-top:12px">Cat minus dog coverage was '+gap+' percentage points. The 95% rescuer resampling interval runs from '+lo+' to '+hi+' points. '+(r.gap[1]<=0&&r.gap[2]>=0?'It includes zero. Equal coverage is unproven.':'This interval excludes zero in this replay.')+'</p>'
 })
 const journeyNotes=[
   'The organizer opens the link and previews it as a friend. Neither counts.',
@@ -299,6 +405,37 @@ el('transfer').innerHTML=['Chromium','WebKit'].map((browser,i)=>{
   return line(browser+' · reopen',kb(before.steps[2])+' → '+kb(after.steps[2]))+
     line(browser+' · full journey',kb(before.total)+' → '+kb(after.total))
 }).join('')
+const added=['split','extra','refunds','minutes','hourly','fixed'].map(id=>el('added-'+id))
+function showAdded(){
+  const result=el('added-result')
+  added[2].max=added[1].value||'0'
+  const invalid=added.find(n=>!n.validity.valid)
+  result.hidden=!!invalid
+  el('added-error').textContent=invalid?'Check '+invalid.parentElement.textContent.toLowerCase()+
+    '. Enter '+invalid.min+' to '+invalid.max+(invalid.step?' to the nearest sen.':' as a whole number.'):''
+  if(invalid){result.replaceChildren();return}
+  const [split,extra,refunds,minutes,hourly,fixed]=added.map(n=>n.valueAsNumber)
+  const v=compare({base:30,extra,split,refunds,gross:2000,fee:160,splitFee:260,
+    minutes,hourly:Math.round(100*hourly),fixed:Math.round(100*fixed)})
+  result.dataset.loss=String(v.delta<0)
+  const need=v.required>970?'The threshold exceeds the 970 new gifts allowed here.':
+    'To break even with '+refunds+' refunded, the relay needs at least '+v.required+' new RM20 gifts in total, including refunds.'
+  result.innerHTML='<div class="kicker">Change after all extra costs</div><b class="value">'+
+    (v.delta>0?'+':'')+rm(v.delta)+'</b>'+
+    line('Existing route',rm(v.baseline))+line('Split fee penalty',rm(split*100))+
+    line('New gifts kept, net',rm((extra-refunds)*1840))+line('Shelter with relay',rm(v.shelter))+
+    line('Staff time',rm(v.labor))+line('Server + lost fees',rm(v.expense-v.labor))+
+    '<p><strong>'+(v.delta<0?'Below':v.delta===0?'At':'Above')+' break-even.</strong> '+need+'</p>'
+}
+choose('added-presets',i=>{
+  const values=[10,i===1?0:4,i===2?1:0,80,15,33.75]
+  added.forEach((n,j)=>n.value=values[j])
+  showAdded()
+})
+added.forEach(n=>n.oninput=()=>{
+  el('added-presets').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'))
+  showAdded()
+})
 const inputs=['donors','gift','refunds','hosting'].map(el)
 function update(){
   const [d,g,r,h]=inputs

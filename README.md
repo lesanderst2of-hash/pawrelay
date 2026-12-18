@@ -25,6 +25,12 @@
   1. **Fresh input & ranking (`/demo`):** Click **New pet**, create `Fig` (`cat`, `1` month, `male`, `medium`, `golden`, net goal `RM70`), then **Edit pet** to `42` months. Local LightGBM (`pr-lightgbm-db08cdcae5`) updates the 100-day wait estimate from `7.66%` to `45.30%`, moving blended rank `#4 → #1` while views-only stays `#1`.
   2. **Two-session relay, replay & refund (`/p/milo`):** Simulate `RM10.00` (`RM1.30` fee, `RM8.70` net → `RM60.90`), verify **Test payment tools → Replay confirmation** is idempotent, click **Pass the relay**, open the `/r/…` link in a second browser or incognito profile to cover the remaining `RM9.10` (`RM10.41` gross → `Fully funded`), inspect filtered referral attribution on `/evidence`, and test **Refund** under **Test ledger & refunds**.
 
+## Does the relay add support?
+
+Open [Added value](submission/judge.html#additional). With ten existing gifts split, four new gifts leave RM9.85 above the original channel after incremental costs. Try **One reversed** to see the difference drop to −RM10.15. Adjust staff time, hosting and new gifts. [Assumptions, price source and alternative channel](submission/economics.md). The exercise uses scenarios only.
+
+For the video screen, [read the timestamped transcript](submission/judge.html#transcript). For the historical test, [compare five rankings](submission/judge.html#ranking) and check the interval around the cat–dog coverage difference.
+
 ## Shelter feasibility exercise
 
 [One-page brief](submission/PawRelay-shelter-brief.pdf) · [Run the offline exercise](submission/partner.html)

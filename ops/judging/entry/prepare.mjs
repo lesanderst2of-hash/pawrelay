@@ -57,6 +57,9 @@ put('04-Notebook/pawrelay.ipynb',src('ml/pawrelay.ipynb'))
 put('05-Repository/'+archive,pkg)
 put('06-Shelter-review/PawRelay-shelter-brief.pdf',src('submission/PawRelay-shelter-brief.pdf'))
 put('06-Shelter-review/partner.html',src('submission/partner.html'))
+put('06-Shelter-review/economics.md',md('economics.md')
+  .replace('[Open the comparison](judge.html#additional) · [Check the model and payment walk-through](judge.html)', 'Extract the source ZIP and open submission/judge.html → Added value.')
+  .replace('[local container run](../ops/deploy/docker-benchmark.json)','local container run (ops/deploy/docker-benchmark.json in the source ZIP)'))
 put('links-template.json',JSON.stringify(blank,null,2)+'\n')
 put('status.json',JSON.stringify({state:'LOCAL_REVIEW_ONLY',words:result.words,missingLinks:result.missing,
   checkedReachability:false,verifiedKaggleExecution:false,verifiedEligibility:false,submitted:false,
