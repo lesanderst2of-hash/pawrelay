@@ -1,14 +1,14 @@
 1
 00:00:00,000 --> 00:00:10,000
-Milo’s food budget is RM17.80 short. Can two friends close the gap after fees?
+Two RM10 gifts leave Milo 40 sen short. Swap who goes first and the same two budgets cover his food.
 
 2
 00:00:10,000 --> 00:00:20,000
-They can. But who gets seen first? Let’s add Fig, a one-month-old male cat.
+Milo has help. Who else might be overlooked? Let’s add Fig, a one-month-old cat, to a fresh list.
 
 3
 00:00:20,000 --> 00:00:31,000
-Change only Fig’s age to 42 months. His long-wait estimate rises, moving him from fourth to first.
+Change only Fig’s age to 42 months. The model predicts a longer wait. Fig moves from fourth to first.
 
 4
 00:00:31,000 --> 00:00:43,000

@@ -24,20 +24,27 @@ const lines=require('./lines.json')
 })()
 
 // Editorial notes sit below Milo's photo. Keep the live checkout and fee lines in view.
+// The first panel is a counterfactual. Only the second path was settled in the demo.
 const stages=[
- ['WEEKLY FOOD GAP','RM17.80','RM52.20 of RM70.00'],
- ['FIRST GIFT   /   RM10.00','RM8.70 for food','RM1.30 fee'],
- ['SECOND GIFT   /   RM10.41','RM9.10 for food','RM1.31 fee'],
+ ['IF A GOES FIRST   /   RM10 EACH','RM0.40 short','RM17.40 after fees   ·   Need RM17.80'],
+ ['B FIRST   /   RM10 LIMIT','B gives RM10','RM8.70 for food   ·   RM9.10 left'],
+ ['A FINISHES   /   RM10.41 LIMIT','A gives RM10.41','RM17.80 after fees   ·   Gap closed'],
 ]
 for(const [i,[title,amount,caption]] of stages.entries()){
  const card=createCanvas(1280,760),ctx=card.getContext('2d')
- ctx.fillStyle=i===2?'#143e31':'#ffdf97'
- ctx.beginPath();ctx.roundRect(44,544,582,193,22);ctx.fill()
- ctx.fillStyle=i===2?'#ffdf97':'#87411b'
- ctx.font='bold 20px Helvetica Neue';ctx.fillText(title,74,586)
- ctx.fillStyle=i===2?'#fffdf5':'#143e31'
- ctx.font='bold 54px Georgia';ctx.fillText(amount,72,653)
- ctx.font='24px Helvetica Neue';ctx.fillText(caption,74,703)
+ ctx.fillStyle=i?'#143e31':'#ffdf97'
+ ctx.beginPath();ctx.roundRect(44,523,595,218,22);ctx.fill()
+ ctx.fillStyle=i?'#ffdf97':'#87411b'
+ ctx.font='bold 22px Helvetica Neue';ctx.fillText(title,74,573)
+ ctx.fillStyle=i?'#fffdf5':'#143e31'
+ ctx.font='bold 52px Georgia';ctx.fillText(amount,72,639)
+ ctx.font='bold 24px Helvetica Neue';ctx.fillText(caption,74,699)
+ if(i===0){
+ ctx.fillStyle='#143e31'
+ ctx.beginPath();ctx.roundRect(57,102,580,65,15);ctx.fill()
+ ctx.fillStyle='#fffdf5';ctx.font='bold 25px Helvetica Neue'
+ ctx.fillText('Limits     A   RM10.41      /      B   RM10.00',86,144)
+ }
  fs.writeFileSync('film/note'+i+'.png',card.toBuffer('image/png'))
 }
 const split=createCanvas(1280,760),pen=split.getContext('2d')

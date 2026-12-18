@@ -51,6 +51,10 @@ Under [Monthly costs](submission/judge.html#cost), change the number of refunds.
 
 ## Shelter planner
 
+[Compare 20 traffic scenarios](submission/judge.html#stress). To reproduce the aggregate counts, use the pinned Python environment and authorized PAW_CSV from [ML setup](ml/README.md). Run `python -B ops/reproduce/reach.py --check`. This repeats grouped development folds only, changes no weights, and compares each of 20 fixed seeds (42–61) against [the aggregate file](ops/reproduce/reach.json). Seed 42 must also match the original development allocation. Logged exposures, donations and independent sites were unavailable. No new held-out evaluation is performed.
+
+[Try the same spending limits](submission/judge.html#bounds). Open **Custom wins** for a case where the buttons cannot match a flexible checkout. In [the allocation test](submission/judge.html#yields), compare **Remove model** and **Risk alone** at 100% yield, then lower the slider to 80%. Check the total as well as support for long-wait pets. The controls change assumptions only. Run `node ops/judging/funding.mjs` and `node ops/judging/benefit.mjs` with Node 24 to verify the aggregates.
+
 Select **Two budgets**. Friend B can give RM10 first so A can finish with RM10.41. Lower A’s limit to RM10 and the two-turn plan disappears. The link never contains either limit. [Mobile view](submission/screens/team.png) · [Comparison and pilot protocol](ops/planner/pilot.md)
 
 From the extracted archive with Node.js 24, run `node ops/planner/host.mjs` and open [Plan a food relay](http://127.0.0.1:4322/planner/). No install, sign-in or network service is needed. [See the planner](submission/screens/planner-1180.png).

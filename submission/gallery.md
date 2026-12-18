@@ -2,17 +2,17 @@
 
 ## Video description
 
-Can RM10 and RM10.41 cover a shelter’s RM17.80 shortfall after fees? Watch two simulated gifts finish Milo’s food budget. Then change one field in a new profile and see how the model changes which pet gets seen. The same invitation reopens after a refund.
+Two RM10 gifts would leave Milo 40 sen short. With the same spending limits, let the friend capped at RM10 go first. The other can then give RM10.41 and finish the week. Total spending rises by 41 sen. Then change one field in a new profile and see how the model changes which pet gets seen. The same invitation reopens after a refund.
 
 All gifts, projects and receipts are simulated. The walkthrough uses two isolated Chromium sessions, scripted interactions, edited timing and synthesized English narration. Model validation uses historical adoption labels. The donation scenarios are assumptions.
 
 ## Chapters
 
-00:00 Two gifts close Milo’s RM17.80 gap after fees
+00:00 Swap the order to close Milo’s RM17.80 food gap
 
-00:10 Create a new profile for Fig
+00:10 Who might be overlooked? Add Fig
 
-00:20 Change only his age and compare the two rankings
+00:20 Change one field and see Fig move from fourth to first
 
 00:31 Compare rankings with and without the model
 

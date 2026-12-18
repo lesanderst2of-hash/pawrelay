@@ -23,7 +23,7 @@ for id,r in paths.items():
 def cold_open():
  pieces=[]
  for i,(who,offset,stop,seconds) in enumerate([
-    ('a',10.14,10.36,3.2),('a',11.04,12.30,3.0),('b',1.86,3.65,3.8)]):
+    ('a',10.14,10.36,4.0),('a',11.04,12.30,2.6),('b',1.86,3.65,3.4)]):
   piece=f'film/shot{i}.mp4'
   pieces.append(piece)
   run('-ss',offset,'-t',stop-offset,'-i',src/paths[who]['file'],'-i',f'film/note{i}.png',

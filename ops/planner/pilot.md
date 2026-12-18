@@ -15,7 +15,9 @@ Run `node ops/planner/team-check.mjs` from the project root. The grid takes each
 | Either order, counting each combination once | 42,970 |
 | Extra feasible combinations vs A first | 10,325 |
 
-This grid is deliberately synthetic. The baseline already chooses the better available opening amount. A person who can work out both orders independently has the same options. A checkout with custom first gifts could change the result. This is a feasibility check, not a donation lift estimate.
+This grid is deliberately synthetic. The baseline already chooses the better available opening amount. A person who can work out both orders independently has the same options. Run `node ops/judging/funding.mjs` to include skips, partial amounts and a custom-amount upper bound. For each extra sen offered, the net rises by zero or one sen. Every net up to the cap is reachable with unrestricted inputs. That checkout could finish 50,237 cases, including 7,267 that the current buttons miss. The planner explains this limit and suppresses the invitation. Partial gifts still count toward the net. On the 10,325 additional finishes alone, the median improvement over the best fixed order A first is RM4.46. The grid is unweighted and this conditional median excludes ties.
+
+Two independent test ledgers replay Milo. A first, then B, each paying RM10 would yield RM17.40. B first, then A using RM10.41, yields RM17.80. Spending rises by 41 sen, fees by one sen. Reversing the final gift twice leaves RM8.70 in either ledger. The same limits do not imply equal actual spending. This is a feasibility check, not a donation lift estimate.
 
 ## Independent pilot after authorization
 

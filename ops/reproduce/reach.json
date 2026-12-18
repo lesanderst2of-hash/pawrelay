@@ -1,0 +1,771 @@
+{
+  "pool": 9831,
+  "slots": 1966,
+  "fields": [
+    "longWait",
+    "lowViews",
+    "both"
+  ],
+  "runs": [
+    {
+      "seed": 42,
+      "maxViews": 4,
+      "lowPool": 2829,
+      "longLowPool": 780,
+      "measures": {
+        "exposure": [
+          566,
+          1966,
+          566
+        ],
+        "noRisk": [
+          548,
+          1726,
+          484
+        ],
+        "risk": [
+          908,
+          559,
+          268
+        ],
+        "riskGuard": [
+          838,
+          834,
+          319
+        ],
+        "combined": [
+          766,
+          1415,
+          507
+        ],
+        "unguarded": [
+          818,
+          1270,
+          492
+        ]
+      }
+    },
+    {
+      "seed": 43,
+      "maxViews": 4,
+      "lowPool": 2802,
+      "longLowPool": 756,
+      "measures": {
+        "exposure": [
+          511,
+          1966,
+          511
+        ],
+        "noRisk": [
+          541,
+          1717,
+          481
+        ],
+        "risk": [
+          908,
+          536,
+          250
+        ],
+        "riskGuard": [
+          837,
+          814,
+          301
+        ],
+        "combined": [
+          760,
+          1391,
+          496
+        ],
+        "unguarded": [
+          822,
+          1240,
+          499
+        ]
+      }
+    },
+    {
+      "seed": 44,
+      "maxViews": 4,
+      "lowPool": 2800,
+      "longLowPool": 744,
+      "measures": {
+        "exposure": [
+          524,
+          1966,
+          524
+        ],
+        "noRisk": [
+          524,
+          1705,
+          454
+        ],
+        "risk": [
+          910,
+          550,
+          263
+        ],
+        "riskGuard": [
+          829,
+          836,
+          309
+        ],
+        "combined": [
+          739,
+          1385,
+          475
+        ],
+        "unguarded": [
+          784,
+          1234,
+          461
+        ]
+      }
+    },
+    {
+      "seed": 45,
+      "maxViews": 4,
+      "lowPool": 2859,
+      "longLowPool": 752,
+      "measures": {
+        "exposure": [
+          509,
+          1966,
+          509
+        ],
+        "noRisk": [
+          529,
+          1740,
+          473
+        ],
+        "risk": [
+          908,
+          587,
+          267
+        ],
+        "riskGuard": [
+          836,
+          839,
+          309
+        ],
+        "combined": [
+          712,
+          1426,
+          488
+        ],
+        "unguarded": [
+          772,
+          1284,
+          475
+        ]
+      }
+    },
+    {
+      "seed": 46,
+      "maxViews": 4,
+      "lowPool": 2817,
+      "longLowPool": 749,
+      "measures": {
+        "exposure": [
+          503,
+          1966,
+          503
+        ],
+        "noRisk": [
+          524,
+          1705,
+          449
+        ],
+        "risk": [
+          908,
+          577,
+          254
+        ],
+        "riskGuard": [
+          826,
+          856,
+          292
+        ],
+        "combined": [
+          740,
+          1408,
+          478
+        ],
+        "unguarded": [
+          792,
+          1250,
+          466
+        ]
+      }
+    },
+    {
+      "seed": 47,
+      "maxViews": 4,
+      "lowPool": 2729,
+      "longLowPool": 752,
+      "measures": {
+        "exposure": [
+          537,
+          1966,
+          537
+        ],
+        "noRisk": [
+          528,
+          1686,
+          456
+        ],
+        "risk": [
+          908,
+          571,
+          269
+        ],
+        "riskGuard": [
+          839,
+          841,
+          316
+        ],
+        "combined": [
+          731,
+          1373,
+          473
+        ],
+        "unguarded": [
+          776,
+          1239,
+          468
+        ]
+      }
+    },
+    {
+      "seed": 48,
+      "maxViews": 4,
+      "lowPool": 2732,
+      "longLowPool": 746,
+      "measures": {
+        "exposure": [
+          540,
+          1966,
+          540
+        ],
+        "noRisk": [
+          521,
+          1694,
+          436
+        ],
+        "risk": [
+          907,
+          565,
+          258
+        ],
+        "riskGuard": [
+          818,
+          838,
+          291
+        ],
+        "combined": [
+          734,
+          1387,
+          456
+        ],
+        "unguarded": [
+          789,
+          1229,
+          449
+        ]
+      }
+    },
+    {
+      "seed": 49,
+      "maxViews": 4,
+      "lowPool": 2823,
+      "longLowPool": 772,
+      "measures": {
+        "exposure": [
+          556,
+          1966,
+          556
+        ],
+        "noRisk": [
+          544,
+          1722,
+          479
+        ],
+        "risk": [
+          909,
+          556,
+          266
+        ],
+        "riskGuard": [
+          832,
+          822,
+          301
+        ],
+        "combined": [
+          735,
+          1415,
+          500
+        ],
+        "unguarded": [
+          793,
+          1258,
+          482
+        ]
+      }
+    },
+    {
+      "seed": 50,
+      "maxViews": 4,
+      "lowPool": 2796,
+      "longLowPool": 782,
+      "measures": {
+        "exposure": [
+          552,
+          1966,
+          552
+        ],
+        "noRisk": [
+          550,
+          1720,
+          486
+        ],
+        "risk": [
+          906,
+          572,
+          267
+        ],
+        "riskGuard": [
+          835,
+          835,
+          313
+        ],
+        "combined": [
+          738,
+          1410,
+          496
+        ],
+        "unguarded": [
+          791,
+          1256,
+          485
+        ]
+      }
+    },
+    {
+      "seed": 51,
+      "maxViews": 4,
+      "lowPool": 2813,
+      "longLowPool": 774,
+      "measures": {
+        "exposure": [
+          550,
+          1966,
+          550
+        ],
+        "noRisk": [
+          528,
+          1724,
+          474
+        ],
+        "risk": [
+          906,
+          533,
+          241
+        ],
+        "riskGuard": [
+          838,
+          810,
+          292
+        ],
+        "combined": [
+          721,
+          1372,
+          475
+        ],
+        "unguarded": [
+          776,
+          1213,
+          457
+        ]
+      }
+    },
+    {
+      "seed": 52,
+      "maxViews": 4,
+      "lowPool": 2807,
+      "longLowPool": 768,
+      "measures": {
+        "exposure": [
+          531,
+          1966,
+          531
+        ],
+        "noRisk": [
+          535,
+          1732,
+          475
+        ],
+        "risk": [
+          908,
+          553,
+          264
+        ],
+        "riskGuard": [
+          843,
+          822,
+          310
+        ],
+        "combined": [
+          734,
+          1419,
+          493
+        ],
+        "unguarded": [
+          781,
+          1271,
+          484
+        ]
+      }
+    },
+    {
+      "seed": 53,
+      "maxViews": 4,
+      "lowPool": 2794,
+      "longLowPool": 764,
+      "measures": {
+        "exposure": [
+          522,
+          1966,
+          522
+        ],
+        "noRisk": [
+          535,
+          1723,
+          468
+        ],
+        "risk": [
+          908,
+          561,
+          263
+        ],
+        "riskGuard": [
+          836,
+          829,
+          304
+        ],
+        "combined": [
+          746,
+          1400,
+          494
+        ],
+        "unguarded": [
+          802,
+          1256,
+          492
+        ]
+      }
+    },
+    {
+      "seed": 54,
+      "maxViews": 4,
+      "lowPool": 2902,
+      "longLowPool": 806,
+      "measures": {
+        "exposure": [
+          546,
+          1966,
+          546
+        ],
+        "noRisk": [
+          553,
+          1741,
+          486
+        ],
+        "risk": [
+          908,
+          549,
+          271
+        ],
+        "riskGuard": [
+          831,
+          829,
+          319
+        ],
+        "combined": [
+          765,
+          1412,
+          511
+        ],
+        "unguarded": [
+          811,
+          1252,
+          499
+        ]
+      }
+    },
+    {
+      "seed": 55,
+      "maxViews": 4,
+      "lowPool": 2775,
+      "longLowPool": 727,
+      "measures": {
+        "exposure": [
+          496,
+          1966,
+          496
+        ],
+        "noRisk": [
+          493,
+          1694,
+          426
+        ],
+        "risk": [
+          910,
+          538,
+          236
+        ],
+        "riskGuard": [
+          819,
+          814,
+          275
+        ],
+        "combined": [
+          730,
+          1391,
+          464
+        ],
+        "unguarded": [
+          782,
+          1223,
+          452
+        ]
+      }
+    },
+    {
+      "seed": 56,
+      "maxViews": 4,
+      "lowPool": 2825,
+      "longLowPool": 751,
+      "measures": {
+        "exposure": [
+          527,
+          1966,
+          527
+        ],
+        "noRisk": [
+          518,
+          1732,
+          448
+        ],
+        "risk": [
+          906,
+          548,
+          259
+        ],
+        "riskGuard": [
+          832,
+          818,
+          304
+        ],
+        "combined": [
+          731,
+          1403,
+          476
+        ],
+        "unguarded": [
+          775,
+          1237,
+          460
+        ]
+      }
+    },
+    {
+      "seed": 57,
+      "maxViews": 4,
+      "lowPool": 2750,
+      "longLowPool": 734,
+      "measures": {
+        "exposure": [
+          510,
+          1966,
+          510
+        ],
+        "noRisk": [
+          543,
+          1680,
+          464
+        ],
+        "risk": [
+          910,
+          552,
+          253
+        ],
+        "riskGuard": [
+          821,
+          833,
+          293
+        ],
+        "combined": [
+          739,
+          1398,
+          482
+        ],
+        "unguarded": [
+          778,
+          1236,
+          466
+        ]
+      }
+    },
+    {
+      "seed": 58,
+      "maxViews": 4,
+      "lowPool": 2852,
+      "longLowPool": 754,
+      "measures": {
+        "exposure": [
+          526,
+          1966,
+          526
+        ],
+        "noRisk": [
+          515,
+          1725,
+          459
+        ],
+        "risk": [
+          908,
+          587,
+          252
+        ],
+        "riskGuard": [
+          819,
+          849,
+          276
+        ],
+        "combined": [
+          728,
+          1400,
+          459
+        ],
+        "unguarded": [
+          789,
+          1238,
+          454
+        ]
+      }
+    },
+    {
+      "seed": 59,
+      "maxViews": 4,
+      "lowPool": 2816,
+      "longLowPool": 734,
+      "measures": {
+        "exposure": [
+          509,
+          1966,
+          509
+        ],
+        "noRisk": [
+          515,
+          1734,
+          457
+        ],
+        "risk": [
+          909,
+          535,
+          251
+        ],
+        "riskGuard": [
+          828,
+          813,
+          289
+        ],
+        "combined": [
+          739,
+          1404,
+          490
+        ],
+        "unguarded": [
+          793,
+          1255,
+          482
+        ]
+      }
+    },
+    {
+      "seed": 60,
+      "maxViews": 4,
+      "lowPool": 2747,
+      "longLowPool": 754,
+      "measures": {
+        "exposure": [
+          534,
+          1966,
+          534
+        ],
+        "noRisk": [
+          543,
+          1695,
+          466
+        ],
+        "risk": [
+          907,
+          538,
+          263
+        ],
+        "riskGuard": [
+          822,
+          820,
+          303
+        ],
+        "combined": [
+          756,
+          1384,
+          499
+        ],
+        "unguarded": [
+          824,
+          1221,
+          495
+        ]
+      }
+    },
+    {
+      "seed": 61,
+      "maxViews": 4,
+      "lowPool": 2765,
+      "longLowPool": 734,
+      "measures": {
+        "exposure": [
+          540,
+          1966,
+          540
+        ],
+        "noRisk": [
+          534,
+          1700,
+          454
+        ],
+        "risk": [
+          906,
+          550,
+          239
+        ],
+        "riskGuard": [
+          828,
+          787,
+          269
+        ],
+        "combined": [
+          724,
+          1391,
+          458
+        ],
+        "unguarded": [
+          785,
+          1237,
+          457
+        ]
+      }
+    }
+  ]
+}

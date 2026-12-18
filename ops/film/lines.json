@@ -1,18 +1,18 @@
 [
   [
-    "Two gifts, one week",
-    "Milo’s food budget is RM17.80 short. Can two friends close the gap after fees?",
-    "Milo's food budget is seventeen ringgit and eighty sen short. Can two friends close the gap after fees?"
+    "Same budgets, different order",
+    "Two RM10 gifts leave Milo 40 sen short. Swap who goes first and the same two budgets cover his food.",
+    "Two ten ringgit gifts leave Milo forty sen short. Swap who goes first, and the same two budgets cover his food."
   ],
   [
-    "A new profile",
-    "They can. But who gets seen first? Let’s add Fig, a one-month-old male cat.",
-    "They can. But who gets seen first? Let's add Fig, a one month old male cat."
+    "Which pet gets seen?",
+    "Milo has help. Who else might be overlooked? Let’s add Fig, a one-month-old cat, to a fresh list.",
+    "Milo has help. Who else might be overlooked? Let's add Fig, a one month old cat, to a fresh list."
   ],
   [
-    "One field changes",
-    "Change only Fig’s age to 42 months. His long-wait estimate rises, moving him from fourth to first.",
-    "Change only Fig's age to forty two months. His long wait estimate rises, moving him from fourth to first."
+    "A change in priority",
+    "Change only Fig’s age to 42 months. The model predicts a longer wait. Fig moves from fourth to first.",
+    "Change only Fig's age to forty two months. The model predicts a longer wait. Fig moves from fourth to first."
   ],
   [
     "Who gets seen?",

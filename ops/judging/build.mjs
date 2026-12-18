@@ -8,6 +8,8 @@ import {analyze} from './sensitivity.mjs'
 import {breakEven} from './budget.mjs'
 import {calculate} from './scenario.mjs'
 import {scenarios} from '../../contracts/scenarios.ts'
+import {benefit} from './benefit.mjs'
+import {grid} from './funding.mjs'
 import {film} from './film.mjs'
 import './counter-check.mjs'
 import '../deploy/storage-check.mjs'
@@ -67,7 +69,7 @@ for(let i=0;i<2;i++){
   assert.ok(bandwidth[i+2].steps[2]<bandwidth[i].steps[2])
   assert.ok(bandwidth[i+2].total<bandwidth[i].total)
 }
-const data={storage:json('ops/deploy/storage.json').checkpoints,frames:scriptRelay(),bandwidth,rows,trace,interval:replay.combinedShareDelta.exposure.slice(1),modelDelta}
+const data={benefit,grid,storage:json('ops/deploy/storage.json').checkpoints,frames:scriptRelay(),bandwidth,rows,trace,interval:replay.combinedShareDelta.exposure.slice(1),modelDelta}
 const guide='submission/judge.html'
 const page=read(guide)
 const library=read('ops/judging/scenario.mjs').replace('export function calculate','function calculate')
@@ -75,13 +77,20 @@ const budget=read('ops/judging/budget.mjs').replace('export function breakEven',
 const counter=read('ops/judging/counter.mjs').replace('export function compare','function compare')
 const transcript=film(read('submission/PawRelay.srt'),json('ops/film/lines.json'),read('submission/gallery.md'))
 const capacity=read('ops/deploy/headroom.mjs').replace('export function capacity','function capacity')
-const embedded='/* source:start */\n'+budget+'\n'+library+'\nconst compare=(()=>{\n'+counter+'\nreturn compare})()\nconst capacity=(()=>{\n'+capacity+'\nreturn capacity})()\nconst evidence = '+JSON.stringify(data)+'\n/* source:end */'
+const bench=['bridge','frontier'].map(name=>{
+  const code=read('ops/judging/'+name+'.mjs').replace('export function','function')
+  return 'const '+name+'=(()=>{\n'+code+'\nreturn '+name+'})()\n'
+}).join('')
+const embedded='/* source:start */\n'+bench+budget+'\n'+library+'\nconst compare=(()=>{\n'+counter+'\nreturn compare})()\nconst capacity=(()=>{\n'+capacity+'\nreturn capacity})()\nconst evidence = '+JSON.stringify(data)+'\n/* source:end */'
 const pattern=/\/\* source:start \*\/[\s\S]*?\/\* source:end \*\//
 assert.match(page,pattern)
 const figPattern=/\/\* fig:start \*\/[\s\S]*?\/\* fig:end \*\//
 assert.match(page,figPattern)
 const transcriptPattern=/<!-- transcript:start -->[\s\S]*?<!-- transcript:end -->/
 assert.match(page,transcriptPattern)
+const [point,low,high]=benefit.paired.map(x=>(x*100).toFixed(2))
+assert.ok(page.includes(point+' percentage points')&&page.includes(low+' to '+high))
+assert.ok(page.includes(benefit.slots.toLocaleString('en-US')+' slots from '+benefit.pool.toLocaleString('en-US')))
 const built=page.replace(transcriptPattern,()=> '<!-- transcript:start -->'+transcript+'<!-- transcript:end -->').replace(pattern,()=>embedded).replace(figPattern,()=> '/* fig:start */\n'+figBundle()+'\n/* fig:end */')
 if(process.argv.includes('--write'))writeFileSync(path(guide),built)
 else assert.equal(page===built,true,'Rebuild offline guide with node ops/judging/build.mjs --write')
@@ -89,6 +98,8 @@ const writeup=read('submission/writeup.md')
 const money=x=>'RM'+(x/100).toFixed(2)
 const pp=x=>(100*x).toFixed(1)
 for(const item of [
+  ...[grid.fixedCount,grid.flexCount,grid.openCount,grid.eligible].map(n=>n.toLocaleString('en-US')),
+  '766 versus 548','71.55%',benefit.stress[1].low+'–'+benefit.stress[1].high,(-benefit.stress[3].high)+'–'+(-benefit.stress[3].low),
   ...['Chromium','WebKit'].map((name,i)=>pp(1-bandwidth[i+2].steps[2]/bandwidth[i].steps[2])+'% in '+name),
   '−'+pp(-rows[0].gap[1])+' to +'+pp(rows[0].gap[2]),'RM33.75','RM9.85','RM10.15',
   'Two retained RM20 gifts','at least four must remain',

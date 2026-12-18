@@ -42,7 +42,7 @@ const tracked = execFileSync('git', ['ls-files', '-z'], { cwd: root, encoding: '
 
 // Internal coordination, private study notes and unsent drafts stay local.
 const excluded = new Set([
-  'review/phase17.md', 'review/phase19.md', 'review/phase20.md', 'review/phase21.md', 'review/phase22.md', 'review/rules.md',
+  'review/phase17.md', 'review/phase19.md', 'review/phase20.md', 'review/phase21.md', 'review/phase22.md', 'review/phase23.md', 'review/rules.md',
   'submission/storyboard.mp4', 'review/dispatch.md', 'review/organizer-inquiry.en.md',
   'HANDOFF.md', 'PROGRESS.md', 'ISSUES.md', 'TASK_BOARD.md', 'PROJECT_CONTEXT.md',
   'design/usability.md', 'review/phase4.md', 'review/phase8.md', 'review/phase9.md',

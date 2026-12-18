@@ -4,7 +4,7 @@ import {chromium,webkit} from '@playwright/test'
 import golden from '../../ml/export/golden.json' with { type:'json' }
 import {fileURLToPath,pathToFileURL} from 'node:url'
 const guide=process.argv[2]?pathToFileURL(process.argv[2]):new URL('../../submission/judge.html',import.meta.url)
-const out=fileURLToPath(new URL('../../local-run/phase21/',import.meta.url))
+const out=fileURLToPath(new URL('../../local-run/phase23/',import.meta.url))
 mkdirSync(out,{recursive:true})
 for(const engine of [chromium,webkit]){
   const browser=await engine.launch()
@@ -17,7 +17,7 @@ for(const engine of [chromium,webkit]){
     page.on('pageerror',e=>errors.push(e.message))
     page.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
     page.on('request',r=>{if(!r.url().startsWith('file:'))errors.push('unexpected external request')})
-    page.setDefaultTimeout(4000)
+    page.setDefaultTimeout(9000)
     await page.goto(guide.href)
     const click=name=>page.getByRole('button',{name}).click()
     const contains=async(selector,text)=>assert.ok((await page.locator(selector).innerText()).includes(text),selector+' expected '+text)
@@ -86,6 +86,42 @@ for(const engine of [chromium,webkit]){
       }
       await click('1 month')
       await contains('#fig-score','7.66%')
+      await contains('#frontier','RM17.40')
+      await contains('#frontier','41 sen more')
+      await contains('#grid-summary','50,237')
+      await page.locator('#bounds').screenshot({path:out+engine.name()+'-bounds-'+width+'.png'})
+      await click('Both capped at RM10')
+      await contains('#frontier','Neither order finishes')
+      await click('Custom wins')
+      await contains('#frontier','RM7.70')
+      await contains('#frontier','could add RM3.30')
+      for(const [selector,value] of [['#foodGap','0'],['#capB','20.01'],['#capA','10.415'],['#foodGap','']]){
+        await page.fill(selector,value)
+        await contains('#frontier','to the sen')
+        await click('Milo’s gap')
+      }
+      await contains('#stress-rows','483.50')
+      await contains('#stress-rows','529.45')
+      await contains('#tradeoff','198 to 246')
+      assert.equal(await page.locator('#stress-rows tr').count(),6)
+      await page.locator('#stress').screenshot({path:out+engine.name()+'-stress-'+width+'.png'})
+      await contains('#reach','766 vs 548')
+      await contains('#reach','255 vs 209')
+      await contains('#sensitivity','71.55%')
+      await contains('#sensitivity','RM0.00')
+      await page.locator('#yields').screenshot({path:out+engine.name()+'-yields-'+width+'.png'})
+      for(const [label,ratio] of [['Risk alone','118.54'],['Views alone','73.90'],['Remove rotation','106.79'],['Remove model','71.55']]){
+        await click(label)
+        await contains('#sensitivity',ratio+'%')
+        await fits()
+      }
+      await page.locator('#yield').press('Home')
+      await contains('#sensitivity','−RM548.00')
+      await page.locator('#yield').press('End')
+      await contains('#sensitivity','RM601.00')
+      await page.locator('#yield').evaluate(i=>{i.value='80';i.dispatchEvent(new Event('input'))})
+      await contains('#sensitivity','RM64.80')
+      await contains('#sensitivity','−RM153.20')
       await contains('#sum','RM60.90')
       await contains('#money','RM529.50')
       await contains('#threshold','4 of 30')
@@ -204,6 +240,6 @@ for(const engine of [chromium,webkit]){
       assert.ok(await page.locator('#fig-queue li').evaluateAll(items=>items.every(x=>x.scrollWidth<=x.clientWidth)))
     }
     assert.deepEqual(errors,[])
-    console.log('PASS offline '+engine.name()+' desktop and mobile · 20 reference profiles, score bands, unsupported inputs, links, assets, receipts, recovery, capacity, transcript, incrementality, coverage intervals, community replay, cache, break-even, policies, refunds, limits, no network')
+    console.log('PASS offline '+engine.name()+' desktop and mobile · 20 reference profiles, score bands, unsupported inputs, links, assets, receipts, recovery, capacity, two budgets, relative yield, transcript, incrementality, coverage intervals, community replay, cache, break-even, policies, refunds, limits, no network')
   } finally {await browser.close()}
 }

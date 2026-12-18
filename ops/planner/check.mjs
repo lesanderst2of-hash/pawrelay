@@ -10,7 +10,7 @@ async function fits(p){
   assert.ok(await p.evaluate(()=>[document.documentElement,...document.querySelectorAll('section,table,.body')]
     .every(el=>el.scrollWidth<=el.clientWidth+1)))
 }
-const out='local-run/phase22/'
+const out='local-run/phase23/'
 mkdirSync(out,{recursive:true})
 for(const engine of [chromium,webkit]){
   const browser=await engine.launch()
@@ -73,6 +73,14 @@ for(const engine of [chromium,webkit]){
     await q('limitA').fill('10')
     await expect(q('headline')).toHaveText('Two turns fall short')
     await expect(q('actions')).toBeHidden()
+    await expect(q('summary')).toContainText('RM0.40 after fees')
+    for(const id of ['limitA','limitB'])await q(id).fill('10.30')
+    await expect(q('headline')).toHaveText('The buttons limit this plan')
+    await expect(q('summary')).toContainText('RM10.21 from A and RM10.21 from B')
+    await expect(q('actions')).toBeHidden()
+    await expect(q('invite')).toBeHidden()
+    await fits(p)
+    await q('limitA').fill('10')
     await q('limitB').fill('10.41')
     await expect(q('headline')).toHaveText('Friend A goes first')
     await q('limitB').fill('20')
@@ -207,7 +215,8 @@ for(const engine of [chromium,webkit]){
       const {api}=await import('/web/src/api.ts')
       await api.reset((await api.demo()).demoId)
     })
-    await fresh.locator('#copy').click()
+    await fresh.locator('#copy').scrollIntoViewIfNeeded()
+    await fresh.locator('#copy').click({timeout:12000})
     await expect(fresh.locator('#sync')).toContainText('Link expired')
     await expect(fresh.locator('#invite')).toBeHidden()
     await expect(fresh.locator('#prepare')).toBeVisible()

@@ -49,3 +49,13 @@ export function team(gap,a,b){
   }
   return options.sort((x,y)=>x.a+x.b-y.a-y.b||Math.abs(x.a-x.b)-Math.abs(y.a-y.b))[0]??null
 }
+
+// Only for explaining a failed two-turn plan. No custom checkout is offered.
+// With two positive net gifts the feasible first net is an integer interval.
+export function customBound(gap,a,b){
+  if(team(gap,a,b))throw new RangeError('An existing button plan already works')
+  const shortfall=gap-net(a)-net(b)
+  if(shortfall>0)return {shortfall}
+  const x=Math.min(net(a),Math.max(gap-net(b),Math.floor(gap/2)))
+  return {shortfall:0,a:fill(x),b:fill(gap-x)}
+}

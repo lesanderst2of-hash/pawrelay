@@ -58,8 +58,13 @@ summary{cursor:pointer;font-weight:650}details p{margin-top:12px}footer{display:
 #capacity [data-tight=true] i{background:#a7411e}
 #disk-reading{font-weight:700;margin:10px 0}#disk-summary{margin-top:12px}
 @media(max-width:760px){.routes{grid-template-columns:1fr}#capacity .group button{padding:9px}}
+#stress table{width:100%;border-collapse:collapse;font-size:15px}
+#stress th,#stress td{padding:10px 6px;text-align:right;border-bottom:1px solid #c7d8c7}
+#stress th:first-child{text-align:left}
+#stress tbody tr:first-child{background:#ffdf97}
+@media(max-width:520px){#stress table{font-size:13px;table-layout:fixed}#stress th,#stress td{padding:10px 2px}#stress th:first-child{width:33%}}
 </style></head>
-<body><header><div class="brand"><img src="../web/public/paw.svg" width="31" height="31" alt="">PawRelay</div><nav aria-label="Guide"><a href="#relay">Receipts</a><a href="#fig">Try the model</a><a href="#ranking">Ranking</a><a href="#impact">Community</a><a href="#cost">Monthly costs</a><a href="#additional">Added value</a></nav></header>
+<body><header><div class="brand"><img src="../web/public/paw.svg" width="31" height="31" alt="">PawRelay</div><nav aria-label="Guide"><a href="#relay">Receipts</a><a href="#fig">Try the model</a><a href="#ranking">Ranking</a><a href="#bounds">Test the limits</a><a href="#impact">Community</a><a href="#cost">Monthly costs</a><a href="#additional">Added value</a></nav></header>
 <main>
 <div class="hero"><div class="copy">
 <div class="kicker">AI Fur Good &nbsp; / &nbsp; Interactive guide</div>
@@ -70,7 +75,7 @@ summary{cursor:pointer;font-weight:650}details p{margin-top:12px}footer{display:
 </div><div class="photo"><img src="../web/public/pets/milo.jpg" alt="Milo, a golden tabby cat"><span>Milo &nbsp; · &nbsp; RM70 weekly goal</span></div></div>
 <details id="transcript"><summary>Read the film or jump to a scene · 15 timestamps</summary>
 <small>Each time opens the local video. If your player starts at the beginning, seek to the printed time.</small>
-<!-- transcript:start --><ol><li><a href="PawRelay.mp4#t=0">00:00 · Two gifts, one week</a><p>Milo’s food budget is RM17.80 short. Can two friends close the gap after fees?</p></li><li><a href="PawRelay.mp4#t=10">00:10 · A new profile</a><p>They can. But who gets seen first? Let’s add Fig, a one-month-old male cat.</p></li><li><a href="PawRelay.mp4#t=20">00:20 · One field changes</a><p>Change only Fig’s age to 42 months. His long-wait estimate rises, moving him from fourth to first.</p></li><li><a href="PawRelay.mp4#t=31">00:31 · Who gets seen?</a><p>By views alone, Fig stays first. In the blended ranking, every fifth spot favors a less-seen pet.</p></li><li><a href="PawRelay.mp4#t=43">00:43 · A familiar face</a><p>Now on Discover, we choose a coat option to browse matching pets and meet Milo.</p></li><li><a href="PawRelay.mp4#t=54">00:54 · Follow the money</a><p>From a simulated RM10 gift, RM1.30 goes to fees. Milo’s food budget gets RM8.70.</p></li><li><a href="PawRelay.mp4#t=66">01:06 · One receipt</a><p>Replay the same confirmation. Nothing counts twice, and the balance stays at RM60.90.</p></li><li><a href="PawRelay.mp4#t=76">01:16 · The invitation</a><p>Add a pet photo to make a relay card. The picture stays on this device until you share it.</p></li><li><a href="PawRelay.mp4#t=87">01:27 · A second browser</a><p>The link opens in a second browser session. The friend sees the latest gap of RM9.10.</p></li><li><a href="PawRelay.mp4#t=97">01:37 · A precise finish</a><p>A simulated RM10.41 covers the fee and brings Milo’s net balance to exactly RM70.</p></li><li><a href="PawRelay.mp4#t=108">01:48 · Referral credit</a><p>We count unique sessions that opened a link before checkout. Self-visits and previews earn no referral credit.</p></li><li><a href="PawRelay.mp4#t=120">02:00 · A reversible gift</a><p>Refund the second gift. Its referral credit disappears and the same link reopens with RM9.10 left.</p></li><li><a href="PawRelay.mp4#t=132">02:12 · Model validation</a><p>On unseen rescuers, average precision rose from 0.242 to 0.372. The highest risk group was overestimated.</p></li><li><a href="PawRelay.mp4#t=145">02:25 · What could reach a shelter?</a><p>If 30 of 1,000 monthly users each give RM20, the projected net is RM552 before hosting.</p></li><li><a href="PawRelay.mp4#t=156">02:36 · Try a new case</a><p>A future payment partner would pay verified shelters directly. No money moved here. Try a new pet yourself.</p></li></ol><!-- transcript:end -->
+<!-- transcript:start --><ol><li><a href="PawRelay.mp4#t=0">00:00 · Same budgets, different order</a><p>Two RM10 gifts leave Milo 40 sen short. Swap who goes first and the same two budgets cover his food.</p></li><li><a href="PawRelay.mp4#t=10">00:10 · Which pet gets seen?</a><p>Milo has help. Who else might be overlooked? Let’s add Fig, a one-month-old cat, to a fresh list.</p></li><li><a href="PawRelay.mp4#t=20">00:20 · A change in priority</a><p>Change only Fig’s age to 42 months. The model predicts a longer wait. Fig moves from fourth to first.</p></li><li><a href="PawRelay.mp4#t=31">00:31 · Who gets seen?</a><p>By views alone, Fig stays first. In the blended ranking, every fifth spot favors a less-seen pet.</p></li><li><a href="PawRelay.mp4#t=43">00:43 · A familiar face</a><p>Now on Discover, we choose a coat option to browse matching pets and meet Milo.</p></li><li><a href="PawRelay.mp4#t=54">00:54 · Follow the money</a><p>From a simulated RM10 gift, RM1.30 goes to fees. Milo’s food budget gets RM8.70.</p></li><li><a href="PawRelay.mp4#t=66">01:06 · One receipt</a><p>Replay the same confirmation. Nothing counts twice, and the balance stays at RM60.90.</p></li><li><a href="PawRelay.mp4#t=76">01:16 · The invitation</a><p>Add a pet photo to make a relay card. The picture stays on this device until you share it.</p></li><li><a href="PawRelay.mp4#t=87">01:27 · A second browser</a><p>The link opens in a second browser session. The friend sees the latest gap of RM9.10.</p></li><li><a href="PawRelay.mp4#t=97">01:37 · A precise finish</a><p>A simulated RM10.41 covers the fee and brings Milo’s net balance to exactly RM70.</p></li><li><a href="PawRelay.mp4#t=108">01:48 · Referral credit</a><p>We count unique sessions that opened a link before checkout. Self-visits and previews earn no referral credit.</p></li><li><a href="PawRelay.mp4#t=120">02:00 · A reversible gift</a><p>Refund the second gift. Its referral credit disappears and the same link reopens with RM9.10 left.</p></li><li><a href="PawRelay.mp4#t=132">02:12 · Model validation</a><p>On unseen rescuers, average precision rose from 0.242 to 0.372. The highest risk group was overestimated.</p></li><li><a href="PawRelay.mp4#t=145">02:25 · What could reach a shelter?</a><p>If 30 of 1,000 monthly users each give RM20, the projected net is RM552 before hosting.</p></li><li><a href="PawRelay.mp4#t=156">02:36 · Try a new case</a><p>A future payment partner would pay verified shelters directly. No money moved here. Try a new pet yourself.</p></li></ol><!-- transcript:end -->
 </details>
 <details id="routes"><summary>Explore the budget, community and photo features</summary>
 <div class="routes">
@@ -93,6 +98,18 @@ summary{cursor:pointer;font-weight:650}details p{margin-top:12px}footer{display:
 <a href="screens/team.png">See two budgets</a> · <a href="../ops/planner/pilot.md">Check the comparison</a><br>
 <a href="screens/planner-1180.png">Preview the shelter planner</a> · <a href="../README.md">Run it locally</a></details></div>
 <div class="box" aria-live="polite"><div class="kicker" id="stage"></div><b class="value" id="sum"></b><div class="meter"><i id="fill"></i></div><div id="receipts"></div><p id="explain" style="margin-top:14px"></p></div>
+</section>
+<section id="bounds" class="grid">
+<div><div class="kicker">Same limits &nbsp; / &nbsp; Two turns</div>
+<h2>Can order close the gap?</h2>
+<p>One turn each. Try the best result using RM5, RM10 or the exact remainder. Compare a hypothetical checkout that allows any amount. Everyone can decline.</p>
+<div class="group" id="limits"><button>Milo’s gap</button><button>Both capped at RM10</button><button>Custom wins</button></div>
+<label>Food gap (RM)<input id="foodGap" type="number" min="0.01" max="30" step="0.01" required></label>
+<label>Limit A (RM)<input id="capA" type="number" min="5" max="20" step="0.01" required></label>
+<label>Limit B (RM)<input id="capB" type="number" min="5" max="20" step="0.01" required></label>
+</div>
+<div class="box tinted"><h3>Maximum net for food</h3><div id="frontier" aria-live="polite"></div>
+<p id="grid-summary" class="muted"></p><a href="../ops/planner/pilot.md">See the grid and pilot design</a></div>
 </section>
 <section id="fig">
 <div class="kicker">02 &nbsp; / &nbsp; Run the model offline</div>
@@ -135,6 +152,30 @@ summary{cursor:pointer;font-weight:650}details p{margin-top:12px}footer{display:
 <p><strong>What did the model add?</strong> <span id="gain"></span></p>
 <p class="muted">The blended policy gained 11.0 percentage points over low exposure alone. The 95% paired interval was <span id="ci"></span> points for this allocation. The top calibration bin averaged 51.9% predicted versus 37.9% observed. A longer wait says nothing about a pet’s worth or how much a visitor will give.</p>
 <details><summary>Reproduce the fresh-input test in the app</summary><p>Start a fresh session. In Demo studio create Fig, a one-month-old male cat with medium adult size and a golden coat. Change only his age to 42 months. The blended position moves from fourth to first in this example. The lowest-views policy keeps him first. Try a different profile next.</p></details>
+</section>
+<section id="stress">
+<div class="kicker">Development replay &nbsp; / &nbsp; 20 traffic scenarios</div>
+<h2>Which long waits get missed?</h2>
+<div class="grid"><div>
+<p>Risk alone finds the most long waits. Sorting solely by fewest views finds the most pets with both a long wait and low visibility. The blend trades some of each for the other.</p>
+<p id="tradeoff"></p>
+<small>Each row averages 1,966 selections per run. The same 9,831 development profiles and grouped out-of-fold estimates are reused. Only simulated views, funding gaps and ties change. Low means at most four simulated views, including every tie at the bottom fifth boundary. These runs do not represent separate shelters or users.</small></div>
+<div><table><caption>Mean selected per run</caption><thead><tr><th scope="col">Policy</th><th scope="col">Long wait</th><th scope="col">Low views</th><th scope="col">Both</th></tr></thead><tbody id="stress-rows"></tbody></table>
+<small style="margin-top:12px">Rotation reserves each fifth turn for a less visible pet. The extra risk + rotation policy isolates its effect. <a href="../ops/reproduce/reach.json">Inspect the 20 runs</a></small></div></div>
+</section>
+<section id="yields" class="grid">
+<div><div class="kicker">Development only &nbsp; / &nbsp; Sensitivity</div>
+<h2>Who gains if giving stays flat?</h2>
+<p>Keep 1,966 slots from 9,831 listings. Compare the blend with a different policy. Views and gaps are synthetic. Long waits use historical labels.</p>
+<div id="policy-control" class="group"><button>Remove model</button><button>Views alone</button><button>Risk alone</button><button>Remove rotation</button></div>
+<p id="reach" style="margin-top:16px"></p>
+<small>Compared with removing the model alone, the blend gained 11.09 percentage points in long-wait share (paired 95% interval 9.23 to 12.91, 1,000 rescuer resamples at fixed allocations). Model selection used this development set. See independent results above.</small></div>
+<div class="box tinted"><h3>Change the giving assumption</h3>
+<p>Assume RM1 net per slot for the comparator and all other pets. Vary only the yield for long-wait pets under the blend.</p>
+<label for="yield">Relative yield <strong id="yield-value"></strong></label>
+<input id="yield" type="range" min="0" max="150" step="1" value="100" style="width:100%;padding:0;accent-color:#184535;min-height:44px">
+<div id="sensitivity" aria-live="polite"></div>
+<small>Illustration only. Neither donations nor adoption outcomes were measured in a live trial. A smaller share gap can reflect fewer dogs reached.</small></div>
 </section>
 <section id="impact" class="grid">
 <div><div class="kicker">04 &nbsp; / &nbsp; Community · scripted test</div>
@@ -213,6 +254,113 @@ summary{cursor:pointer;font-weight:650}details p{margin-top:12px}footer{display:
 <script>
 'use strict';
 /* source:start */
+const bridge=(()=>{
+const BPS_SCALE = 10000n;
+const HALF_BPS_SCALE = 5000n;
+
+function assertSafeIntInRange(name, value, min, max) {
+  if (!Number.isSafeInteger(value) || value < min || value > max) {
+    throw new RangeError(`${name} must be a safe integer in [${min}, ${max}]`);
+  }
+}
+
+function bridge(base, hits, slots, relativeBps, net) {
+  assertSafeIntInRange("slots", slots, 1, 100000);
+  assertSafeIntInRange("base", base, 0, slots);
+  assertSafeIntInRange("hits", hits, 0, slots);
+  assertSafeIntInRange("relativeBps", relativeBps, 0, 20000);
+  assertSafeIntInRange("net", net, 1, 100000);
+
+  let thresholdBps;
+  if (base === 0) {
+    thresholdBps = 0;
+  } else if (hits === 0) {
+    thresholdBps = null;
+  } else {
+    thresholdBps = Number((BigInt(base) * BPS_SCALE + BigInt(hits) - 1n) / BigInt(hits));
+  }
+
+  const numerator = (BigInt(hits) * BigInt(relativeBps) - BigInt(base) * BPS_SCALE) * BigInt(net);
+  const absNumerator = numerator < 0n ? -numerator : numerator;
+  const roundedMagnitude = (absNumerator + HALF_BPS_SCALE) / BPS_SCALE;
+  const deltaSen = roundedMagnitude === 0n ? 0 : numerator < 0n ? -Number(roundedMagnitude) : Number(roundedMagnitude);
+
+  const otherDeltaSen = (base - hits) * net || 0;
+
+  return { thresholdBps, deltaSen, otherDeltaSen };
+}
+
+return bridge})()
+const frontier=(()=>{
+function fee(g) {
+  return 100 + Math.floor((3 * g + 50) / 100);
+}
+
+function net(g) {
+  return g - fee(g);
+}
+
+const NET_500 = net(500);
+const NET_1000 = net(1000);
+
+function bestOrdered(gap, firstBudget, secondBudget) {
+  if (gap <= 0) {
+    return 0;
+  }
+
+  const maxNet1 = net(firstBudget);
+  const maxNet2 = net(secondBudget);
+
+  if (gap <= maxNet1) {
+    return gap;
+  }
+
+  const firstChoices = [0];
+  if (firstBudget >= 500 && NET_500 <= gap) {
+    firstChoices.push(NET_500);
+  }
+  if (firstBudget >= 1000 && NET_1000 <= gap) {
+    firstChoices.push(NET_1000);
+  }
+
+  let best = 0;
+  for (const n1 of firstChoices) {
+    const rem = gap - n1;
+    if (rem > 0 && rem <= maxNet2) {
+      return gap;
+    }
+    if (n1 > best) {
+      best = n1;
+    }
+    if (secondBudget >= 500 && NET_500 <= rem) {
+      const total = n1 + NET_500;
+      if (total > best) {
+        best = total;
+      }
+    }
+    if (secondBudget >= 1000 && NET_1000 <= rem) {
+      const total = n1 + NET_1000;
+      if (total > best) {
+        best = total;
+      }
+    }
+  }
+
+  return best;
+}
+
+function frontier(gap, a, b) {
+  if (![gap, a, b].every(Number.isSafeInteger) || gap < 1 || gap > 3000 ||
+      Math.min(a,b) < 500 || Math.max(a,b) > 2000) throw new RangeError('Outside comparison grid');
+  // Net increases by zero or one sen at each step. All intermediate net amounts exist.
+  const open = Math.min(gap, net(a) + net(b));
+  const fixed = bestOrdered(gap, a, b);
+  const reverse = bestOrdered(gap, b, a);
+  const flex = Math.max(fixed, reverse);
+  return { open, fixed, flex };
+}
+
+return frontier})()
 const MAX_INPUT = 1_000_000_000;
 const MAX_SAFE = BigInt(Number.MAX_SAFE_INTEGER);
 const MIN_SAFE = BigInt(Number.MIN_SAFE_INTEGER);
@@ -415,7 +563,7 @@ function capacity(input) {
 }
 
 return capacity})()
-const evidence = {"storage":[{"sessions":1000,"rooms":970,"relays":30,"restoredAndReversed":30,"staleRelays":29,"dbBytes":48459776,"backupBytes":48459776,"walSampleMax":5001712,"shmBytes":32768},{"sessions":2000,"rooms":1940,"relays":60,"restoredAndReversed":60,"staleRelays":59,"dbBytes":96960512,"backupBytes":96960512,"walSampleMax":5001712,"shmBytes":32768},{"sessions":3000,"rooms":2910,"relays":90,"restoredAndReversed":90,"staleRelays":89,"dbBytes":145653760,"backupBytes":145653760,"walSampleMax":5001712,"shmBytes":32768}],"frames":[{"visits":0,"starters":0,"converters":0,"paidOrders":0,"returners":0,"grossSen":0,"feeSen":0,"reversedSen":0,"netSen":0,"lostSen":0},{"visits":3,"starters":2,"converters":1,"paidOrders":1,"returners":0,"grossSen":1000,"feeSen":130,"reversedSen":0,"netSen":870,"lostSen":0},{"visits":3,"starters":2,"converters":2,"paidOrders":2,"returners":0,"grossSen":2041,"feeSen":261,"reversedSen":0,"netSen":1780,"lostSen":0},{"visits":3,"starters":2,"converters":2,"paidOrders":2,"returners":1,"grossSen":2041,"feeSen":261,"reversedSen":0,"netSen":1780,"lostSen":0},{"visits":3,"starters":2,"converters":1,"paidOrders":1,"returners":1,"grossSen":2041,"feeSen":261,"reversedSen":910,"netSen":870,"lostSen":131},{"visits":3,"starters":2,"converters":1,"paidOrders":2,"returners":1,"grossSen":3082,"feeSen":392,"reversedSen":910,"netSen":1780,"lostSen":131}],"bandwidth":[{"engine":"chromium","versioned":false,"steps":[273573,271784,271175],"total":816532},{"engine":"webkit","versioned":false,"steps":[272115,270293,269676],"total":812087},{"engine":"chromium","versioned":true,"steps":[273573,271784,75948],"total":621307},{"engine":"webkit","versioned":true,"steps":[272116,270294,75951],"total":618363}],"rows":[{"method":"blend","count":124,"share":0.3583815028901734,"extraVsExposure":38,"differencePP":10.982658959537572,"cat":0.28795812,"dog":0.30263158,"gap":[-0.01467346,-0.11487021,0.08875005]},{"method":"exposure","count":86,"share":0.24855491329479767,"extraVsExposure":0,"differencePP":0,"cat":0.20418848,"dog":0.20614035,"gap":[-0.00195187,-0.08812477,0.08284694]},{"method":"risk","count":144,"share":0.4161849710982659,"extraVsExposure":58,"differencePP":16.76300578034682,"cat":0.28272251,"dog":0.39473684,"gap":[-0.11201433,-0.22571431,0.0018702]},{"method":"withoutRotation","count":134,"share":0.3872832369942196,"extraVsExposure":48,"differencePP":13.872832369942197,"cat":0.30890052,"dog":0.32894737,"gap":[-0.02004684,-0.11759411,0.07444647]},{"method":"withoutModel","count":94,"share":0.27167630057803466,"extraVsExposure":8,"differencePP":2.3121387283236996,"cat":0.21989529,"dog":0.22807018,"gap":[-0.00817489,-0.09413521,0.07738413]}],"trace":{"mode":"fictional","before":{"age":1,"risk":0.07661716887175592,"position":4,"byViews":1},"after":{"age":42,"risk":0.4529556586373564,"position":1,"byViews":1},"milo":5220,"a":{"gross":1000,"fee":130,"net":870,"total":6090},"replays":10,"b":{"gross":1041,"fee":131,"net":910,"total":7000},"credit":{"visits":1,"filtered":0,"started":1,"donors":1,"orders":1,"grossSen":1041,"feeSen":131,"reversedSen":0,"netSen":910},"refund":6090},"interval":[0.05936449,0.15311636],"modelDelta":[0.0867052,0.0372545,0.12884177]}
+const evidence = {"benefit":{"pool":9831,"slots":1966,"policies":[{"key":"noRisk","hits":548,"c":209,"g":339},{"key":"exposure","hits":566,"c":222,"g":344},{"key":"combined","hits":766,"c":255,"g":511},{"key":"risk","hits":908,"c":283,"g":625},{"key":"unguarded","hits":818,"c":277,"g":541}],"cats":1021,"dogs":1640,"paired":[0.11088505,0.09229687,0.12912626],"stress":[{"key":"combined","mean":[738.4,1399.2,483.5],"low":0,"high":0},{"key":"risk","mean":[907.9,555.85,257.7],"low":198,"high":246},{"key":"riskGuard","mean":[830.35,826.95,299.25],"low":157,"high":201},{"key":"exposure","mean":[529.45,1966,529.45],"low":-84,"high":-15},{"key":"noRisk","mean":[531.05,1714.75,463.75],"low":0,"high":38},{"key":"unguarded","mean":[791.65,1244.95,473.75],"low":-3,"high":18}]},"grid":{"full":160064,"eligible":105421,"fixedCount":32645,"flexCount":42970,"openCount":50237,"medianGain":446},"storage":[{"sessions":1000,"rooms":970,"relays":30,"restoredAndReversed":30,"staleRelays":29,"dbBytes":48459776,"backupBytes":48459776,"walSampleMax":5001712,"shmBytes":32768},{"sessions":2000,"rooms":1940,"relays":60,"restoredAndReversed":60,"staleRelays":59,"dbBytes":96960512,"backupBytes":96960512,"walSampleMax":5001712,"shmBytes":32768},{"sessions":3000,"rooms":2910,"relays":90,"restoredAndReversed":90,"staleRelays":89,"dbBytes":145653760,"backupBytes":145653760,"walSampleMax":5001712,"shmBytes":32768}],"frames":[{"visits":0,"starters":0,"converters":0,"paidOrders":0,"returners":0,"grossSen":0,"feeSen":0,"reversedSen":0,"netSen":0,"lostSen":0},{"visits":3,"starters":2,"converters":1,"paidOrders":1,"returners":0,"grossSen":1000,"feeSen":130,"reversedSen":0,"netSen":870,"lostSen":0},{"visits":3,"starters":2,"converters":2,"paidOrders":2,"returners":0,"grossSen":2041,"feeSen":261,"reversedSen":0,"netSen":1780,"lostSen":0},{"visits":3,"starters":2,"converters":2,"paidOrders":2,"returners":1,"grossSen":2041,"feeSen":261,"reversedSen":0,"netSen":1780,"lostSen":0},{"visits":3,"starters":2,"converters":1,"paidOrders":1,"returners":1,"grossSen":2041,"feeSen":261,"reversedSen":910,"netSen":870,"lostSen":131},{"visits":3,"starters":2,"converters":1,"paidOrders":2,"returners":1,"grossSen":3082,"feeSen":392,"reversedSen":910,"netSen":1780,"lostSen":131}],"bandwidth":[{"engine":"chromium","versioned":false,"steps":[273573,271784,271175],"total":816532},{"engine":"webkit","versioned":false,"steps":[272115,270293,269676],"total":812087},{"engine":"chromium","versioned":true,"steps":[273573,271784,75948],"total":621307},{"engine":"webkit","versioned":true,"steps":[272116,270294,75951],"total":618363}],"rows":[{"method":"blend","count":124,"share":0.3583815028901734,"extraVsExposure":38,"differencePP":10.982658959537572,"cat":0.28795812,"dog":0.30263158,"gap":[-0.01467346,-0.11487021,0.08875005]},{"method":"exposure","count":86,"share":0.24855491329479767,"extraVsExposure":0,"differencePP":0,"cat":0.20418848,"dog":0.20614035,"gap":[-0.00195187,-0.08812477,0.08284694]},{"method":"risk","count":144,"share":0.4161849710982659,"extraVsExposure":58,"differencePP":16.76300578034682,"cat":0.28272251,"dog":0.39473684,"gap":[-0.11201433,-0.22571431,0.0018702]},{"method":"withoutRotation","count":134,"share":0.3872832369942196,"extraVsExposure":48,"differencePP":13.872832369942197,"cat":0.30890052,"dog":0.32894737,"gap":[-0.02004684,-0.11759411,0.07444647]},{"method":"withoutModel","count":94,"share":0.27167630057803466,"extraVsExposure":8,"differencePP":2.3121387283236996,"cat":0.21989529,"dog":0.22807018,"gap":[-0.00817489,-0.09413521,0.07738413]}],"trace":{"mode":"fictional","before":{"age":1,"risk":0.07661716887175592,"position":4,"byViews":1},"after":{"age":42,"risk":0.4529556586373564,"position":1,"byViews":1},"milo":5220,"a":{"gross":1000,"fee":130,"net":870,"total":6090},"replays":10,"b":{"gross":1041,"fee":131,"net":910,"total":7000},"credit":{"visits":1,"filtered":0,"started":1,"donors":1,"orders":1,"grossSen":1041,"feeSen":131,"reversedSen":0,"netSen":910},"refund":6090},"interval":[0.05936449,0.15311636],"modelDelta":[0.0867052,0.0372545,0.12884177]}
 /* source:end */
 const el=id=>document.getElementById(id)
 const rm=x=>(x<0?'−':'')+'RM'+(Math.abs(x)/100).toFixed(2)
@@ -427,6 +575,49 @@ function choose(id,fn){
   buttons.forEach((b,j)=>b.onclick=()=>select(j))
   select(0)
 }
+const caps=['foodGap','capA','capB'].map(el)
+function showLimits(){
+  const results=el('frontier')
+  if(caps.some(input=>!input.validity.valid)){
+    results.textContent='Use RM0.01–30 for the gap and RM5–20 per friend, to the sen.'
+    return
+  }
+  const [gap,a,b]=caps.map(i=>Math.round(i.valueAsNumber*100))
+  const {fixed,flex,open}=frontier(gap,a,b)
+  results.innerHTML=line('A first',rm(fixed))+line('Either order',rm(flex))+line('Any amount',rm(open))+
+    '<p style="margin-top:16px">'+(flex>fixed?'Let B start. ':flex===gap?'No switch needed. ':'Neither order finishes. ')+
+    (gap===1780&&a===1041&&b===1000?'RM10 + RM10.41 spends 41 sen more than two RM10 gifts. One sen goes to fees.':
+     open>flex?'Flexible amounts could add '+rm(open-flex)+'.':'The best order reaches the same net as custom amounts.')+'</p>'
+}
+choose('limits',i=>{
+  const preset=[[17.80,10.41,10],[17.80,10,10],[11,7.5,7.5]][i]
+  caps.forEach((n,j)=>n.value=preset[j].toFixed(2))
+  showLimits()
+})
+caps.forEach(input=>input.oninput=()=>{
+  el('limits').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'))
+  showLimits()
+})
+const grid=evidence.grid
+el('grid-summary').textContent='Across '+grid.eligible.toLocaleString('en-US')+' synthetic cases beyond one budget, the three options could finish '+[grid.fixedCount,grid.flexCount,grid.openCount].map(x=>x.toLocaleString('en-US')).join(' / ')+'. These are feasible cases, not conversions.'
+const dev=evidence.benefit,blend=dev.policies[2]
+const policyNames={combined:'Blend',risk:'Risk',riskGuard:'Risk + rotation',exposure:'Fewest views',noRisk:'No model',unguarded:'No rotation'}
+el('stress-rows').innerHTML=dev.stress.map(({key,mean})=>'<tr><th scope="row">'+policyNames[key]+'</th>'+mean.map(n=>'<td>'+n.toFixed(2)+'</td>').join('')+'</tr>').join('')
+const riskRun=dev.stress[1],viewRun=dev.stress[3]
+el('tradeoff').textContent='Across 20 runs the blend reached '+riskRun.low+' to '+riskRun.high+' more low-view long waits than risk alone, and '+(-viewRun.high)+' to '+(-viewRun.low)+' fewer than fewest views alone. Count both outcomes before choosing a policy.'
+choose('policy-control',i=>{
+  const base=dev.policies[[0,1,3,4][i]]
+  el('reach').innerHTML='<strong>Long waits reached · blend vs comparator</strong>'+line('Long waits',blend.hits+' vs '+base.hits)+line('Of '+dev.cats+' cats waiting',blend.c+' vs '+base.c)+line('Of '+dev.dogs+' dogs waiting',blend.g+' vs '+base.g)
+  const update=()=>{
+    const rate=el('yield').valueAsNumber
+    const r=bridge(base.hits,blend.hits,dev.slots,rate*100,100)
+    el('yield-value').textContent=rate+'%'
+    el('sensitivity').innerHTML=line('Long waits · change',rm(r.deltaSen))+line('Other pets · change',rm(r.otherDeltaSen))+line('Total change',rm(r.deltaSen+r.otherDeltaSen))+
+      '<p style="margin-top:16px">The blend matches or exceeds funding for long waits at '+(r.thresholdBps/100).toFixed(2)+'% or more of the comparator yield.</p>'
+  }
+  el('yield').oninput=update
+  update()
+})
 const t=evidence.trace
 choose('actions',i=>{
   const value=[t.a.total,t.b.total,t.refund][i]

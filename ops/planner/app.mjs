@@ -2,7 +2,7 @@ import {api,rm} from '/web/src/api.ts'
 import {rank,unavailable} from '/web/src/ranking.ts'
 import {infer} from '/web/src/validation.ts'
 import {fee,net} from '/contracts/money.ts'
-import {plan,team} from './split.mjs'
+import {plan,team,customBound} from './split.mjs'
 
 const $=id=>document.getElementById(id)
 const text=(id,value)=>{$(id).textContent=value}
@@ -82,7 +82,12 @@ function renderPlan(){
     const [a,b]=limits.map(x=>Math.round(x.valueAsNumber*100))
     const result=team(gap,a,b)
     if(!result){
-      message('Two turns fall short','Neither order covers this gap with the available checkout buttons. Keep both limits. A friend can also follow updates without giving.')
+      const bound=customBound(gap,a,b)
+      if(bound.shortfall)message('Two turns fall short',
+        'Even with custom amounts, the gap would still be '+rm(bound.shortfall)+' after fees. Keep both limits. A friend can also follow updates without giving.')
+      else message('The buttons limit this plan',
+        'Your budgets are enough. A custom checkout could accept '+rm(bound.a)+' from A and '+rm(bound.b)+' from B. This demo offers only RM5, RM10 and the exact remainder. No invitation was prepared.')
+
       return
     }
     const {a:x,b:y,first}=result
